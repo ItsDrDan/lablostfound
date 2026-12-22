@@ -1,0 +1,15 @@
+/* Cuts a painted room into layers so pieces still tuck behind the furniture.
+   node tools/cut-rooms.js <folder with room-lab.png, room-stock.png, room-after.png, room-demo.png (3:2, painted over the empty room)>
+   Makes assets/rooms/<id>.webp (the whole room) + <id>-<part>.webp (furniture that stands in front of earlier places) and prints the table for scenes.js. */
+const {chromium}=require('./browser.js'),fs=require('fs'),path=require('path'),cp=require('child_process');const S=require('../scenes.js'),src=process.argv[2],out=path.join(__dirname,'../assets/rooms');
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1600,height:1000}});const T={};
+for(const id of S.order){const f=path.join(src,'room-'+id+'.png');if(!fs.existsSync(f))continue;const img='data:image/png;base64,'+fs.readFileSync(f).toString('base64');const sc=S.all[id],L=[];
+ sc.parts.forEach((q,k)=>{if(k&&q.svg&&!q.who)L.push([k,q.svg,sc.slots.filter(s=>s.p<k).map(s=>[s.x-s.w/2,s.k==='w'?s.y:s.y-s.h,s.w,s.h]),sc.parts.slice(0,k).filter(z=>z.who).map(z=>[z.who.x-z.who.w/2,z.who.y-z.who.h,z.who.w,z.who.h])])});
+ const r=await p.evaluate(async({img,L})=>{const I=new Image();I.src=img;await I.decode();const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},full=mk(1600,1000),g=full.getContext('2d');g.drawImage(I,0,-33.5,1600,1067);const o=[['',full.toDataURL('image/png'),[0,0,1600,1000]]];
+  for(const[k,svg,slots,who]of L){const m=new Image();m.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">'+svg+'</svg>');await m.decode();const c=mk(1600,1000),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(m,0,0);const d=x.getImageData(0,0,1600,1000).data;
+   const hit=slots.concat(who).some(([a,b,w,h])=>{let n=0,t=0;for(let i=Math.max(0,a|0);i<Math.min(1600,a+w);i+=3)for(let j=Math.max(0,b|0);j<Math.min(1000,b+h);j+=3){t++;if(d[(j*1600+i)*4+3]>200)n++}return n>12});if(!hit)continue;
+   let x0=1600,y0=1000,x1=0,y1=0;for(let j=0;j<1000;j++)for(let i=0;i<1600;i++)if(d[(j*1600+i)*4+3]>150){if(i<x0)x0=i;if(i>x1)x1=i;if(j<y0)y0=j;if(j>y1)y1=j}
+   /* only solid parts: faint shadows (low alpha) stay in the base picture */
+   const D=x.getImageData(0,0,1600,1000);for(let i=3;i<D.data.length;i+=4)D.data[i]=D.data[i]<150?0:Math.min(255,D.data[i]);x.putImageData(D,0,0);x.globalCompositeOperation='source-in';x.drawImage(full,0,0);const w=x1-x0+1,h=y1-y0+1,q=mk(w,h);q.getContext('2d').drawImage(c,-x0,-y0);o.push([k,q.toDataURL('image/png'),[x0,y0,w,h]])}return o},{img,L});
+ T[id]={};for(const[k,u,bx]of r){const n=id+(k===''?'':'-'+k),t=path.join(require('os').tmpdir(),n+'.png');fs.writeFileSync(t,Buffer.from(u.split(',')[1],'base64'));cp.execFileSync('python3',['-c','import sys;from PIL import Image;Image.open(sys.argv[1]).convert("RGB" if sys.argv[3]=="1" else "RGBA").save(sys.argv[2],"WEBP",quality=86,method=6)',t,path.join(out,n+'.webp'),k===''?'1':'0']);T[id][k===''?'all':k]=bx}}
+ await b.close();console.log(JSON.stringify(T))})();

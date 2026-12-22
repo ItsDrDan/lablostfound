@@ -1,0 +1,19 @@
+{
+ "title": "Peek-a-Beaker! — ItsDrDan",
+ "author": "Dr. Dan (ItsDrDan)",
+ "course": "CHEM 3A and CHEM 1A",
+ "chapters": {
+  "CHEM 3A": "Lab: equipment, safety and waste (first week of lab, then all term)",
+  "CHEM 1A": "Lab: equipment, safety and waste (first week of lab, then all term)"
+ },
+ "description": "Cozy search-and-find game for lab equipment, with an original cast and rooms. Otti the otter runs the stockroom; each round is one busy room and a stack of request slips. Slips get harder by kind: name, shape (silhouette), use, look-alikes (graduated cylinder vs. buret, beaker vs. Erlenmeyer), setups (every piece of a titration), waste (which container), and safety (find what is wrong at this bench). A wrong tap says what that piece is and how it differs. 64 pieces, about 370 clues, 4 rooms that reshuffle. Modes: Gear School (8 lessons), Stockroom Shift (8 skills in 4 rooms, stars), Daily Scene (same for the class), Skill Check (12 slips, one tap each) and Rush Hour (optional clock). Equipment Book with bronze, silver and gold stickers; missed slips come back in Review; list view and full keyboard play.",
+ "tags": ["search and find", "hidden object", "CHEM 3A", "CHEM 1A", "chemistry", "lab equipment", "glassware", "lab safety", "waste disposal", "beaker", "buret", "graduated cylinder", "volumetric flask", "titration setup", "first week of lab"],
+ "version": "1.0",
+ "status": "working",
+ "provides": [
+  {"what": "Lab equipment data: 64 pieces with family, plain-language look (hint), one-line fact and 1–2 uses each; 35 look-alike pairs with the difference; 7 full setups; 24 waste items sorted by Dr. Dan's containers; 15 bench hazards with the fix; and wrong(tapped, clue) feedback text", "where": "peekabeaker/gear.js (window.PB, also works in Node)", "use": "Load gear.js; PB.bank(type, course) lists clue keys, PB.clue(key) gives the text and the right pieces"},
+  {"what": "Kawaii lab equipment drawings as SVG text: 64 pieces, 15 hazards, six lab-coat animals and Nib the mouse with 10 hats, all in one outline style", "where": "peekabeaker/art.js (window.PB_ART)", "use": "PB_ART.icon('buret') returns a standalone <svg>; PB_ART.item(id, {liq, flip}) returns a group to place in a scene"},
+  {"what": "Search-and-find board builder and room viewer: seeded boards that never hide a piece or allow a second right answer, plus pan, pinch, wheel zoom and 44 px tap targets", "where": "peekabeaker/gear.js (board, hits), peekabeaker/scenes.js (rooms and places), index.html (paint, apply, itemAt)", "use": "tools/check.js and tools/check-visible.js show how to test a new room"},
+  {"what": "Room layer cutter: takes a painted room (ChatGPT paint-over of the drawn one) and cuts the furniture into layers so items still tuck behind it", "where": "peekabeaker/tools/cut-rooms.js", "use": "node tools/cut-rooms.js <folder with room-<id>.png>"}
+ ]
+}
