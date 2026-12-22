@@ -1,6 +1,6 @@
 # Lab Lost & Found!
 
-Search-and-find game for chemistry lab equipment, CHEM 3A and CHEM 1A. Current version: 1.0 (name chosen 2026-12-22; not published, not on the Study Hub).
+Search-and-find game for chemistry lab equipment, CHEM 3A and CHEM 1A. Current version: 1.0 (live since 2026-12-22 at https://itsdrdan.github.io/lablostfound/; hidden from the Study Hub until Dr. Dan vets it).
 
 Otti the otter runs the stockroom. Read the slip, find the piece in the room, learn what it is for.
 
