@@ -1,4 +1,4 @@
-# Peek-a-Beaker! art brief
+# Lab Lost & Found! art brief
 
 Everything is drawn in code first (`art.js`, `scenes.js`). Painted pictures replace pieces one at a time. If a picture is missing, the drawing shows.
 

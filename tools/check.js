@@ -1,4 +1,4 @@
-/* Peek-a-Beaker! checks (no browser): node tools/check.js [boards per scene, course and skill]
+/* Lab Lost & Found! checks (no browser): node tools/check.js [boards per scene, course and skill]
    Every clue must have a findable piece, no second piece that also fits, and text for every wrong tap. */
 const path=require('path'),R=path.join(__dirname,'..');const P=require(R+'/gear.js'),A=require(R+'/art.js'),S=require(R+'/scenes.js');
 const N=+process.argv[2]||60;let bad=0,boards=0,taps=0;const seen={},fail=m=>{if(++bad<40)console.log('✗ '+m)};

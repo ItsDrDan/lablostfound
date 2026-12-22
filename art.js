@@ -1,4 +1,4 @@
-/* Peek-a-Beaker! · art.js: every picture, drawn in code as SVG text (no DOM, no images needed).
+/* Lab Lost & Found! · art.js: every picture, drawn in code as SVG text (no DOM, no images needed).
    One style: soft plum outlines, rounded corners, pastel fills, one white shine, small faces on some pieces.
    Every item is drawn standing on (0,0): x runs left/right of the middle, y is negative going up. Sizes match gear.js w and h.
    Geometry follows chem3alabs/shared/art.js: a beaker has a spout, a volumetric flask has ONE ring, a buret counts down, and so on.

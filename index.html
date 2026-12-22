@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- ============================================================================
- PEEK-A-BEAKER!  ·  ItsDrDan  ·  CHEM 3A • 1A  ·  search-and-find game about lab equipment (original design, cast and art)
+ LAB LOST & FOUND!  ·  ItsDrDan  ·  CHEM 3A • 1A  ·  search-and-find game about lab equipment (original design, cast and art)
  Otti the otter runs the stockroom. Each round is one busy room and a stack of request slips: find the piece by its name, its
  shape, its job, next to its look-alike, as part of a setup, by where waste goes, or by what is wrong at the bench.
  Files: gear.js (equipment, clues, board builder; no DOM) · art.js (every picture, as SVG text) · scenes.js (rooms + slots) · this page.
@@ -12,9 +12,9 @@
  Version 1.0 (2026-12-22).
 ============================================================================ -->
 <link rel="icon" type="image/webp" href="assets/logo.webp">
-<title>Peek-a-Beaker! • ItsDrDan • CHEM 3A • 1A</title>
+<title>Lab Lost &amp; Found! • ItsDrDan • CHEM 3A • 1A</title>
 <meta name="description" content="A cozy search-and-find game for chemistry lab equipment: names, shapes, uses, look-alikes, setups, waste and safety. CHEM 3A and CHEM 1A.">
-<meta property="og:title" content="Peek-a-Beaker!"><meta property="og:image" content="https://itsdrdan.github.io/peekabeaker/share.jpg"><meta name="twitter:card" content="summary_large_image"><meta property="og:description" content="Find the lab equipment hiding in a cozy, busy stockroom.">
+<meta property="og:title" content="Lab Lost &amp; Found!"><meta property="og:image" content="https://itsdrdan.github.io/lablostfound/share.jpg"><meta name="twitter:card" content="summary_large_image"><meta property="og:description" content="Find the lab equipment hiding in a cozy, busy stockroom.">
 <script src="https://itsdrdan.github.io/games/brand/tour.v2.js"></script>
 <script src="https://itsdrdan.github.io/games/brand/replay.v1.js" onerror="var s=document.createElement('script');s.src='../games/brand/replay.v1.js';document.head.appendChild(s)"></script>
 <script src="https://itsdrdan.github.io/games/track.js" defer></script>
@@ -141,8 +141,8 @@ body.big .play{margin:0;height:calc(100dvh - 24px);padding:0}body.big .stagebox{
 <div class="app">
 <header class="hero"><div>
  <span class="badge">🔬 Lab Equipment • ItsDrDan • CHEM 3A • 1A</span>
- <h1><span class="a">Peek-a-</span><span class="b">Beaker!</span></h1>
- <p class="subtitle">Help Otti the otter find every piece of lab equipment hiding in the room.</p>
+ <h1><span class="a">Lab Lost</span> <span class="b" style="white-space:nowrap">&amp; Found!</span></h1>
+ <p class="subtitle">Help Otti the otter find the missing lab equipment in every room.</p>
  <div class="course" id="coursePick" role="group" aria-label="Course"></div>
 </div><div class="logo" id="logo" aria-hidden="true"></div></header>
 <ol class="dd-steps" aria-label="How to play"><li><i>1</i><span>Read the <b>slip</b></span></li><li><i>2</i><span><b>Tap</b> it in the room</span></li><li><i>3</i><span>Stuck? <b>💡 Hint</b></span></li></ol>
@@ -184,7 +184,7 @@ body.big .play{margin:0;height:calc(100dvh - 24px);padding:0}body.big .stagebox{
 <script src="gear.js?v=100"></script><script src="art.js?v=100"></script><script src="scenes.js?v=100"></script>
 <script>
 'use strict';
-const $=id=>document.getElementById(id),PBx=window.PB,ART=window.PB_ART,SC=window.PB_SCENES,GAME_ID='peekabeaker',GAME_NAME='Peek-a-Beaker!',GAME_ICON='🔬';
+const $=id=>document.getElementById(id),PBx=window.PB,ART=window.PB_ART,SC=window.PB_SCENES,GAME_ID='lablostfound',GAME_NAME='Lab Lost & Found!',GAME_ICON='🔬';
 const params=new URLSearchParams(location.search),PROJECT=params.has('project'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 if(PROJECT)(window.ddProjectQ=window.ddProjectQ||[]).push({off:true});   /* this game projects its own big view; embed.js still keeps the visit unsaved */
 const COURSES=['1A','3A'],esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -198,7 +198,7 @@ const SKILLS=['name','shape','use','twin','kit','waste','haz','mix'],MIXT={icon:
 const TIPS=['Wear goggles the whole time, even during cleanup.','Read the bottom of the meniscus at eye level.','Add acid to water, never water to acid.','Hot glass looks just like cold glass.','Long hair? Tie it back before you light a burner.','Label every beaker, even if it’s just water.','Never put extra chemical back in the bottle.','Know where the eyewash is before you need it.','A buret counts down the glass: zero is at the top.','Tell your instructor about every spill and every cut.','Wash your hands before you leave lab.','To smell something, wave the vapor toward you. Never sniff the bottle.'];
 
 /* ---------- saved progress ---------- */
-const KEY='itsdrdan-peekabeaker-v1',blank=()=>({v:1,xp:0,right:0,rounds:0,best:0,course:'1A',snd:true,got:{},stars:{},hats:[],daily:{},badges:{},rush:0,lesson:{},perfect:0});
+const KEY='itsdrdan-lablostfound-v1',blank=()=>({v:1,xp:0,right:0,rounds:0,best:0,course:'1A',snd:true,got:{},stars:{},hats:[],daily:{},badges:{},rush:0,lesson:{},perfect:0});
 let J=blank();try{J=Object.assign(blank(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(J))}catch(e){}};
 let R=null;function rp(){if(!R&&window.ddReplay)R=ddReplay.create({id:GAME_ID,scope:J.course,skills:PBx.TYPES,onChange:()=>renderReplay()});return R}
@@ -429,7 +429,7 @@ const drawnLogo=()=>{$('logo').innerHTML=`<svg viewBox="-60 -118 120 122"><circl
 {const c=(params.get('course')||'').toUpperCase(),m=params.get('mode'),k=params.get('skill'),s=params.get('scene'),l=+params.get('lesson');if(COURSES.includes(c))J.course=c;if(J.rounds)S.mode='shift';if(MODES.some(x=>x.id===m))S.mode=m;if(SKILLS.includes(k)){S.skill=k;if(!m)S.mode='shift'}if(SC.all[s])S.scene=s;if(l>=1&&l<=8){S.lesson=l-1;if(!m)S.mode='school'}if(params.get('try'))S.mode='shift'}
 const TOUR_STEPS=[['#modes','<b>Start with Gear School.</b> It shows you each piece, then you find it. Then try Stockroom Shift and the Daily Scene. Test yourself last.'],['#clue','This is your <b>slip</b>. It may give a name, a shape, or a job to do.'],['#stagebox','<b>Tap the piece</b> in the room. Drag to look around, and pinch or press + and − to zoom. A wrong tap tells you what you touched.'],['#side','<b>💡 Hint</b> tells you what to look for, then where. <b>👀 Show me</b> points to it. <b>☰ List view</b> turns the room into buttons.'],['#bookPanel','The <b>Equipment Book</b> has every piece, its job and its look-alikes. First-tap finds earn stickers.'],['#skillPanel','Slips you miss come back tomorrow in <b>🔁 Review</b>. Saved on this device.']];
 buildCourse();placeFb();renderAll();startMode();if(PROJECT)big(true);
-if(window.ddTour)ddTour.init({id:'peekabeaker',button:'#tourSlot',steps:TOUR_STEPS,isNew:()=>!J.rounds&&!J.xp,auto:()=>!params.get('mode')&&!params.get('try')&&!params.get('skill')&&!PROJECT});
+if(window.ddTour)ddTour.init({id:'lablostfound',button:'#tourSlot',steps:TOUR_STEPS,isNew:()=>!J.rounds&&!J.xp,auto:()=>!params.get('mode')&&!params.get('try')&&!params.get('skill')&&!PROJECT});
 addEventListener('load',()=>{placeFb();fitView();try{if(window.ddView&&ddView.inCanvas&&ddView.inCanvas())$('bigBtn').classList.add('hidden')}catch(e){}});
 /* 📺 Present to class (?present or Shift+P): "which piece would you use?" questions for the Final Boss Class Game (c[0] is right) */
 function cgpMake(n){const out=[];for(const k of PBx.shuf(PBx.bank('use',J.course),Math.random)){if(out.length>=n)break;const c=PBx.clue(k),g=PBx.G[c.id],no=new Set(c.avoid.concat(c.ok)),tw=PBx.PAIRS.filter(p=>p[0]===c.id||p[1]===c.id).map(p=>p[0]===c.id?p[1]:p[0]),fam=PBx.ids(J.course).filter(i=>PBx.G[i].fam===g.fam),w=[...new Set(tw.concat(PBx.shuf(fam,Math.random)))].filter(i=>!no.has(i)&&PBx.inCourse(i,J.course)).slice(0,3);if(w.length<3)continue;out.push({t:'Lab equipment',q:c.text.replace(/Find (it|them)\.$/,'Which piece is it?'),c:[g.name].concat(w.map(i=>PBx.G[i].name)),x:[''].concat(w.map(i=>PBx.G[i].fact)),h:'Look for '+g.look+'.',w:g.fact})}return out}

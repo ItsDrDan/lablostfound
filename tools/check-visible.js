@@ -2,7 +2,7 @@
    Paints rooms with the page's own code, then asks the browser what is on top over each piece. Needs 65% of a piece's own dots showing. */
 const {serve,route,chromium}=require('./browser.js');const N=+process.argv[2]||6;
 (async()=>{const s=await serve(),b=await chromium.launch(),c=await b.newContext({viewport:{width:1700,height:1200}});await route(c);const p=await c.newPage();let err=0;p.on('pageerror',e=>{err++;console.log('page error',e.message)});
-await p.goto('http://127.0.0.1:'+s.address().port+'/peekabeaker/?mute=1&preview=1&mode=shift');await p.waitForTimeout(500);
+await p.goto('http://127.0.0.1:'+s.address().port+'/lablostfound/?mute=1&preview=1&mode=shift');await p.waitForTimeout(500);
 /* drawn rooms: same outlines as the painted layers, but a browser counts the clear part of a picture as solid */
 const L=await p.evaluate(async N=>{SC.pics={};const out=[],W=$('world');document.body.appendChild(W);W.style.cssText='position:fixed;left:0;top:0;width:1600px;height:1000px;z-index:99999;background:#fff';apply=()=>{};const bad={};let n=0;
  for(const sc of SC.order)for(const k of SKILLS)for(let i=0;i<N;i++){S.mode='shift';S.scene=sc;S.skill=k;J.course=i%2?'3A':'1A';startRound();W.style.cssText='position:fixed;left:0;top:0;width:1600px;height:1000px;z-index:99999;background:#fff';

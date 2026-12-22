@@ -1,4 +1,4 @@
-/* Peek-a-Beaker! · scenes.js: the rooms (isometric, 1600 × 1000), and the spots where equipment can sit.
+/* Lab Lost & Found! · scenes.js: the rooms (isometric, 1600 × 1000), and the spots where equipment can sit.
    A scene is a list of parts in painting order (back to front). Each part has a picture and the slots that sit on it, so an
    item is always painted after the furniture under it. Slots: {k: kind, x, y: where the item's bottom middle goes (for walls:
    the top middle), w, h: the largest item that fits without covering its neighbors}. tools/check.js measures the covering.

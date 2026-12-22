@@ -1,5 +1,5 @@
 {
- "title": "Peek-a-Beaker! — ItsDrDan",
+ "title": "Lab Lost & Found! — ItsDrDan",
  "author": "Dr. Dan (ItsDrDan)",
  "course": "CHEM 3A and CHEM 1A",
  "chapters": {
@@ -11,9 +11,9 @@
  "version": "1.0",
  "status": "working",
  "provides": [
-  {"what": "Lab equipment data: 64 pieces with family, plain-language look (hint), one-line fact and 1–2 uses each; 35 look-alike pairs with the difference; 7 full setups; 24 waste items sorted by Dr. Dan's containers; 15 bench hazards with the fix; and wrong(tapped, clue) feedback text", "where": "peekabeaker/gear.js (window.PB, also works in Node)", "use": "Load gear.js; PB.bank(type, course) lists clue keys, PB.clue(key) gives the text and the right pieces"},
-  {"what": "Kawaii lab equipment drawings as SVG text: 64 pieces, 15 hazards, six lab-coat animals and Nib the mouse with 10 hats, all in one outline style", "where": "peekabeaker/art.js (window.PB_ART)", "use": "PB_ART.icon('buret') returns a standalone <svg>; PB_ART.item(id, {liq, flip}) returns a group to place in a scene"},
-  {"what": "Search-and-find board builder and room viewer: seeded boards that never hide a piece or allow a second right answer, plus pan, pinch, wheel zoom and 44 px tap targets", "where": "peekabeaker/gear.js (board, hits), peekabeaker/scenes.js (rooms and places), index.html (paint, apply, itemAt)", "use": "tools/check.js and tools/check-visible.js show how to test a new room"},
-  {"what": "Room layer cutter: takes a painted room (ChatGPT paint-over of the drawn one) and cuts the furniture into layers so items still tuck behind it", "where": "peekabeaker/tools/cut-rooms.js", "use": "node tools/cut-rooms.js <folder with room-<id>.png>"}
+  {"what": "Lab equipment data: 64 pieces with family, plain-language look (hint), one-line fact and 1–2 uses each; 35 look-alike pairs with the difference; 7 full setups; 24 waste items sorted by Dr. Dan's containers; 15 bench hazards with the fix; and wrong(tapped, clue) feedback text", "where": "lablostfound/gear.js (window.PB, also works in Node)", "use": "Load gear.js; PB.bank(type, course) lists clue keys, PB.clue(key) gives the text and the right pieces"},
+  {"what": "Kawaii lab equipment drawings as SVG text: 64 pieces, 15 hazards, six lab-coat animals and Nib the mouse with 10 hats, all in one outline style", "where": "lablostfound/art.js (window.PB_ART)", "use": "PB_ART.icon('buret') returns a standalone <svg>; PB_ART.item(id, {liq, flip}) returns a group to place in a scene"},
+  {"what": "Search-and-find board builder and room viewer: seeded boards that never hide a piece or allow a second right answer, plus pan, pinch, wheel zoom and 44 px tap targets", "where": "lablostfound/gear.js (board, hits), lablostfound/scenes.js (rooms and places), index.html (paint, apply, itemAt)", "use": "tools/check.js and tools/check-visible.js show how to test a new room"},
+  {"what": "Room layer cutter: takes a painted room (ChatGPT paint-over of the drawn one) and cuts the furniture into layers so items still tuck behind it", "where": "lablostfound/tools/cut-rooms.js", "use": "node tools/cut-rooms.js <folder with room-<id>.png>"}
  ]
 }

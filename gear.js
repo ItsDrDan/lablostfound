@@ -1,4 +1,4 @@
-/* Peek-a-Beaker! · gear.js: the equipment, every clue, and the board builder. No DOM: tools/check.js loads this in Node.
+/* Lab Lost & Found! · gear.js: the equipment, every clue, and the board builder. No DOM: tools/check.js loads this in Node.
    Sources: the CHEM 3A lab manual's Equipment List, Lab Safety Contract and lab steps (Spring 2027), the lab practical
    (labpractical EQUIP + EQUIP_MORE), the CHEM 3A and CHEM 1A lab hubs, and Dr. Dan's four-container waste rule.
 
