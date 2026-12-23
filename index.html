@@ -11,7 +11,7 @@
  Deep links: ?course=1A|3A|3B&mode=school|labs|shift|daily|build|safety|chaos|class|check|rush&skill=name|shape|use|twin|kit|waste|haz|mix&scene=lab|stock|after|demo
              &lab=5a · &topic=emg|haz|fault|waste (Lab Safety) · &setup=titration (Build It) · &level=1.. (Chaos Shift)
              &lesson=1..8 · &try=<clue key> shows that clue first (vet.html) · ?mute=1 silent · ?project projector (nothing saved)
- Version 1.3 (2026-12-22).
+ Version 1.4 (2026-12-22).
 ============================================================================ -->
 <link rel="icon" type="image/webp" href="assets/logo.webp">
 <title>Lab Lost &amp; Found! • ItsDrDan • CHEM 3A • 1A • 3B</title>
@@ -212,8 +212,8 @@ body.big .play{margin:0;height:calc(100dvh - 24px);padding:0}body.big .stagebox{
   <div class="fam">🐭 Nib’s hats <span id="nibN"></span></div><div class="nibs" id="nibs"></div><div class="badges" id="badges"></div><button type="button" class="dd-btn-quiet" id="resetBtn" style="margin-top:12px">Reset progress</button></div></details>
  <details class="card fold" id="bookPanel"><summary>📒 Equipment Book <span class="badge" id="bookChip"></span></summary><div class="body"><p style="margin:4px 0">Every piece in the game, with its job. Tap one to see its look-alikes. 🥉 1 right on the first tap · 🥈 3 · 🥇 5 from at least two kinds of slips.</p><div id="book"></div></div></details>
 </div></div>
-<script src="gear.js?v=137"></script><script src="art.js?v=137"></script><script src="scenes.js?v=137"></script><script src="labs.js?v=137"></script>
-<script src="labs3b.js?v=137"></script><script src="setups.js?v=137"></script>
+<script src="gear.js?v=139"></script><script src="art.js?v=139"></script><script src="scenes.js?v=139"></script><script src="labs.js?v=139"></script>
+<script src="labs3b.js?v=139"></script><script src="setups.js?v=139"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id),PBx=window.PB,ART=window.PB_ART,SC=window.PB_SCENES,LB=window.PB_LABS,SU=window.PB_SETUPS,GAME_ID='lablostfound',GAME_NAME='Lab Lost & Found!',GAME_ICON='🔬';
@@ -256,8 +256,13 @@ const say=t=>{$('sr').textContent='';setTimeout(()=>{$('sr').textContent=String(
 
 /* ---------- building rounds ---------- */
 const order=(L)=>{const r=rp();return r?r.order(L):PBx.shuf(L,Math.random)};
-function bankFor(skill){if(skill!=='mix')return order(PBx.bank(skill,J.course));
- const L={};['name','shape','use','twin','read','waste'].forEach(t=>L[t]=order(PBx.bank(t,J.course)));if(S.mode==='rush')L.read=[];const out=[],pat=['use','twin','read','name','use','shape','waste','twin'];for(let i=0;i<60;i++){const k=L[pat[i%8]].shift();if(k)out.push(k)}return out}
+function bankFor(skill){if(skill==='waste')return wasteKeys();if(skill!=='mix')return order(PBx.bank(skill,J.course));
+ const L={};['name','shape','use','twin','read','waste'].forEach(t=>L[t]=order(PBx.bank(t,J.course)));if(S.mode==='rush')L.read=[];const out=[];while(out.length<60){const pat=PBx.shuf(['use','twin','read','name','use','shape','waste','twin'],Math.random);let n=0;pat.forEach(t=>{const k=L[t].shift();if(k){out.push(k);n++}});if(!n)break}return out}
+/* waste rounds: four waste slips at most (so the last container isn’t given away), then cleanup and spills */
+function wasteKeys(){S.spill=S.spill==='bicarb'?'citricacid':'bicarb';const w=order(PBx.bank('waste',J.course)),ids=PBx.shuf([...new Set(w.map(k=>PBx.clue(k).id))],Math.random).slice(0,J.course==='3A'?2+Math.round(Math.random()):4);
+ return w.filter(k=>ids.includes(PBx.clue(k).id)).concat(order(PBx.bank('use',J.course).filter(k=>/^use\|(dustpan|tubebrush|glassbox)\|/.test(k)).concat(PBx.bank('emg',J.course).filter(k=>{const i=PBx.clue(k).id;return i===S.spill||/dustpan|glassbox/.test(i)}))))}
+/* a different room from last time */
+function nextRoom(){const L=SC.order.filter(x=>x!==S.last);return S.last=L[Math.floor(Math.random()*L.length)]}
 const oneWaste=(c,out)=>!/waste|read/.test(c.type)||!out.some(x=>x.type===c.type);
 const hazKeys=(n,first)=>PBx.hazMix(order(PBx.bank('haz',J.course)),n,SC.all[S.scene],first);
 function make(sceneId,keys,n,o){o=o||{};const scene=SC.all[sceneId],clues=PBx.pickClues(PBx.expand(keys,PBx.rng('read'+(o.seed||Math.random()))),n,scene,o.test);if(!clues.length)return null;
@@ -272,11 +277,11 @@ function startRound(){stopClock();S.right=S.help=0;const r=rp();if(r&&S.step===0
  if(!b&&S.mode==='daily'){const d=today(),rr=PBx.rng('d'+d+J.course),day=Math.floor(Date.parse(d+'T12:00:00Z')/864e5);S.scene=SC.order[day%4];const g=t=>PBx.shuf(PBx.bank(t,J.course),rr),L={use:g('use'),twin:g('twin'),name:g('name'),shape:g('shape'),read:g('read'),waste:g('waste')},ks=[];for(let i=0;i<80;i++){const k=L[['use','twin','read','waste','name','twin','use','shape'][i%8]].shift();if(k)ks.push(k)}
   b=make(S.scene,ks,8,{seed:'daily'+d+J.course,test:oneWaste})}
  if(!b&&S.mode==='labs')b=labRoom();
- if(!b&&S.mode==='safety')b=S.saf==='fault'?faultBoard(SU.pick(order(PBx.bank('fault',J.course)),6)):(S.scene=S.saf==='emg'&&J.rounds%2?'lab':SC.order[J.rounds%4],S.saf==='haz'?make(S.scene,hazKeys(4+Math.floor(Math.random()*3)),1,{fill:26}):make(S.scene,order(PBx.bank(S.saf,J.course)),6));
- if(!b&&S.mode==='build'){S.scene=SC.order[J.rounds%4];for(const sc of [S.scene].concat(SC.order)){b=make(sc,['kit|'+SU.X[S.set].kit],1,{fill:26});if(b){S.scene=sc;break}}}
+ if(!b&&S.mode==='safety')b=S.saf==='fault'?faultBoard(SU.pick(order(PBx.bank('fault',J.course)),6)):(S.scene=nextRoom(),S.saf==='haz'?make(S.scene,hazKeys(4+Math.floor(Math.random()*3)),1,{fill:26}):make(S.scene,bankFor(S.saf),6));
+ if(!b&&S.mode==='build'){S.scene=nextRoom();for(const sc of [S.scene].concat(SC.order)){b=make(sc,['kit|'+SU.X[S.set].kit],1,{fill:26});if(b){S.scene=sc;break}}}
  if(!b&&S.mode==='chaos')b=chaosRoom();
  if(!b&&S.mode==='class')b=classRoom();
- if(!b&&(S.mode==='check'||S.mode==='rush')){S.scene=S.mode==='check'?SC.order[(J.rounds+S.step)%4]:SC.order[(J.rounds+S.step)%4];b=make(S.scene,bankFor('mix'),6,{test:oneWaste})}
+ if(!b&&(S.mode==='check'||S.mode==='rush')){S.scene=nextRoom();b=make(S.scene,bankFor('mix'),6,{test:oneWaste})}
  if(!b&&S.mode==='review'){const due=r?r.due():[];S.scene=SC.order[Math.floor(Math.random()*4)];const hz=due.filter(d=>d.key.startsWith('haz|')).map(d=>d.key.split('|')[1]).filter(x=>PBx.HAZ[x]),fk=due.map(d=>d.key).filter(k=>k.startsWith('fault|')&&PBx.clue(k)),ks=due.filter(d=>!/^(haz|fault)\|/.test(d.key)).map(d=>{if(!PBx.clue(d.key))r.forget(d.key);return d.key}).filter(k=>PBx.clue(k)&&PBx.clue(k).ok.every(i=>PBx.inCourse(i,J.course)));
   if(ks.length){for(const sc of [S.scene].concat(SC.order)){b=make(sc,ks,6);if(b){S.scene=sc;break}}}else if(hz.length)b=make(S.scene,hazKeys(Math.max(3,Math.min(5,hz.length)),hz),1,{fill:26});else if(fk.length)b=faultBoard(fk.slice(0,6));
   if(!b){S.mode='shift';S.skill='mix';return startMode()}}
@@ -307,7 +312,7 @@ function paint(){document.body.classList.toggle('pic',!!S.b.custom);document.bod
  /* decoration never covers a piece that is already in the picture behind it */
  const covers=(x,y,w,h)=>drawn.some(q=>{const ox=Math.min(x+w/2,q.x+q.w/2)-Math.max(x-w/2,q.x-q.w/2),oy=Math.min(y,q.y)-Math.max(y-h,q.y-q.h);return ox>0&&oy>0&&ox*oy>.06*q.w*q.h});
  const nibSlots=b.free.map(i=>sc.slots[i]).filter(s=>/[bs]/.test(s.k)&&s.h>=84||s.k==='f');const ns=nibSlots.length?nibSlots[Math.floor(r()*nibSlots.length)]:null;S.nibAt=null;
- const bg=SC.pics[b.scene],im=(k,v)=>`<image href="assets/rooms/${b.scene}${k}.webp?v=137" x="${v[0]}" y="${v[1]}" width="${v[2]}" height="${v[3]}" preserveAspectRatio="none" onerror="noPics('${b.scene}')"/>`;if(bg)h+=`<rect width="1600" height="1000" fill="#e9dcc9"/>`+im('',bg.all);
+ const bg=SC.pics[b.scene],im=(k,v)=>`<image href="assets/rooms/${b.scene}${k}.webp?v=139" x="${v[0]}" y="${v[1]}" width="${v[2]}" height="${v[3]}" preserveAspectRatio="none" onerror="noPics('${b.scene}')"/>`;if(bg)h+=`<rect width="1600" height="1000" fill="#e9dcc9"/>`+im('',bg.all);
  sc.parts.forEach((p,k)=>{if(!bg||p.who)h+=p.svg;else if(bg[k])h+=im('-'+k,bg[k]);p.slots.forEach(s=>{const q=by[s.i];
   if(q){drawn.push(q);h+=`<g class="it" data-n="${q.n}" transform="translate(${q.x} ${q.y})">${s.k==='w'?'':`<ellipse cx="0" cy="-1" rx="${q.w*.46}" ry="7" fill="#54405f2b"/>`}<g class="in">${q.tilt?`<g transform="rotate(${q.tilt} 0 ${s.k==='w'?-q.h:-q.h/2})">`:''}${ART.item(q.id,q)}${q.tilt?'</g>':''}</g></g>`;return}
   const nibHere=ns&&s.i===ns.i,ok=ks.filter(d=>D[d][0]<=s.w&&D[d][1]<=s.h-(nibHere?16:0)&&!covers(s.x,s.k==='w'?s.y+D[d][1]:s.y,D[d][0],D[d][1])&&(s.k==='w'?/frame|notes/:s.k==='f'?/^box|crate|plant/:nibHere?/books|box|jar|plant/:/plant|cactus|books|jar|^box|model|lamp/).test(d));
@@ -385,7 +390,7 @@ const nameOf=c=>PBx.G[c.id]?PBx.G[c.id].name:c.title||c.id;
 function grade(c,ok,slip){if(S.mode==='class')return null;const r=rp(),first=ok;let res=null;if(c.type!=='haz'&&r)res=r.answer(c.key,ok,{skill:c.type,slip:slip||''});track(c,nameOf(c),ok,slip);return res}
 function log(c,id,key,ok){if(S.mode==='class')return;if(ok){const g=J.got[id]||(J.got[id]={});if(PBx.G[id])g[c.type]=(g[c.type]||0)+1;else delete J.got[id];J.xp+=4}if(key){const r=rp();if(r)r.answer(key,ok,{skill:'haz'});track(c,PBx.HAZ[id].name,ok,'','haz|'+id)}save()}
 /* item: which slip it was, so ready.html can group misses by lab. ver 'out1' marks outcomes: 0 right, 1 wrong, 3 hint or answer shown */
-const itemOf=c=>(c.type==='read'?c.key.split('|').slice(0,2).join('|'):String(c.key||'')).slice(0,40);
+const itemOf=c=>(c.type==='read'?c.key.split('|').slice(0,2).join('|'):c.type==='lab'?c.key.split('|').slice(0,3).join('|'):String(c.key||'')).slice(0,40);
 function track(c,what,ok,slip,item){if(S.mode==='class')return;try{const m=MODES.find(x=>x.id===S.mode);if(window.ddTrack)ddTrack({game:GAME_ID,course:J.course,mode:m?m.title:'Review',topic:PBx.TYPES[c.type].label+' · '+what,correct:!!ok,slip:ok?'':String(slip||'other'),item:item||itemOf(c),ver:'out1',key:0,pick:ok?0:/hint|shown/.test(slip||'')?3:1})}catch(e){}}
 function finish(ok,q,why){const c=cur(),t=S.st[S.ci];S.phase='done';let clean=ok&&!t.miss&&!t.hint;
  if(multi(c)){clean=ok&&!t.hint&&t.miss===0;if(c.type==='kit')grade(c,ok&&!t.hint&&t.miss<2,S.slip)}else if(t.first===null){t.first=ok&&!t.hint;grade(c,t.first,ok?'hint':'shown')}
@@ -478,8 +483,10 @@ function stopClock(){clearInterval(S.tm);S.tm=0;$('timeBar').classList.add('hidd
 
 /* ---------- 🧪 Lab Day: one set per experiment ---------- */
 const curLab=()=>LB.labOf(J.course,J.lab[J.course])||LB.LABS[J.course][0],labT=l=>(l.id==='fire'?'':'Exp '+l.id+': ')+l.name;
-function labRoom(){const l=curLab(),mine=l.gear.map(g=>g[0]);let best=null;const i=J.rounds%4;for(const sc of SC.order.slice(i).concat(SC.order.slice(0,i))){const b=make(sc,LB.labKeys(J.course,l.id,order),8,{fill:28,pool:PBx.ids(J.course).concat(mine)});if(b&&(!best||b.clues.length>best.clues.length))best=b;if(best&&best.clues.length>=7)break}
- const o={gear:0,safe:1,waste:2};if(best)best.clues.sort((a,b)=>o[a.part]-o[b.part]);return best}
+function labRoom(){const l=curLab(),mine=l.gear.map(g=>g[0]);let best=null;const f=nextRoom();for(const sc of [f].concat(PBx.shuf(SC.order.filter(x=>x!==f),Math.random))){const b=make(sc,LB.labKeys(J.course,l.id,wordings),8,{fill:28,pool:PBx.ids(J.course).concat(mine)});if(b&&(!best||b.clues.length>best.clues.length))best=b;if(best&&best.clues.length>=7)break}
+ if(best)best.clues=PBx.shuf(best.clues,Math.random);return best}
+/* Lab Day: pieces asked longest ago come first, and each piece takes a wording it hasn’t used lately (the lab’s own wording a bit more often) */
+function wordings(L){const r=rp(),age=k=>r?r.age(k):0;return L.map(k=>({W:LB.words(J.course,k),t:Math.random()})).map(x=>Object.assign(x,{a:Math.max(...x.W.map(age))})).sort((a,b)=>a.a-b.a||a.t-b.t).map(x=>{const W=order(x.W);return !age(x.W[0])&&Math.random()<.5?x.W[0]:W[0]})}
 function labCard(){stopClock();renderPick();const l=curLab(),seen=new Set(),L=l.gear.map(g=>g[0]).filter(i=>!seen.has(i)&&seen.add(i));S.step=0;startRound();
  ovOpen(`<h3 id="ovT">🧪 ${esc(labT(l))}</h3><p style="margin:2px 0">${esc(l.k)}</p><div class="wear">${l.ppe.length?'<b>Wear:</b>'+l.ppe.map(i=>`<span>${ART.icon(i)}${esc(PBx.low(PBx.G[i].name))}</span>`).join(''):'<b>No chemicals today.</b> Goggles are still a good idea.'}</div>${l.note?`<p style="margin:0 0 6px;font-size:15px">${esc(l.note)}</p>`:''}${l.drain?`<p style="margin:0 0 6px;font-size:15px">${esc(LB.DRAINOK)}</p>`:''}<div class="pack${(L.length>9||l.note)?' many':''}">${L.map(i=>`<div class="stk">${ART.icon(i)}${esc(PBx.G[i].name)}</div>`).join('')}</div>`,[['Find them →',()=>{$('ov').classList.add('hidden');toClue()}]])}
 

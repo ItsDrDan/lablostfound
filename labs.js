@@ -137,7 +137,7 @@ const L3 = [
     ['anbalance', 'Record every digit, to 0.0001 g. Find the balance.', []],
     ['transferpipet', 'You are a few drops below the line. Find what adds them.', ['dropbottle', 'washbottle', 'buret']]],
     safe: [['sds', 'You will rinse with acetone. Find where you check whether it’s flammable.', ['firstaid'], 'Acetone is very flammable, so keep it away from flames.'], ['goggles', 'Your instructor may ask you to wear these for this lab. Find what protects your eyes.', GOG[2]]],
-    waste: [['wNon', 'You rinsed your flasks with acetone so they dry faster. Find where the acetone goes.', [], 'Acetone is organic and has no halogen. The salt solutions can go down the drain in this lab.']] },
+    waste: [], drain: 1 },
   { id: '12b', name: 'Citric Acid in Soda', k: 'Titrate a soda with NaOH to find how much citric acid is in it.', ppe: ['goggles', 'labcoat', 'gloves'], build: 'titration', gear: [
     ['buret', 'Find what adds the NaOH and tells you the exact volume.', ['transferpipet', 'dropbottle', 'gradpipet']],
     ['buretclamp', 'Find what holds your buret straight up.', ['utilityclamp']],
@@ -187,7 +187,9 @@ const L1 = [
     ['washbottle', 'Rinse the last solid onto the filter. Find what you use.', ['transferpipet']]],
     safe: [['fumehood', 'Copper and nitric acid make brown, toxic NO₂ gas. Find where to do this step.', [], 'NO₂ is toxic. Keep the sash at the marked line.'],
       ['eyewash', 'Nitric acid splashed in someone’s eye. Find where to take them.', EYES[0], EYES[1]], GOG],
-    waste: [['wAq', 'The colorless filtrate has dissolved salts and leftover NaOH in it. Find where it goes.', [], 'Salts and bases dissolved in water are aqueous waste. The copper is in the black solid on the filter.']] },
+    waste: [['wAq', 'The colorless filtrate has dissolved salts and leftover NaOH in it. Find where it goes.', [], 'Salts and bases dissolved in water are aqueous waste. The copper is in the black solid on the filter.'],
+      ['wNon', 'You rinsed your copper with acetone so it dries fast. Find where the used acetone goes.', [], 'Acetone is organic and has no halogen.'],
+      ['wSol', 'Your recovered copper is dry and weighed. Find where it goes.', [], 'It is a solid, so it goes in solid waste.']] },
   { id: '3a', name: 'Determination of a Chemical Formula', k: 'React zinc with iodine in methanol, then find the formula of zinc iodide.', ppe: ['goggles', 'labcoat', 'gloves'], gear: [
     ['erlenmeyer', 'Zinc and iodine react in this cone-shaped flask. Find it.', ['filterflask', 'roundbottom']],
     ['foil', 'Crimp this over the flask to keep the vapor in. Find it.', ['stopper', 'watchglass']],
@@ -251,8 +253,12 @@ const slips = L => [].concat(L.gear.map(x => ['gear', x]), L.safe.map(x => ['saf
 P.TYPES.lab = { icon: '🧪', label: 'Lab days', can: 'get everything ready for a lab' };
 P.TYPES.emg = { icon: '🚨', label: 'Emergencies', can: 'know what to do when something goes wrong' };
 P.MORE.clue.lab = p => { const q = p[1].split('-'), L = labOf(q[0], q[1]), s = L && slips(L)[+p[2]]; if (!s) return null; const [part, x] = s;
+  if (p[3]) { const a = P.clue(p[3].replace(/~/g, '|')); return a && a.ok.length === 1 && a.ok[0] === x[0] ? { id: x[0], text: a.text, ok: [x[0]], avoid: a.avoid, say: a.say || x[3] || G[x[0]].fact, part, lab: L.id, bring: a.bring || [] } : null; }
   return { id: x[0], text: x[1], ok: [x[0]], avoid: x[2] || [], say: x[3] || G[x[0]].fact, part, lab: L.id, bring: part === 'waste' ? P.WASTE_IDS.slice(0, 4).filter(i => i !== x[0]) : [] }; };
 P.MORE.bank.lab = course => [].concat(...LABS[course].map(L => slips(L).map((s, i) => 'lab|' + course + '-' + L.id + '|' + i)));
+/* other ways to ask for the same piece in a lab (its name, its uses, its look-alike slips), so the same lab reads differently each time: 'lab|3A-5a|7|use~crucible~0' */
+const words = (course, key) => { const p = key.split('|'), q = p[1].split('-'), s = slips(labOf(q[0], q[1]))[+p[2]]; if (!s || s[0] !== 'gear') return [key]; const id = s[1][0];
+  return [key].concat(P.bank('use', course).concat(P.bank('twin', course)).filter(k => { const c = P.clue(k); return c.ok.length === 1 && c.ok[0] === id; }).concat('name|' + id).map(k => key + '|' + k.replace(/\|/g, '~'))); };
 /* the slips of one lab: safety and waste first, so they always fit; the page puts them in lab order */
 function labKeys(course, id, sort) { const L = labOf(course, id), K = slips(L).map((s, i) => [s[0], 'lab|' + course + '-' + id + '|' + i]), g = t => sort(K.filter(k => k[0] === t).map(k => k[1])), s = g('safe'), w = g('waste'), e = g('gear');
   return s.slice(0, w.length ? 1 : 2).concat(w.slice(0, course === '3B' ? 2 : 1), e); }   /* CHEM 3B sorts more waste */
@@ -306,6 +312,6 @@ const CHAOS = [
 function chaos(n) { if (n <= CHAOS.length) return CHAOS[n - 1]; const r = P.rng('chaos' + n), t = P.shuf(['tilt', 'bub', 'ducks', 'swap', 'dark'], r).slice(0, 3 + (n > 15 ? 1 : 0)), o = { name: 'Chaos forever, level ' + n, say: 'You did this to yourself.', fill: 40, n: 8, types: ['twin', 'use', 'emg', 'waste'], mess: 22 };
   t.forEach(k => { o[k] = { tilt: .55, bub: 13, ducks: 6, swap: 1, dark: 1 }[k]; }); return o; }
 
-const API = { LABS, labOf, labKeys, slips, EMG, CHAOS, chaos, DRAINOK, extras: course => Object.keys(G).filter(i => G[i].lab && (/bicarb|citricacid/.test(i) || LABS[course].some(l => slips(l).some(x => x[1][0] === i)))) };
+const API = { LABS, labOf, labKeys, words, slips, EMG, CHAOS, chaos, DRAINOK, extras: course => Object.keys(G).filter(i => G[i].lab && (/bicarb|citricacid/.test(i) || LABS[course].some(l => slips(l).some(x => x[1][0] === i)))) };
 root.PB_LABS = API; if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);

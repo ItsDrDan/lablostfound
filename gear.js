@@ -271,9 +271,9 @@ add('fumehood', 'safe', 'Fume hood', 'h', 176, 236, 'a big cabinet with a slidin
 add('wAq', 'waste', 'Aqueous waste', 'fb', 74, 104, 'a white jug with a blue label and a water drop on it',
   'It takes chemicals dissolved in water: acids, bases and salts, including dissolved metals like Ag⁺ and Cu²⁺.', []);
 add('wHal', 'waste', 'Halogenated waste', 'fb', 74, 104, 'a white jug with a green label and a diamond on it',
-  'It takes organic compounds that contain a halogen, like CH₂Cl₂, plus Br₂ and I₂ solutions. NaCl and HCl don’t count.', []);
+  'It takes organic compounds that contain a halogen, like CH₂Cl₂, plus Br₂ and I₂ solutions. NaCl and HCl don’t count.', [], { c: '1A 3B' });
 add('wNon', 'waste', 'Non-halogenated organic waste', 'fb', 74, 104, 'a white jug with an orange label and a hexagon on it',
-  'It takes organic liquids with no halogen, like acetone, ethanol and hexane.', []);
+  'It takes organic liquids with no halogen, like acetone, ethanol and hexane.', [], { c: '1A 3B' });
 add('wSol', 'waste', 'Solid waste', 'fb', 82, 88, 'a wide tub with a purple label and three little rocks on it',
   'It takes solids, including precipitates and used filter paper.', []);
 add('glassbox', 'waste', 'Broken glass box', 'fb', 86, 106, 'a tall cardboard box with a slot on top and a jagged symbol on it',
@@ -448,21 +448,21 @@ const WASTE = [
   ['leftover NaOH and HCl solution from your titration', 'wAq', 'Acids and bases dissolved in water are aqueous waste.'],
   ['a tube of copper(II) sulfate, CuSO₄, solution', 'wAq', 'The copper is dissolved in water, so it is aqueous waste.'],
   ['extra silver nitrate, AgNO₃, solution', 'wAq', 'A dissolved metal salt with no organic compound is aqueous waste.'],
-  ['a salt solution, NaCl(aq)', 'wAq', 'NaCl has chlorine, but as chloride ions in a salt. Only organic halides and Br₂ or I₂ solutions count as halogenated.'],
-  ['leftover hydrochloric acid, HCl(aq)', 'wAq', 'HCl doesn’t make waste halogenated. It is an acid in water, so it is aqueous.'],
-  ['iron(III) chloride, FeCl₃, dissolved in water', 'wAq', 'It is a dissolved salt. Chloride ions don’t make it halogenated.'],
+  ['a salt solution, NaCl(aq)', 'wAq', 'NaCl has chlorine, but as chloride ions in a salt. Only organic halides and Br₂ or I₂ solutions count as halogenated.', '1A 3B'],
+  ['leftover hydrochloric acid, HCl(aq)', 'wAq', 'HCl doesn’t make waste halogenated. It is an acid in water, so it is aqueous.', '1A 3B'],
+  ['iron(III) chloride, FeCl₃, dissolved in water', 'wAq', 'It is a dissolved salt. Chloride ions don’t make it halogenated.', '1A 3B'],
   ['calcium chloride solution from a cold-pack test', 'wAq', 'It is a salt dissolved in water, so it is aqueous.', '1A 3A'],
-  ['dichloromethane, CH₂Cl₂', 'wHal', 'It is an organic compound with C–Cl bonds, so it is halogenated.'],
-  ['a solution of bromine, Br₂', 'wHal', 'Br₂ and I₂ solutions go in halogenated waste.'],
-  ['iodine, I₂, solution from an iodine test', 'wHal', 'Br₂ and I₂ solutions go in halogenated waste.'],
-  ['chloroform, CHCl₃, from an extraction', 'wHal', 'It is an organic compound with C–Cl bonds, so it is halogenated.'],
-  ['1-bromobutane, C₄H₉Br', 'wHal', 'It is an organic compound with a C–Br bond, so it is halogenated.'],
-  ['acetone you used to rinse a flask', 'wNon', 'Acetone, C₃H₆O, is organic and has no halogen.'],
-  ['leftover ethanol, C₂H₅OH', 'wNon', 'Ethanol is organic and has no halogen.'],
-  ['hexane, C₆H₁₄', 'wNon', 'Hexane is organic and has no halogen.'],
-  ['isopropyl alcohol from cleaning a cuvette', 'wNon', 'Isopropyl alcohol, C₃H₈O, is organic and has no halogen.'],
-  ['a test tube of acetone with a few drops of HCl', 'wNon', 'The acetone makes it organic waste. A little HCl doesn’t make it halogenated.'],
-  ['ethyl acetate, C₄H₈O₂', 'wNon', 'It is an organic liquid with no halogen.'],
+  ['dichloromethane, CH₂Cl₂', 'wHal', 'It is an organic compound with C–Cl bonds, so it is halogenated.', '3B'],
+  ['a solution of bromine, Br₂', 'wHal', 'Br₂ and I₂ solutions go in halogenated waste.', '3B'],
+  ['iodine, I₂, solution from an iodine test', 'wHal', 'Br₂ and I₂ solutions go in halogenated waste.', '1A 3B'],
+  ['chloroform, CHCl₃, from an extraction', 'wHal', 'It is an organic compound with C–Cl bonds, so it is halogenated.', '3B'],
+  ['1-bromobutane, C₄H₉Br', 'wHal', 'It is an organic compound with a C–Br bond, so it is halogenated.', '3B'],
+  ['acetone you used to rinse a flask', 'wNon', 'Acetone, C₃H₆O, is organic and has no halogen.', '1A 3B'],
+  ['leftover ethanol, C₂H₅OH', 'wNon', 'Ethanol is organic and has no halogen.', '3B'],
+  ['hexane, C₆H₁₄', 'wNon', 'Hexane is organic and has no halogen.', '3B'],
+  ['isopropyl alcohol from cleaning a cuvette', 'wNon', 'Isopropyl alcohol, C₃H₈O, is organic and has no halogen.', '3B'],
+  ['a test tube of acetone with a few drops of HCl', 'wNon', 'The acetone makes it organic waste. A little HCl doesn’t make it halogenated.', '1A 3B'],
+  ['ethyl acetate, C₄H₈O₂', 'wNon', 'It is an organic liquid with no halogen.', '3B'],
   ['dry silver chloride, AgCl, precipitate', 'wSol', 'It is a solid that doesn’t dissolve in water, so it goes in solid waste.'],
   ['used filter paper with dry CaCO₃ on it', 'wSol', 'Solids and used filter paper go in solid waste.'],
   ['a pile of spilled, dry copper(II) oxide powder', 'wSol', 'Dry solids go in solid waste.', '1A 3A'],
@@ -494,7 +494,22 @@ const WASTE = [
   ['a paper towel with ninhydrin on it', 'wSol', 'It is a solid with chemicals on it, so it doesn’t go in the regular trash.', '3B'],
   ['your aspirin crystals and their filter paper', 'wSol', 'They are solids. The liquid that went through the filter is non-halogenated organic waste.', '3B'],
   ['strawberry pulp in used cheesecloth', 'wSol', 'It’s a solid with detergent and salt on it.', '3B'],
-  ['a glass capillary tube you used on a TLC plate', 'glassbox', 'It is thin glass that snaps easily and can cut someone.', '3B']
+  ['a glass capillary tube you used on a TLC plate', 'glassbox', 'It is thin glass that snaps easily and can cut someone.', '3B'],
+  /* CHEM 3A only sorts aqueous, solid and glass (Dr. Dan, 2026-12-22); CHEM 1A sorts what its own labs make. New ones go at the end: saved progress uses the position. */
+  ['leftover hydrochloric acid, HCl(aq)', 'wAq', 'It is an acid dissolved in water, so it is aqueous.', '3A'],
+  ['iron(III) chloride, FeCl₃, dissolved in water', 'wAq', 'It is a salt dissolved in water, so it is aqueous.', '3A'],
+  ['test tubes of cabbage juice mixed with vinegar or ammonia', 'wAq', 'Everything in them is dissolved in water, so they are aqueous waste.', '3A'],
+  ['a flask of soda you titrated with NaOH', 'wAq', 'The acid, base and indicator are all dissolved in water, so it is aqueous.', '3A'],
+  ['test tubes of metal salt solutions from your reactions lab', 'wAq', 'Dissolved metal salts are aqueous waste.', '3A'],
+  ['a dry precipitate scraped off filter paper', 'wSol', 'A precipitate is a solid, so it goes in solid waste.', '3A'],
+  ['a cracked test tube, clean and empty', 'glassbox', 'Cracked glass goes in the broken glass box, never the regular trash.'],
+  ['leftover iodine, I₂, in methanol', 'wHal', 'I₂ solutions go in halogenated waste.', '1A'],
+  ['acetone you used to dry your copper', 'wNon', 'Acetone is organic and has no halogen.', '1A'],
+  ['a deep blue solution of copper and ammonia', 'wAq', 'Dissolved metals are aqueous waste. Never pour copper down the sink.', '1A'],
+  ['leftover zinc, clean and dry', 'wSol', 'It is a solid, so it goes in solid waste.', '1A'],
+  ['a broken glass pipet, rinsed and empty', 'glassbox', 'Broken glass goes in the broken glass box, never the regular trash.'],
+  ['a watch glass with a chip in its rim, clean', 'glassbox', 'A chipped edge can cut someone, so it goes in the broken glass box.'],
+  ['a spill of dry sodium chloride you swept up', 'wSol', 'It is a dry solid with nothing dissolved in water, so it goes in solid waste.', '3A']
 ];
 const WASTE_IDS = ['wAq', 'wHal', 'wNon', 'wSol', 'glassbox'];
 
@@ -641,7 +656,7 @@ const SHAPE_AVOID = { wAq: ['wHal', 'wNon'], wHal: ['wAq', 'wNon'], wNon: ['wAq'
 const NO_SHAPE = ['wAq', 'wHal', 'wNon', 'fumehood', 'wSol', 'sds', 'filterpaper'];
 
 function bank(type, course) {
-  const L = ids(course), ok = k => { const c = clue(k); return c && c.ok.every(x => HAZ[x] || inCourse(x, course)) && (c.bring || []).every(x => inCourse(x, course)); };
+  const L = ids(course), ok = k => { const c = clue(k); return c && c.ok.every(x => HAZ[x] || inCourse(x, course)) && (c.bring || []).every(x => WASTE_IDS.includes(x) || inCourse(x, course)); };
   let out = MORE.bank[type] ? MORE.bank[type](course) : [];
   if (type === 'name') out = L.map(i => 'name|' + i);
   if (type === 'shape') out = L.filter(i => !NO_SHAPE.includes(i)).map(i => 'shape|' + i);
@@ -710,7 +725,7 @@ function place(list, scene, r) {
 function board(o) {
   const { scene, clues, course = '1A', seed = Math.random(), fill = 28 } = o, r = rng(seed), safety = clues.some(c => c.type === 'haz');
   const must = new Set(), no = new Set(), okAll = new Set();
-  clues.forEach(c => { c.ok.forEach(i => { must.add(i); okAll.add(i); }); (c.bring || []).forEach(i => must.add(i)); c.avoid.forEach(i => no.add(i)); });
+  clues.forEach(c => { c.ok.forEach(i => { must.add(i); okAll.add(i); }); (c.bring || []).forEach(i => inCourse(i, course) && must.add(i)); c.avoid.forEach(i => no.add(i)); });
   if (scene.slots.some(s => s.k === 'h') && !no.has('fumehood')) must.add('fumehood');
   Object.keys(G).forEach(i => { if (G[i].contains && G[i].contains.some(x => okAll.has(x))) no.add(i); });
   if (!clues.some(c => c.type === 'waste') && okAll.size) WASTE_IDS.slice(0, 4).forEach(i => { if (!must.has(i) && r() < .5) no.add(i); });

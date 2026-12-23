@@ -1,6 +1,6 @@
 # Lab Lost & Found!
 
-Search-and-find game for chemistry lab equipment, CHEM 3A, CHEM 1A and CHEM 3B. Current version: 1.3 (1.2 live since 2026-12-22 at https://itsdrdan.github.io/lablostfound/; hidden from the Study Hub until Dr. Dan vets it).
+Search-and-find game for chemistry lab equipment, CHEM 3A, CHEM 1A and CHEM 3B. Current version: 1.4 (live at https://itsdrdan.github.io/lablostfound/; vetted by Dr. Dan 2026-12-22, on the Study Hub and in the Arcade).
 
 Otti the otter runs the stockroom. Read the slip, find the piece in the room, learn what it is for.
 
@@ -21,3 +21,5 @@ Otti the otter runs the stockroom. Read the slip, find the piece in the room, le
 - **Checks:** `tools/check.js` (clues and boards), `tools/check-visible.js` (every piece can be seen), `tools/check-play.js` (plays it at six screen sizes; run parts `a` and `b` at the same time to save time).
 - **Painted rooms:** see `ART-BRIEF.md`; `tools/cut-rooms.js` cuts them into layers. If a picture can't load, the drawn room shows instead. Done 2026-12-22: 4 rooms, logo, 10 mode icons (`mode-icons-2.png` has the 5 for v1.2). Full-size originals: `Study Games/Lab Lost and Found art source/`.
 - **Dr. Dan's calls (2026-12-22):** CHEM 3A 1a and 9a: lab coat yes, goggles up to the instructor. Dry citric acid in 7a: aqueous waste or the sink. CHEM 1A: students spread out across the hoods; gloves for acids, bases and anything harmful to skin. Eyewash: 15 minutes, then medical care if needed. Used TLC plates usually go in the trash, so no slip asks for them.
+- **Waste by class (Dr. Dan, 2026-12-22):** CHEM 3A sorts aqueous, solid and broken glass only; the two organic containers never appear in its rooms. CHEM 1A sorts what its own labs make. CHEM 3B gets the full organic set. `tools/check.js` enforces it.
+- **Variety (v1.4):** Lab Day asks for the same piece in different ways (`PB_LABS.words`), slips come in random order, and the room is never the same twice in a row.
