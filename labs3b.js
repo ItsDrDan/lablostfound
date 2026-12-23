@@ -1,0 +1,241 @@
+/* Lab Lost & Found! · labs3b.js: CHEM 3B lab days (organic and biochemistry). Loads after labs.js. No DOM.
+   Every slip follows the CHEM 3B OER lab manual (Fall 2026 edition): its Hazards, Waste Instructions, Materials and steps.
+   Experiments 1 and 2 and the two workshops use only model kits, so they have no set.
+   Waste follows the manual's four containers: anything with an organic halide, Br₂ or I₂ is halogenated, even mixed with other things. */
+(function (root) {
+'use strict';
+const P = root.PB || require('./gear.js'), L = root.PB_LABS || require('./labs.js'), add = P.add, X = { lab: 1 };
+add('modelkit', 'lab', 'Model kit', 'b', 116, 66, 'an open blue box full of small colored balls', 'Black is carbon, white is hydrogen, red is oxygen and blue is nitrogen in most kits. Return every piece.', [], X);
+add('bluelitmus', 'lab', 'Blue litmus paper', 'bs', 46, 64, 'a small clear vial full of thin blue strips', 'It turns red when it touches an acid, such as moist HBr gas.', [], X);
+add('parafilm', 'lab', 'Parafilm', 'bs', 86, 48, 'a small flat box with a clear, stretchy sheet coming out', 'It stretches over a beaker to seal in solvent vapor.', [], X);
+add('pencil', 'lab', 'Pencil', 'wL', 22, 112, 'a thin yellow stick with a sharp point and a pink end', 'Use it to mark a TLC plate. Ink would dissolve in the solvent and run up the plate.', [], X);
+add('timer', 'lab', 'Timer', 'bs', 64, 70, 'a round green face with two hands and a button on top', 'It tells you when to read a test. Some colors change if you wait too long.', [], X);
+add('zipbag', 'lab', 'Zip-top bag', 'bs', 74, 78, 'a clear flat pouch with something red and mushy inside', 'You mash the strawberry in it, so nothing splashes.', [], X);
+add('woodstick', 'lab', 'Wood sticks', 'wL', 30, 118, 'two thin, flat, tan sticks', 'They scoop a bit of a waxy solid, or wind up strands of DNA.', [], X);
+P.PAIRS.push(...[
+  ['pencil', 'marker', 'Pencil doesn’t dissolve in TLC solvent. Marker ink does, and it runs up the plate. Use the marker for glassware.'],
+  ['bluelitmus', 'litmus', 'Blue litmus turns red in acid. Red litmus turns blue in base.'],
+  ['bluelitmus', 'phpaper', 'Litmus only tells you acid or base. pH paper has a color chart, so you can estimate a number.'],
+  ['parafilm', 'foil', 'Parafilm stretches and sticks to glass, but it melts. Foil can stand heat.'],
+  ['woodstick', 'stirrod', 'A stirring rod is smooth glass. A wood stick is rough, so DNA and waxy solids cling to it better. You throw it away after.'],
+  ['zipbag', 'cheesecloth', 'The bag holds everything in while you mash. Cheesecloth lets the juice through.']
+].map(p => Object.assign(p, { lab: 1 })));
+
+const EYES = [['shower'], 'Flush for at least 15 minutes with your eyelids open, and have someone tell your instructor.'];
+const GOG = ['goggles', 'Find what protects your eyes. It goes on first and stays on until everyone is done.', ['eyewash', 'fumehood', 'labcoat', 'gloves']];
+const glove = (t, say) => ['gloves', t, ['tongs', 'forceps', 'labcoat', 'goggles'], say];
+const TUBE = ['beaker', 'erlenmeyer', 'watchglass', 'evapdish', 'tuberack', 'spotplate', 'fermtube', 'roundbottom'], CYL = ['buret', 'beaker', 'volpipet', 'transferpipet'], DROP = ['dropbottle', 'washbottle', 'buret', 'capillary'], SCOOP = ['forceps', 'weighboat', 'woodstick'], HOLD = ['utilityclamp', 'tongs', 'beakertongs', 'gloves'];
+const RACK = t => ['tuberack', t, ['beaker', 'tubeclamp', 'spotplate']], BATH = t => ['hotplate', t, ['hairdryer']], THERM = t => ['thermometer', t, ['hotplate']];
+const LABS = [
+  { id: '3', name: 'Hydrocarbons', k: 'Compare an alkane, an alkene and an aromatic with bromine and KMnO₄, then identify an unknown.', ppe: ['goggles', 'labcoat', 'gloves'], gear: [
+    ['testtube', 'Mix 15 drops of cyclohexene with a few drops of bromine solution. It has to be dry. Find what you use.', TUBE],
+    RACK('Find what holds your four labeled tubes in the hood.'),
+    ['transferpipet', 'Count out 15 drops of cyclohexane. Find the tool.', DROP],
+    ['scoopula', 'Move a few crystals of benzoic acid. Find the tool.', SCOOP, 'Scoop a little with the tip. Your manual calls it a spatula.'],
+    ['bluelitmus', 'Wet a strip of this and hold it over the tube. It turns red if HBr gas comes off. Find it.', ['litmus', 'phpaper'], 'HBr is an acid. Never smell a bromine tube to check for it.'],
+    ['marker', 'Label every tube before you fill it. Find what you write with.', ['pencil']],
+    ['evapdish', 'Your instructor lights 5 drops of each liquid in this white bowl, in the hood. Find it.', ['watchglass', 'crucible', 'beaker', 'mortar'], 'Porcelain can take the heat. Keep your own bottles capped and far away.'],
+    ['modelkit', 'Build ethene, propene and ethyne. Find what you build them with.', []]],
+    safe: [['fumehood', 'You are about to open the bromine solution. Find where to work.', [], 'Bromine burns skin, and CH₂Cl₂ gives off harmful vapor. Keep the tubes in the hood, too.'],
+      glove('Bromine can burn your skin. Find what protects your hands.', 'If bromine gets on your skin, rinse with water for 15 minutes and tell your instructor.')],
+    waste: [['wHal', 'Your bromine test tubes are done. Find where they go.', [], 'They hold Br₂, CH₂Cl₂ and brominated products. All of those are halogenated.'],
+      ['wNon', 'Your KMnO₄ tubes hold cyclohexane, cyclohexene and toluene. Find where they go.', [], 'The hydrocarbons are organic, with no halogen. The KMnO₄ doesn’t change that.'],
+      ['wAq', 'This tube has only NaCl and water in it. Find where it goes.', [], 'There’s no organic compound in it. The chloride in NaCl is an ion, so it isn’t halogenated.'],
+      ['wSol', 'You are done with the benzoic acid crystals. Find where they go.', [], 'They are a dry solid, so they go in solid waste.']] },
+  { id: '4', name: 'Alcohols and Phenols', k: 'Sort alcohols into 1°, 2° and 3° with the Lucas test, and find a phenol with FeCl₃.', ppe: ['goggles', 'labcoat', 'gloves'], build: 'bath', gear: [
+    ['testtube', 'Add Lucas reagent to 5 drops of an alcohol. It has to be dry. Find what you mix them in.', TUBE],
+    ['timer', 'Watch each Lucas tube for up to 10 minutes. Find what keeps track.', []],
+    BATH('Warm your water bath to 50 to 60 °C. Ethanol is flammable, so no flames. Find the heat source.'),
+    ['beaker', 'Find the wide glass for the water bath.', ['erlenmeyer', 'evapdish']],
+    THERM('Find what tells you when the bath gets to 50 °C.'),
+    ['tubeclamp', 'Lower a tube into the warm bath. Find what you hold it with.', HOLD],
+    ['stirrod', 'Dip this glass rod into the mixture, then touch it to pH paper. Find it.', ['transferpipet', 'thermometer', 'woodstick', 'capillary'], 'Never dip the paper into the tube.'],
+    ['phpaper', 'Find what gives you a pH number from a color chart.', ['litmus', 'bluelitmus']],
+    RACK('Find what keeps your seven Lucas tubes in order.')],
+    safe: [['fumehood', 'You are adding Lucas reagent. Find where to do it.', [], 'It’s ZnCl₂ in concentrated HCl, and it gives off choking fumes.'],
+      ['eyewash', 'Lucas reagent splashed in your partner’s eye. Find where to take them.', EYES[0], EYES[1]], GOG],
+    waste: [['wHal', 'Your Lucas tubes are done, even the ones that stayed clear. Find where they go.', [], 'The Lucas test makes alkyl chlorides, which have C–Cl bonds. All the Lucas tubes go together.'],
+      ['wNon', 'Your FeCl₃ tubes hold alcohols and salicylic acid. Find where they go.', [], 'Those are organic compounds. The chloride in FeCl₃ is an ion, so it doesn’t make them halogenated.'],
+      ['wSol', 'A paper towel has Lucas reagent on it. Find where it goes.', [], 'Towels and gloves with chemicals on them go in solid waste, not the trash.']] },
+  { id: '5', name: 'Aldehydes and Ketones', k: 'Look for a silver mirror with Tollens’ reagent and yellow iodoform with iodine.', ppe: ['goggles', 'labcoat', 'gloves'], build: 'bath', gear: [
+    ['testtube', 'The silver mirror forms on the inside of this. It has to be very clean. Find it.', TUBE],
+    ['gradcyl', 'Measure 2 mL of Tollens’ reagent. Find the tool.', CYL],
+    ['transferpipet', 'Add 10 drops of NaOH to each tube. Find the tool.', DROP],
+    BATH('Heat the water bath with no flame. Find what you use.'),
+    THERM('Keep the bath between 50 and 60 °C. Find what you check it with.'),
+    ['tubeclamp', 'Lift a tube out of the warm bath. Find what you hold it with.', HOLD],
+    ['marker', 'Five tubes look the same. Find what you label them with.', ['pencil']],
+    ['modelkit', 'Turn propanal into propanoic acid by adding one O atom. Find what you build it with.', []],
+    RACK('Find what holds your tubes while you look for a yellow solid.')],
+    safe: [glove('Tollens’ reagent leaves black stains that don’t wash off. Find what protects your hands.', 'The silver nitrate turns skin black hours later. The NaOH in it can burn you, too.'),
+      ['sds', 'Find where you check whether it’s safe to breathe the vapor of 2,3-butanedione.', ['firstaid'], 'Breathing it again and again can cause lung disease. Waft once, then put the cap back on.'], GOG],
+    waste: [['wNon', 'You just saw a silver mirror. Find where the Tollens’ mixture goes, right away.', [], 'It holds an aldehyde, which is organic. Never save it, because it can form explosive silver compounds.'],
+      ['wHal', 'Your iodoform tubes have a yellow solid and brown liquid. Find where they go.', [], 'Iodoform, CHI₃, is an organic halide, and the brown color is I₂.']] },
+  { id: '6', name: 'Carboxylic Acids and Esters', k: 'Turn acids and alcohols into esters that smell like fruit, then break one apart.', ppe: ['goggles', 'labcoat', 'gloves'], gear: [
+    BATH('Keep a beaker of water boiling, away from any flame. Find the heat source.'),
+    ['beaker', 'Find the wide glass that holds the boiling water.', ['erlenmeyer', 'evapdish']],
+    ['testtube', 'Mix 3 mL of an alcohol with 1 mL of acetic acid. Find what you heat them in.', TUBE],
+    ['tubeclamp', 'Take a tube out of the boiling water. Find what you hold it with.', HOLD],
+    ['gradcyl', 'Measure 3 mL of 1-propanol. Find the tool.', CYL],
+    ['scoopula', 'Add a little solid salicylic acid. Find the tool.', SCOOP, 'Scoop a little with the tip. Your manual calls it a spatula.'],
+    ['bluelitmus', 'Add HCl until a drop turns this paper red. Find it.', ['litmus', 'phpaper']],
+    ['stirrod', 'Dip this glass rod into the tube, then touch it to the litmus paper. Find it.', ['transferpipet', 'thermometer', 'woodstick', 'capillary']],
+    ['modelkit', 'Take water out of acetic acid and methanol to make an ester. Find what you build it with.', []]],
+    safe: [['fumehood', 'You need glacial acetic acid and 85% phosphoric acid. Find where you pour them.', [], 'Both cause bad burns, and acetic acid vapor stings. Point the tube away from everyone.'],
+      ['sds', 'One ester uses methanol. Find where you look up how toxic it is.', ['firstaid'], 'Methanol is toxic to swallow, to breathe and on your skin. Methyl salicylate is toxic to swallow, too.'], ['eyewash', 'NaOH splashed in someone’s eye. Find where to take them.', EYES[0], EYES[1]], GOG],
+    waste: [['wNon', 'Your tube smells like pears. It’s an ester, an alcohol and an acid. Find where it goes.', [], 'They are organic, with no halogen.'],
+      ['wNon', 'Your methyl salicylate tube now has NaOH and HCl in it. Find where it goes.', [], 'It still holds organic compounds. HCl doesn’t make it halogenated.']] },
+  { id: '7', name: 'Amines and Amides', k: 'Test how basic amines are, then break amides apart with acid and base.', ppe: ['goggles', 'labcoat', 'gloves'], gear: [
+    ['testtube', 'Mix 5 drops of aniline with 2 mL of water. Find what you mix them in.', TUBE],
+    ['gradcyl', 'Measure 2 mL of 10% HCl. Find the tool.', CYL],
+    ['stirrod', 'Mix each tube with this. Rinse it and dry it before the next one. Find it.', ['thermometer', 'stirbar', 'woodstick', 'scoopula']],
+    ['phpaper', 'Find what shows how basic each amine is, using a color chart.', ['litmus', 'bluelitmus']],
+    ['litmus', 'Hold a wet strip of this over the hot tube. It turns blue if ammonia comes off. Find it.', ['phpaper', 'bluelitmus']],
+    ['tubeclamp', 'Move a tube into the boiling water. Find what you hold it with.', HOLD],
+    BATH('Boil the water bath in the hood. No flames, and the triethylamine stays far from the heat. Find the heat source.'),
+    ['beaker', 'Find the wide glass for the boiling water.', ['erlenmeyer', 'evapdish']],
+    ['scoopula', 'Add just the tip of this full of acetamide. Find it.', SCOOP, 'Your manual calls it a spatula. Acetamide may cause cancer, so use only a little and wear gloves.'],
+    ['modelkit', 'Show how the lone pair on N picks up H⁺. Find what you build it with.', []]],
+    safe: [['fumehood', 'You are opening the aniline. Find where to work.', [], 'Aniline is toxic to breathe and to touch. Waft it only inside the hood.'],
+      glove('Aniline can go right through your skin. Find what protects your hands.', 'If it touches your skin, wash with soap and water right away and tell your instructor.'), GOG],
+    waste: [['wNon', 'Your amine tubes have HCl in them now. Find where they go.', [], 'Amines are organic with no halogen. HCl only makes a salt, not an organic halide.'],
+      ['wNon', 'Your acetamide tubes have cooled down. Find where they go.', [], 'They hold organic compounds with no halogen. Let hot tubes cool first.']] },
+  { id: '8', name: 'Tests for Carbohydrates', k: 'Use yeast, Benedict’s, Seliwanoff’s and iodine to identify an unknown sugar.', ppe: ['goggles', 'labcoat', 'gloves'], gear: [
+    ['fermtube', 'Yeast turns sugar into CO₂. Find what traps the gas.', []],
+    ['balance', 'Weigh about 0.2 g of yeast. You don’t need 4 decimal places. Find the quick balance.', ['anbalance']],
+    ['spotplate', 'Put 5 drops of each sugar in its own well, then add 1 drop of iodine. Find it.', ['testtube', 'tuberack', 'watchglass']],
+    ['testtube', 'Heat a sugar with Benedict’s reagent. Find what you heat it in.', TUBE],
+    RACK('You have seven Benedict’s tubes to keep in order. Find what holds them.'),
+    ['tubeclamp', 'Take a tube out of the boiling water. Find what you hold it with.', HOLD],
+    ['timer', 'Fructose turns red in 1 minute, but glucose takes longer. Find what keeps track.', []],
+    ['litmus', 'Add NaOH until a drop turns this paper blue. Then the HCl is all used up. Find it.', ['bluelitmus', 'phpaper']],
+    BATH('Boil a beaker of water at your bench. Find what heats it.')],
+    safe: [glove('Seliwanoff’s reagent has HCl in it. Find what protects your hands.', 'It also has resorcinol, which irritates skin.'),
+      ['glassbox', 'One of your test tubes has a crack. Don’t heat it! Find where it goes.', ['dustpan'], 'Cracked glass can break in boiling water.'],
+      ['eyewash', 'Hot Seliwanoff’s reagent splashed in someone’s eye. Find where to take them.', EYES[0], EYES[1]]],
+    waste: [['wHal', 'Your spot plate is full of iodine and starch. Find where its rinse goes.', [], 'I₂ solutions are halogenated. Rinse the plate with a little acetone into the same container.'],
+      ['wAq', 'Your Benedict’s tubes are green, orange and blue. Find where they go.', [], 'They hold copper and sugar in water. Never pour copper down the drain.'],
+      ['wNon', 'Your Seliwanoff’s tubes are red. Find where they go.', [], 'Resorcinol is an organic reagent. The HCl in it doesn’t make it halogenated.']] },
+  { id: '9', name: 'Lipids', k: 'Compare fats and oils, test them for C=C bonds, then make hand lotion. Don’t use it on your skin or take it home.', ppe: ['goggles', 'labcoat', 'gloves'], gear: [
+    ['stopper', 'Shake a tube of oil and water. Find what keeps it in.', ['watchglass', 'parafilm'], 'Hold it down with your thumb. Never use one with CH₂Cl₂, because the vapor can pop it out.'],
+    ['mortar', 'Grind up a vitamin A tablet. Find what you use.', []],
+    ['woodstick', 'Glide this along the waxy stearic acid to pick some up. Then throw it away. Find it.', ['scoopula', 'forceps', 'stirrod']],
+    ['balance', 'Weigh 3 g of stearic acid for your lotion. Find the quick balance.', ['anbalance'], 'Tare the beaker first, then add the solid right into it.'],
+    ['gradcyl', 'Measure 50 mL of water for the lotion. Find the tool.', CYL],
+    ['beaker', 'Melt the waxes in this wide glass. Find it.', ['erlenmeyer', 'evapdish', 'mortar']],
+    THERM('Both beakers should reach about 80 °C. Find what you check them with.'),
+    ['tongs', 'Hold the small beaker in the hot water with these metal grippers. Find them.', ['beakertongs', 'forceps', 'tubeclamp', 'gloves'], 'Your manual uses crucible tongs for this small beaker. Get a good grip before you lift.'],
+    ['wiregauze', 'The beaker is 80 °C. Find the safe place to set it down.', ['hotplate']],
+    ['stirrod', 'Stir for 3 to 5 minutes, until the lotion is smooth. Find what you stir with.', ['stirbar', 'thermometer', 'woodstick', 'scoopula']]],
+    safe: [['fumehood', 'You are dissolving olive oil in CH₂Cl₂. Find where to do it.', [], 'CH₂Cl₂ evaporates fast, and its vapor is harmful. It may cause cancer.'],
+      glove('Bromine solution causes bad burns. Find what protects your hands.', 'If it touches your skin, rinse for 15 minutes and tell your instructor.'), GOG],
+    waste: [['wHal', 'Your oils are in CH₂Cl₂ with bromine. Find where they go.', [], 'CH₂Cl₂ and Br₂ are both halogenated.'],
+      ['wNon', 'This tube has only olive oil and water in it. Find where it goes.', [], 'Oil is organic with no halogen. It would clog the drain, too.']] },
+  { id: '10', name: 'Aspirin and Analgesics', k: 'Make aspirin, collect it by vacuum, then check pain relievers with TLC.', ppe: ['goggles', 'labcoat', 'gloves'], build: 'vacuum', gear: [
+    ['erlenmeyer', 'Mix salicylic acid and acetic anhydride in this dry, cone-shaped flask. Find it.', ['filterflask', 'roundbottom', 'beaker']],
+    ['icebath', 'The aspirin is still dissolved. Find what cools it so crystals form.', []],
+    ['buchner', 'Find the flat-bottomed funnel that collects the crystals.', []],
+    ['filterflask', 'Find the thick flask with a side arm. Clamp it, so it can’t tip.', [], 'Check it for cracks first, because cracked glass can implode under vacuum. Take the hose off before you turn the vacuum off.'],
+    ['filterpaper', 'Lay this flat and wet it with ice-cold water, so it seals. Find it.', ['cheesecloth']],
+    ['washbottle', 'Rinse the crystals with ice-cold water. Find what squirts it.', ['transferpipet']],
+    ['watchglass', 'Let your crystals dry on this curved glass, then weigh it. Find it.', ['evapdish', 'beaker', 'weighboat']],
+    ['mortar', 'Crush an aspirin tablet from the store. Find what you use.', []],
+    ['capillary', 'Put a tiny spot of each pain reliever on the plate. Find what you spot it with.', ['transferpipet', 'dropbottle', 'woodstick']],
+    ['uvlamp', 'Find what makes the pain reliever spots show up as dark marks.', ['ninspray']]],
+    safe: [['fumehood', 'You are pouring acetic anhydride. Find where to do it.', [], 'It burns skin, and its vapor hurts your eyes and lungs. Keep your face away from the flask.'],
+      ['uvlamp', 'Never look right into this. Look at the plate. Find it.', ['ninspray'], 'UV light can burn your eyes and your skin.'], glove('85% phosphoric acid can burn you. Find what protects your hands.', 'If it touches your skin, rinse for 15 minutes and tell your instructor.')],
+    waste: [['wNon', 'The liquid in the filter flask (the filtrate) has acetic acid in it. Find where it goes.', [], 'Acetic acid is organic, with no halogen.'],
+      ['wSol', 'You are done testing your aspirin. Find where the crystals go.', [], 'They are solids. Never taste them! They aren’t pure.'],
+      ['glassbox', 'You are done with a glass capillary tube. Find where it goes.', ['dustpan'], 'The ends are sharp, so it goes with broken glass.']] },
+  { id: '11', name: 'Amino Acids', k: 'Separate amino acids on a TLC plate and turn them purple with ninhydrin.', ppe: ['goggles', 'labcoat', 'gloves'], build: 'tlc', gear: [
+    ['tlcplate', 'Hold this by its edges and never touch the white coating. Find it.', []],
+    ['pencil', 'Draw a line 1.5 cm from the bottom of the plate. Find what you draw it with.', ['marker'], 'Ink would dissolve and run up the plate.'],
+    ['ruler', 'Measure from the line to each spot, to the nearest 0.1 cm. Find the tool.', [], 'Measure to the middle of each spot. You need the distance for its Rf value.'],
+    ['capillary', 'Touch a tiny drop of each amino acid to its mark. Find the tool.', ['transferpipet', 'dropbottle', 'woodstick']],
+    ['parafilm', 'Stretch this over the beaker, so the air inside fills with vapor. Find it.', ['foil', 'watchglass', 'tlctank']],
+    ['forceps', 'Lift the wet plate out without touching it. Find the tool.', ['tongs', 'gloves', 'scoopula']],
+    ['ninspray', 'Amino acids have no color. Find what turns their spots purple.', ['uvlamp']],
+    ['hairdryer', 'Warm the plate for 3 to 5 minutes until the spots show up. Find what you use.', ['hotplate']],
+    ['gradcyl', 'Measure 20 mL of isopropyl alcohol for the solvent. Find the tool.', CYL]],
+    safe: [['fumehood', 'You are spraying ninhydrin. Find where to do it.', [], 'Spray lightly, and don’t breathe the mist.'],
+      glove('Your fingertips have amino acids on them! Find what keeps them off the plate.', 'They would show up as extra purple spots. Ninhydrin stains your skin, too.'), GOG],
+    waste: [['wNon', 'Your TLC solvent is isopropyl alcohol and ammonia. Find where it goes.', [], 'Isopropyl alcohol is organic, with no halogen. Pour it out in the hood.'],
+      ['wSol', 'You are done with your purple-spotted plate. Find where it goes.', [], 'It is a solid with chemicals on it.'],
+      ['glassbox', 'Your capillary tube snapped. Find where the pieces go.', ['dustpan'], 'It’s thin, sharp glass.']] },
+  { id: '12', name: 'Peptides and Proteins', k: 'Unfold egg white five ways, get casein from milk, and run two color tests. Allergic to eggs or milk? Tell your instructor first.', ppe: ['goggles', 'labcoat', 'gloves'], build: 'gravity', gear: [
+    ['cheesecloth', 'Strain the egg white and water. Find the cloth that catches the clumps.', ['filterpaper', 'funnel', 'buchner']],
+    ['funnel', 'Your casein is ready to filter. Find the cone that holds the paper.', ['buchner']],
+    ['beaker', 'Warm 20 mL of milk in this wide glass. Find it.', ['erlenmeyer', 'evapdish']],
+    THERM('Take the milk off the heat at about 50 °C. Find what you check it with.'),
+    ['transferpipet', 'Add acetic acid to the milk one drop at a time. Find the tool.', DROP],
+    ['phpaper', 'Casein clumps when the pH is just right. Find what tells you the pH.', ['litmus', 'bluelitmus']],
+    ['watchglass', 'Weigh your casein on this curved glass. Find it.', ['evapdish', 'beaker', 'weighboat']],
+    ['testtube', 'Mix 2 mL of gelatin with NaOH and CuSO₄. Find what you mix them in.', TUBE],
+    ['tubeclamp', 'Lower a tube of egg white into boiling water. Find what you hold it with.', HOLD],
+    ['modelkit', 'Your group adds one amino acid to the class chain. Find what you build it with.', []]],
+    safe: [glove('Silver nitrate leaves brown-black stains for days. Find what protects your hands.', 'Nitric acid also turns skin yellow, because skin is protein.'),
+      ['eyewash', 'Nitric acid splashed in someone’s eye. Find where to take them.', EYES[0], EYES[1]], GOG],
+    waste: [['wAq', 'Your biuret tubes are violet and blue. Find where they go.', [], 'They hold copper and protein in water.'],
+      ['wNon', 'Your ninhydrin tubes turned purple. Find where they go.', [], 'Ninhydrin is an organic reagent, with no halogen.'],
+      ['wAq', 'This tube has egg white and silver nitrate in it. Find where it goes.', [], 'It’s a metal salt in water with a protein, so it is aqueous.']] },
+  { id: '13', name: 'Enzymes', k: 'See how temperature, pH and inhibitors change how fast amylase breaks down starch.', ppe: ['goggles', 'labcoat', 'gloves'], gear: [
+    ['spotplate', 'Put 4 drops of each mixture in a well and add 1 drop of iodine. Find it.', ['testtube', 'tuberack', 'watchglass']],
+    ['icebath', 'One pair of tubes has to be at about 0 °C. Find where they go.', [], 'Cold slows the enzyme down.'],
+    BATH('One pair of tubes has to be at 100 °C. Find what boils the water.'),
+    THERM('Record the temperature of each bath. Find the tool.'),
+    ['timer', 'Test your tubes at 0, 5 and 10 minutes. Find what keeps track.', []],
+    ['transferpipet', 'Use a new one for each tube, so enzyme doesn’t get carried over. Find it.', DROP],
+    RACK('Find what holds all your tubes in the 37 °C bath.'),
+    ['gradcyl', 'Measure 4 mL of starch solution. Find the tool.', CYL],
+    ['tubeclamp', 'Get a tube out of the boiling water. Find what you hold it with.', HOLD],
+    ['testtube', 'Warm the starch and the amylase in separate ones of these before you mix. Find one.', TUBE]],
+    safe: [glove('Iodine and silver nitrate both stain. Find what protects your hands.', 'Take them off before you touch your phone or your face.'), ['labcoat', 'Iodine stains clothes brown. Find what covers yours.', ['gloves', 'goggles']], GOG],
+    waste: [['wHal', 'Your spot plate has iodine in every well. Find where its rinse goes.', [], 'I₂ solutions are halogenated, even one drop.'],
+      ['wAq', 'Your Benedict’s tubes are orange. Find where they go.', [], 'They hold copper and sugar in water.'],
+      ['wNon', 'This amylase tube has 95% ethanol in it. Find where it goes.', [], 'Ethanol is organic, with no halogen.']] },
+  { id: '14', name: 'Vitamins', k: 'Titrate vitamin C with iodine, and see how much boiling destroys.', ppe: ['goggles', 'labcoat', 'gloves'], build: 'iodine', gear: [
+    ['buret', 'Find what adds the iodine and tells you the volume to 0.01 mL.', ['transferpipet', 'dropbottle', 'gradpipet']],
+    ['buretclamp', 'Find what holds the buret straight up.', ['utilityclamp']],
+    ['erlenmeyer', 'Swirl the juice and starch in this cone-shaped flask. Find it.', ['beaker', 'filterflask', 'roundbottom', 'volflask']],
+    ['funnel', 'Fill the buret below eye level with this, then take it out. Find it.', ['buchner'], 'If you leave it in, a late drop changes your reading.'],
+    ['mortar', 'Crush the 100-mg vitamin C tablet. Find what you use.', []],
+    ['cheesecloth', 'Your orange juice has a lot of pulp. Find what strains it out.', ['filterpaper']],
+    ['gradcyl', 'Measure 50 mL of distilled water. Find the tool.', ['beaker', 'volpipet', 'transferpipet']],
+    ['hotplate', 'Boil the juice for 10 or 30 minutes. Find what heats it.', ['hairdryer']],
+    ['wiregauze', 'Let the hot flask cool on this before it goes in the ice. Find it.', ['hotplate', 'icebath'], 'Very hot glass can crack in ice water.']],
+    safe: [['fumehood', 'You are testing vitamin A in CH₂Cl₂. Find where to do it.', [], 'Its vapor is harmful, so use it only in the hood.'],
+      glove('Iodine stains your skin brown. Find what protects your hands.', 'The stain fades in a day or two, but iodine can irritate your skin.'), GOG],
+    waste: [['wHal', 'Your flasks are blue-black with iodine and starch. Find where they go.', [], 'I₂ solutions go in halogenated waste.'],
+      ['wHal', 'There’s still iodine in your buret at the end of lab. Find where it goes.', [], 'Never pour it back into the stock bottle or down the sink.'],
+      ['wHal', 'Vitamin D is dissolved in CH₂Cl₂. Find where the tube goes.', [], 'CH₂Cl₂ has C–Cl bonds, so it is halogenated.']] },
+  { id: '15', name: 'Nucleic Acids and DNA', k: 'Pull DNA out of a strawberry, and find two mystery bases with TLC. Allergic to strawberries? Tell your instructor first.', ppe: ['goggles', 'labcoat', 'gloves'], build: 'tlc', gear: [
+    ['zipbag', 'Mash the strawberry in this for 2 minutes. Find it.', []],
+    ['cheesecloth', 'Line the funnel with two layers of this to catch the pulp. Find it.', ['filterpaper', 'funnel', 'buchner']],
+    ['gradcyl', 'Measure 10 mL of extraction buffer. Find the tool.', CYL],
+    ['icebath', 'Find what keeps the alcohol ice-cold.', [], 'Never use a regular freezer. Alcohol vapor can catch fire from a spark inside.'],
+    ['transferpipet', 'Let cold alcohol run down the wall of the tube, slowly. Find the tool.', DROP],
+    ['woodstick', 'Turn this wooden tool slowly where the layers meet, and the DNA winds around it. Find it.', ['stirrod', 'scoopula', 'forceps']],
+    ['pencil', 'Mark A, C, T, U and X on the plate. Find what you write with.', ['marker'], 'Ink would dissolve and run up the plate.'],
+    ['capillary', 'Spot each base on its mark, and use a new one each time. Find it.', ['transferpipet', 'dropbottle', 'woodstick']],
+    ['uvlamp', 'Adenine and thymine have no color. Find what makes their spots show up.', ['ninspray']],
+    ['tlcplate', 'Find the white card that the bases climb.', ['filterpaper']]],
+    safe: [['uvlamp', 'It can burn your eyes and skin. Turn it off when you’re done. Find it.', ['ninspray'], 'Look at the plate, not the lamp, and keep your hands out of the light.'],
+      ['fumehood', 'You are mixing ammonia into the TLC solvent. Find where to do it.', [], 'Ammonia has a strong, choking smell. Keep the chamber covered.'], GOG],
+    waste: [['wNon', 'Your DNA tube has alcohol and strawberry juice in it. Find where it goes.', [], 'The alcohol is organic, with no halogen.'],
+      ['wSol', 'You are done with the strawberry pulp and cheesecloth. Find where they go.', [], 'They have detergent and salt on them. Never eat lab strawberries!'],
+      ['glassbox', 'You are done with five capillary tubes. Find where they go.', ['dustpan'], 'They are thin, sharp glass.']] }
+];
+L.LABS['3B'] = LABS;
+
+/* emergencies and safe choices that only come up in CHEM 3B */
+L.EMG.push(...[
+  ['You are opening a bottle of bromine in CH₂Cl₂. Where do you work?', 'fumehood', [], 'Bromine vapor is very toxic, and CH₂Cl₂ vapor is harmful. Keep the tubes in the hood, too.'],
+  ['The Lucas reagent, which has concentrated HCl in it, splashed in someone’s eye. Where do they go?', 'eyewash', ['shower'], 'They flush for at least 15 minutes with their eyelids held open, while someone else tells your instructor.'],
+  ['A capillary tube snapped in your hand, but you aren’t cut. Where do the pieces go?', 'glassbox', ['dustpan'], 'Pick them up with forceps or sweep them up, and tell your instructor.'],
+  ['One thing on this TLC bench can burn your eyes if you look into it. Find it.', 'uvlamp', [], 'Look at the plate, never at the lamp.'],
+  ['You need ice-cold alcohol, but a regular freezer could light its vapor. What do you use?', 'icebath', [], 'Only a freezer made for flammable liquids is safe.'],
+  ['You are about to spray ninhydrin. What keeps your hands from turning purple?', 'gloves', ['tongs', 'forceps', 'labcoat'], 'It reacts with the amino acids in your skin, and the stain lasts for days.'],
+  ['Aniline can soak in through your skin. What do you put on first?', 'gloves', ['labcoat', 'goggles', 'tongs', 'forceps'], 'If it touches you, wash with soap and water right away and tell your instructor.']
+].map(e => (e[4] = '3B', e)));
+if (typeof module !== 'undefined' && module.exports) module.exports = LABS;
+})(typeof window !== 'undefined' ? window : globalThis);

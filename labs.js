@@ -1,7 +1,7 @@
 /* Lab Lost & Found! · labs.js: lab-day content. No DOM (tools/check.js loads it in Node after gear.js).
    1. EXTRAS   pieces that only show up in lab sets and safety slips (ruler, eudiometer, steel wool...)
    2. LABS     one set per experiment: equipment, safety and waste slips. CHEM 3A follows the Spring 2027 lab manual;
-               CHEM 1A follows the make-up labs (virtuallabs), which follow the CHEM 1A manual.
+               CHEM 1A follows the make-up labs (virtuallabs), which follow the CHEM 1A manual. CHEM 3B is in labs3b.js.
    3. EMG      emergencies and safe choices, from the CHEM 3A Lab Safety Contract
    4. CHAOS    the ten chaos levels
    Clue keys: lab|<course>-<lab>|<number> and emg|<number>. */
@@ -22,8 +22,8 @@ add('marker', 'lab', 'Permanent marker', 'wL', 24, 104, 'a short, thick pen with
 add('spectroscope', 'lab', 'Spectroscope', 'b', 112, 62, 'a small black box with a slit at one end and a lens at the other', 'It spreads light into its separate colors, so you can see each element’s lines.', [], X);
 add('swab', 'lab', 'Cotton swabs', 'bs', 46, 88, 'a small cup holding thin sticks with fluffy white tips', 'Each one carries a sample into the flame. Use a fresh one each time so samples don’t mix.', [], X);
 add('foil', 'lab', 'Aluminum foil', 'b', 100, 44, 'a shiny roll with a loose flap hanging off', 'Crimped over a flask, it makes a quick lid that can stand heat.', [], X);
-add('bicarb', 'lab', 'Sodium bicarbonate', 'bs', 54, 72, 'a white tub with a blue lid and the letters NaHCO₃', 'Baking soda is a weak base, so it neutralizes spilled acid. It fizzes until the acid is gone.', [], X);
-add('citricacid', 'lab', 'Citric acid', 'bs', 54, 72, 'a white tub with an orange lid and a lemon on it', 'It is a weak acid, so it neutralizes a spilled base.', [], X);
+add('bicarb', 'lab', 'Sodium bicarbonate', 'bs', 54, 72, 'a white tub with a blue lid and the letters NaHCO₃', 'Baking soda is a weak base, so it neutralizes spilled acid. It fizzes until the acid is gone. Tell your instructor before you clean up a spill.', [], X);
+add('citricacid', 'lab', 'Citric acid', 'bs', 54, 72, 'a white tub with an orange lid and a lemon on it', 'It is a weak acid, so it neutralizes a spilled base. Tell your instructor before you clean up a spill.', [], X);
 P.PAIRS.push(...[
   ['bicarb', 'citricacid', 'Sodium bicarbonate is a weak base, so it neutralizes acid. Citric acid is a weak acid, so it neutralizes base.'],
   ['eudiometer', 'buret', 'A buret has a stopcock and is open at both ends. A eudiometer is closed at one end, so it can trap a gas.'],
@@ -41,12 +41,12 @@ const GOG = ['goggles', 'Find what protects your eyes. It goes on first and stay
 const DRAINOK = 'This lab’s solutions can go down the drain, because your manual says so. Never do that unless you are told to.';
 const L3 = [
   { id: '0a', name: 'Lab Exploration', k: 'Tour the lab, then practice with the buret, the pipet and the volumetric flask.', ppe: ['goggles', 'labcoat'], build: 'titration', gear: [
-    ['volpipet', 'Transfer exactly 10.00 mL of your stock solution. Find the tool.', ['buret', 'gradpipet', 'gradcyl']],
+    ['volpipet', 'Pipet exactly 10.00 mL of DI water, then weigh it. Find the tool.', ['buret', 'gradpipet', 'gradcyl']],
     ['pipetbulb', 'Find what pulls the liquid up into your glass pipet. Don’t let any get inside it.', ['transferpipet']],
     ['buretclamp', 'Your buret has to stand straight up. Find the clamp made for it.', ['utilityclamp']],
     ['funnel', 'You are filling the buret. Find what keeps it from spilling, then take it out before you read.', ['buchner'], 'If it stays in the buret, a late drop changes your reading.'],
     ['volflask', 'Rinse all the salt into this, then add water up to its one etched line. Find it.', ['gradcyl']],
-    ['transferpipet', 'Your flask is a few drops below the line. Find what adds them one at a time.', ['dropbottle', 'washbottle', 'buret']],
+    ['gradcyl', 'Let about 2 mL out of the buret into this, then read it. Find the small tool with lines up its side.', ['volpipet', 'gradpipet', 'buret']],
     ['gradcyl', 'Measure between 20 and 30 mL of DI water. Find the quick tool.', ['buret', 'gradpipet', 'beaker', 'volpipet']],
     ['washbottle', 'Half a drop hangs from the buret tip. Find what rinses it into the flask.', ['transferpipet']],
     ['anbalance', 'Find the balance that reads to 0.0001 g. Close its doors and don’t bump the counter.', []],
@@ -66,7 +66,7 @@ const L3 = [
     waste: [], drain: 1 },
   { id: '3z', name: 'Found or Forgery?', k: 'Use flame tests and spectra to decide whether a painting is real.', ppe: ['goggles', 'labcoat', 'gloves'], gear: [
     ['bunsen', 'You need a hot blue flame for a flame test. Find it.', ['hotplate']],
-    ['striker', 'The gas is on. Find what makes the spark, and don’t wait: gas builds up.', []],
+    ['striker', 'Have this in your hand before you turn on the gas, because gas builds up fast. Find what makes the spark.', []],
     ['swab', 'Find what carries a bit of each paint sample into the flame.', ['forceps', 'scoopula']],
     ['spectroscope', 'Find what splits a lamp’s light into separate colored lines.', []],
     ['beaker', 'Find the wide glass that holds used swabs at your station.', ['erlenmeyer', 'evapdish', 'testtube', 'wSol', 'wAq']],
@@ -121,7 +121,7 @@ const L3 = [
     ['utilityclamp', 'Find what holds the upside-down tube to the post.', ['buretclamp', 'tubeclamp']],
     ['clampholder', 'Find the small block that joins the clamp to the post.', []],
     ['thermometer', 'You need T for PV = nRT. Find what measures it.', ['calorimeter']],
-    ['washbottle', 'Fill the rest of the tube with DI water, slowly, so the acid stays at the bottom. Find what you use.', ['transferpipet']]],
+    ['washbottle', 'Top off the tube with DI water, slowly, so the acid stays at the bottom. Find the squeeze bottle for it.', ['transferpipet']]],
     safe: [['gloves', 'If 6 M HCl gets on these, change them right away. Find them.', ['labcoat', 'goggles', 'tongs']],
       ['bicarb', 'Find what neutralizes the leftover HCl before it goes down the drain.', [], 'Add it slowly until the fizzing stops. Then the manual lets you pour it down the drain.'],
       ['shower', 'A lot of 6 M HCl spilled down your lab partner’s arm. Find where they go right away.', ['eyewash']]],
@@ -170,7 +170,7 @@ const L1 = [
       ['buret', 'Deliver any volume you want, to 0.01 mL, through a stopcock. Find it.', []], ['beaker', 'Find the wide glass that catches your waste water.', ['erlenmeyer', 'evapdish']]]) },
   { id: '1a', name: 'Measurements', k: 'Compare how accurate and precise different glassware is.', ppe: ['goggles', 'labcoat'], waste: [], drain: 1, safe: by3('0a').safe, gear: [
     ['beaker', 'Its lines are only rough guides. Find the least accurate glass in this lab.', ['erlenmeyer']],
-    ['gradcyl', 'Find the quick tool that reads to about 0.1 mL.', ['buret', 'gradpipet']],
+    ['gradcyl', 'Find the quick tool with lines up its side. You read the 10-mL one to 0.01 mL.', ['buret', 'gradpipet']],
     ['volpipet', 'It delivers only 10.00 mL. Find it.', ['gradpipet']],
     ['pipetbulb', 'Find what fills the pipet. Never use your mouth.', ['transferpipet']],
     ['buret', 'Initial reading, final reading, subtract. Find the tool with a stopcock.', []],
@@ -182,12 +182,12 @@ const L1 = [
     ['filterpaper', 'Wet this so it lies flat over the holes. Find it.', []],
     ['hotplate', 'Warm the beaker with no flame. Find what you use.', ['bunsen']],
     ['stirrod', 'Stir gently while it heats, so it doesn’t bump. Find what you stir with.', ['stirbar', 'scoopula', 'hotplate']],
-    ['gradcyl', 'Measure the NaOH solution. Find the tool.', ['buret', 'beaker', 'gradpipet', 'volpipet']],
+    ['gradcyl', 'Measure 4.0 mL of nitric acid, in the hood. Find the tool.', ['buret', 'beaker', 'gradpipet', 'volpipet']],
     ['beaker', 'The whole copper cycle starts in this wide glass. Find it.', ['erlenmeyer', 'evapdish', 'roundbottom']],
     ['washbottle', 'Rinse the last solid onto the filter. Find what you use.', ['transferpipet']]],
     safe: [['fumehood', 'Copper and nitric acid make brown, toxic NO₂ gas. Find where to do this step.', [], 'NO₂ is toxic. Keep the sash at the marked line.'],
       ['eyewash', 'Nitric acid splashed in someone’s eye. Find where to take them.', EYES[0], EYES[1]], GOG],
-    waste: [['wAq', 'The blue filtrate has dissolved copper in it. Find where it goes.', [], 'Dissolved metal salts are aqueous waste. Never pour copper down the sink.']] },
+    waste: [['wAq', 'The colorless filtrate has dissolved salts and leftover NaOH in it. Find where it goes.', [], 'Salts and bases dissolved in water are aqueous waste. The copper is in the black solid on the filter.']] },
   { id: '3a', name: 'Determination of a Chemical Formula', k: 'React zinc with iodine in methanol, then find the formula of zinc iodide.', ppe: ['goggles', 'labcoat', 'gloves'], gear: [
     ['erlenmeyer', 'Zinc and iodine react in this cone-shaped flask. Find it.', ['filterflask', 'roundbottom']],
     ['foil', 'Crimp this over the flask to keep the vapor in. Find it.', ['stopper', 'watchglass']],
@@ -217,7 +217,7 @@ const L1 = [
       ['volpipet', 'Deliver exactly 2.00 mL of vinegar. Find the tool.', ['buret', 'gradpipet', 'gradcyl']], ['pipetbulb', 'Find what draws the vinegar up into the pipet.', ['transferpipet']],
       ['anbalance', 'Weigh the oxalic acid to 0.0001 g. Find the balance.', []]]),
     waste: [['wAq', 'Your flasks hold sodium acetate and a little NaOH in water. Find where they go.', [], 'Everything is dissolved in water, so it is aqueous waste.']] },
-  { id: '5l', name: 'Citric Acid in Soda', k: 'Titrate a soda with NaOH to find how much citric acid is in it.', ppe: ['goggles', 'labcoat', 'gloves'], build: 'titration', safe: by3('12b').safe, waste: by3('12b').waste, gear: by3('12b').gear.concat([['anbalance', 'Find the balance that reads to 0.0001 g.', []]]) },
+  { id: '5l', name: 'Citric Acid in Soda', k: 'Titrate a soda with NaOH to find how much citric acid is in it.', ppe: ['goggles', 'labcoat', 'gloves'], build: 'titration', safe: by3('12b').safe.map(x => x[0] === 'citricacid' ? ['citricacid', 'Your waste beaker is still pink from extra NaOH. Find what you stir in until the pink is gone.', [], 'Your manual says to neutralize this waste, then pour it down the sink. Never use the sink unless you are told to.'] : x), waste: [], gear: by3('12b').gear.concat([['anbalance', 'Find the balance that reads to 0.0001 g.', []]]) },
   { id: '6a', name: 'Molar Mass of a Volatile Liquid', k: 'Boil a liquid into a gas, then find its molar mass from PV = nRT.', ppe: ['goggles', 'labcoat', 'gloves'], build: 'bath', gear: [
     ['erlenmeyer', 'Find the flask that fills up with vapor.', ['filterflask', 'roundbottom']],
     ['foil', 'Make a lid with one tiny pinhole. Find what you make it from.', ['stopper', 'watchglass']],
@@ -228,12 +228,12 @@ const L1 = [
     ['stirbar', 'Find the magnet that keeps the bath water moving.', []],
     ['anbalance', 'The vapor weighs very little. Find the balance that reads to 0.0001 g.', []]],
     safe: [['fumehood', 'Vapor comes out of the pinhole as it boils. Find where to work.', []], GOG, ['sds', 'Find where you look up whether your liquid is flammable.', ['firstaid']]],
-    waste: [['wNon', 'You have a little acetone left over. Find where it goes.', [], 'It is an organic liquid with no halogen.']] },
+    waste: [['wHal', 'You have leftover unknown liquid, and one of the unknowns has chlorine in it. Find where it goes.', [], 'You don’t know what it is, so treat it as halogenated. Your manual says so for this lab.']] },
   { id: '7b', name: 'Calorimetry: Hess’s Law', k: 'Measure two heats of reaction, then add them to get a third.', ppe: ['goggles', 'labcoat', 'gloves'], build: 'calorimeter', gear: [
     ['calorimeter', 'Find the nested foam cups.', []],
     ['stirbar', 'This spins at the bottom of the cup. Keep the thermometer clear of it. Find it.', ['hotplate']],
     ['thermometer', 'Find what gives you ΔT.', ['calorimeter', 'hotplate']],
-    ['gradcyl', 'Measure 40.0 mL of solution. Find the tool.', ['buret', 'beaker', 'gradpipet', 'volpipet']],
+    ['gradcyl', 'Measure 40. mL of solution. Find the tool.', ['buret', 'beaker', 'gradpipet', 'volpipet']],
     ['transferpipet', 'Add the last drops up to the 40 mL line. Find what you use.', ['dropbottle', 'washbottle', 'buret']],
     ['anbalance', 'Weigh the solid copper(II) sulfate to 0.0001 g. Find the balance.', []],
     ['scoopula', 'Find what you scoop the copper(II) sulfate with.', ['forceps', 'weighboat']]],
@@ -255,14 +255,14 @@ P.MORE.clue.lab = p => { const q = p[1].split('-'), L = labOf(q[0], q[1]), s = L
 P.MORE.bank.lab = course => [].concat(...LABS[course].map(L => slips(L).map((s, i) => 'lab|' + course + '-' + L.id + '|' + i)));
 /* the slips of one lab: safety and waste first, so they always fit; the page puts them in lab order */
 function labKeys(course, id, sort) { const L = labOf(course, id), K = slips(L).map((s, i) => [s[0], 'lab|' + course + '-' + id + '|' + i]), g = t => sort(K.filter(k => k[0] === t).map(k => k[1])), s = g('safe'), w = g('waste'), e = g('gear');
-  return s.slice(0, w.length ? 1 : 2).concat(w.slice(0, 1), e); }
+  return s.slice(0, w.length ? 1 : 2).concat(w.slice(0, course === '3B' ? 2 : 1), e); }   /* CHEM 3B sorts more waste */
 
-/* ---------- 3. emergencies and safe choices: [text, answer, avoid, why] ---------- */
+/* ---------- 3. emergencies and safe choices: [text, answer, avoid, why, courses (none = all)] ---------- */
 const EMG = [
   ['Acid splashed in your lab partner’s eye. Where do you take them?', 'eyewash', ['shower'], EYES[1]],
   ['Someone rubbed their eye with a dirty glove, and it burns. Where do they go?', 'eyewash', ['shower'], EYES[1]],
-  ['A whole beaker of acid spilled down someone’s shirt. Where do they go?', 'shower', ['eyewash'], 'Pull the handle, take off the wet clothes and rinse for at least 15 minutes.'],
-  ['A small fire is burning inside a beaker. What can cover it and put it out?', 'watchglass', ['extinguisher', 'fireblanket', 'wiregauze', 'evapdish'], 'With no air, the fire goes out. Keep your hands and face back.'],
+  ['A whole beaker of acid spilled down someone’s shirt. Where do they go?', 'shower', ['eyewash'], 'Pull the handle, take off the wet clothes and rinse for at least 15 minutes. Have someone tell your instructor.'],
+  ['A small fire is burning inside a beaker. What curved glass can you lay over the top to put it out?', 'watchglass', ['extinguisher', 'fireblanket', 'wiregauze', 'evapdish'], 'With no air, the fire goes out. Keep your hands and face back.'],
   ['A fire on the bench is too big to cover, but still small enough to fight. What do you use?', 'extinguisher', ['fireblanket', 'shower'], 'Pull, Aim at the base, Squeeze, Sweep. If it keeps growing, get everyone out.'],
   ['Your friend’s sleeve caught fire. They stop, drop and roll. What cloth helps smother the flames?', 'fireblanket', ['shower', 'extinguisher', 'labcoat'], 'Don’t let them run, because that feeds the fire. Stop, drop and roll comes first.'],
   ['Someone has a small cut from a chipped tube. You told your instructor. What do you get?', 'firstaid', [], 'Report every cut, even a tiny one.'],
@@ -270,13 +270,13 @@ const EMG = [
   ['You swept up a broken flask. Where does the glass go?', 'glassbox', ['dustpan'], 'In the trash, it can cut the person who empties the can.'],
   ['Your reaction is about to make a toxic gas. Where do you run it?', 'fumehood', [], 'Keep the sash at the marked line and your head outside the hood.'],
   ['You have never used this chemical before. Where do you look up its hazards?', 'sds', ['firstaid'], 'Read Section 2 for hazards and Section 4 for first aid, before you start.'],
-  ['Your crucible is red hot. Where can you set it down?', 'wiregauze', ['claytriangle', 'hotplate'], 'Hot porcelain can burn paper and crack on a cold counter. Hot things look just like cold things.'],
+  ['Your crucible is red hot. Where can you set it down?', 'wiregauze', ['claytriangle', 'hotplate'], 'Hot porcelain can burn paper and crack on a cold counter. Hot things look just like cold things.', '1A 3A'],
   ['You need to warm ethanol, which is flammable. What do you heat it with?', 'hotplate', [], 'Its vapor can catch fire from any open flame, even one across the bench.'],
   ['Never pipet by mouth! What do you use to fill a glass pipet?', 'pipetbulb', ['transferpipet'], 'You could swallow the chemical, or breathe in its vapor.'],
   ['Lab is starting, and your neighbor is still pouring acid. What must be on your face?', 'goggles', ['eyewash', 'labcoat', 'gloves'], 'Regular glasses don’t count, because a splash can go around them.'],
   ['What do you wear over your clothes the whole time, buttoned up?', 'labcoat', ['gloves', 'goggles'], 'It takes the splash, and you can pull it off fast.'],
   ['You are pouring 6 M HCl. What protects your hands?', 'gloves', ['tongs', 'forceps', 'labcoat'], 'If acid gets on a glove, take it off and put on a new one. Take gloves off before you touch your phone or face.'],
-  ['The crucible just came off the burner. What do you pick it up with?', 'tongs', ['gloves', 'forceps', 'beakertongs'], 'Thin gloves melt. They don’t protect you from heat.'],
+  ['The crucible just came off the burner. What do you pick it up with?', 'tongs', ['gloves', 'forceps', 'beakertongs'], 'Thin gloves melt. They don’t protect you from heat.', '1A 3A'],
   ['A beaker of boiling water has to move. What do you grab it with?', 'beakertongs', ['tongs', 'gloves'], 'Their wide jaws hug the whole beaker, so it can’t slip.'],
   ['You are heating a test tube. What do you hold it with?', 'tubeclamp', ['utilityclamp', 'tongs', 'beakertongs'], 'Keep the tube at an angle, move it in the flame, and never point it at anyone.'],
   ['Your beaker has a crack up the side. Where does it go?', 'glassbox', ['dustpan'], 'Never use cracked glass, because heat can make it break.'],
@@ -285,7 +285,7 @@ const EMG = [
   ['You are pushing a glass tube through a hole in this. Use glycerin first, so the glass can’t snap in your hand. Find it.', 'stopper', [], 'Hold the glass close to the stopper, and twist gently. Don’t push hard.']
 ];
 P.MORE.clue.emg = p => { const e = EMG[+p[1]]; return e ? { id: e[1], text: e[0], ok: [e[1]], avoid: e[2], say: e[3], bring: e[1] === 'bicarb' ? ['citricacid'] : e[1] === 'citricacid' ? ['bicarb'] : [] } : null; };
-P.MORE.bank.emg = () => EMG.map((e, i) => 'emg|' + i);
+P.MORE.bank.emg = course => EMG.map((e, i) => (!e[4] || e[4].includes(course)) && 'emg|' + i).filter(Boolean);
 
 /* ---------- 4. chaos levels ----------
    fill: pieces in the room · n: slips · types: what the slips ask · mess: bits of clutter · tilt: chance a piece is tipped or upside down
@@ -306,6 +306,6 @@ const CHAOS = [
 function chaos(n) { if (n <= CHAOS.length) return CHAOS[n - 1]; const r = P.rng('chaos' + n), t = P.shuf(['tilt', 'bub', 'ducks', 'swap', 'dark'], r).slice(0, 3 + (n > 15 ? 1 : 0)), o = { name: 'Chaos forever, level ' + n, say: 'You did this to yourself.', fill: 40, n: 8, types: ['twin', 'use', 'emg', 'waste'], mess: 22 };
   t.forEach(k => { o[k] = { tilt: .55, bub: 13, ducks: 6, swap: 1, dark: 1 }[k]; }); return o; }
 
-const API = { LABS, labOf, labKeys, slips, EMG, CHAOS, chaos, DRAINOK, EXTRAS: Object.keys(G).filter(i => G[i].lab) };
+const API = { LABS, labOf, labKeys, slips, EMG, CHAOS, chaos, DRAINOK, extras: course => Object.keys(G).filter(i => G[i].lab && (/bicarb|citricacid/.test(i) || LABS[course].some(l => slips(l).some(x => x[1][0] === i)))) };
 root.PB_LABS = API; if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);

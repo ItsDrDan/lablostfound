@@ -1,6 +1,6 @@
 /* Lab Lost & Found! · gear.js: the equipment, every clue, and the board builder. No DOM: tools/check.js loads this in Node.
    Sources: the CHEM 3A lab manual's Equipment List, Lab Safety Contract and lab steps (Spring 2027), the lab practical
-   (labpractical EQUIP + EQUIP_MORE), the CHEM 3A and CHEM 1A lab hubs, and Dr. Dan's four-container waste rule.
+   (labpractical EQUIP + EQUIP_MORE), the CHEM 3B OER lab manual, the CHEM 3A and CHEM 1A lab hubs, and Dr. Dan's four-container waste rule.
 
    Every clue has exactly one kind of right answer. Where another piece could also do the job, it is listed in `avoid`
    and the board builder never puts it in that scene. tools/check.js proves this on thousands of boards. */
@@ -13,7 +13,7 @@ const FAMS = [
 
 /* ---------- equipment ----------
    at: b bench · s shelf · w hangs on a wall or pegboard · f floor · L lies flat on a bench.  w,h: size in scene units.
-   c: '1A' = CHEM 1A only (all others are in both courses).  look: what it looks like, never its name (hints, screen readers).
+   c: the courses that use it, such as '3B' or '1A 3A' (none = all three).  look: what it looks like, never its name (hints, screen readers).
    uses: [clue text, avoid (ids that could also be right), ok (extra right ids)] */
 const G = {};
 function add(id, fam, name, at, w, h, look, fact, uses, o) { G[id] = Object.assign({ id, fam, name, at, w, h, look, fact, uses: uses.map(u => typeof u === 'string' ? [u, []] : u), a: /^[aeiou]/i.test(name) ? 'an' : 'a' }, o || {}); }
@@ -54,7 +54,7 @@ add('beaker', 'hold', 'Beaker', 'bs', 76, 84, 'a wide glass cup with straight si
 add('erlenmeyer', 'hold', 'Erlenmeyer flask', 'bs', 78, 96, 'a cone-shaped flask, wide and flat at the bottom, with a narrow neck',
   'Its cone shape lets you swirl without splashing. In a titration it sits under the buret.',
   [['In a titration, find what sits under the buret so you can swirl without splashing.', ['beaker', 'filterflask', 'roundbottom']],
-   ['Oxalic acid, water and a drop of phenolphthalein go into this before you titrate. Find it.', ['beaker', 'filterflask', 'roundbottom', 'volflask']],
+   ['Oxalic acid, water and 2 or 3 drops of phenolphthalein go into this before you titrate. Find it.', ['beaker', 'filterflask', 'roundbottom', 'volflask']],
    ['Find the cone-shaped flask made for swirling.', ['filterflask']]]);
 add('roundbottom', 'hold', 'Round-bottom flask', 'bs', 72, 92, 'a glass ball with a short neck, sitting in a ring so it won’t roll',
   'Its round shape heats evenly, but it can’t stand on its own. It needs a clamp or a cork ring.',
@@ -81,9 +81,9 @@ add('mortar', 'hold', 'Mortar and pestle', 'bs', 86, 78, 'a thick, heavy bowl wi
   [['Find what you would use to grind an antacid tablet into powder.', []],
    ['Big crystals dissolve slowly. Find what crushes them to a fine powder.', []]]);
 add('calorimeter', 'hold', 'Coffee-cup calorimeter', 'b', 70, 118, 'two stacked foam cups with a lid and a thin stick poking out of the top',
-  'Two foam cups keep heat from escaping, so the temperature change shows the heat of a reaction (q = mcΔT).',
+  'Nested cups keep heat from escaping (in CHEM 3A, a plastic cup inside a foam cup), so the temperature change shows the heat of a reaction (q = mcΔT).',
   [['You want to measure the heat given off when a salt dissolves. Find the foam cups for it.', []],
-   ['Find what keeps heat from escaping so you can use q = mcΔT.', []]], { contains: ['thermometer'] });
+   ['Find what keeps heat from escaping so you can use q = mcΔT.', []]], { contains: ['thermometer'], c: '1A 3A' });
 add('stopper', 'hold', 'Rubber stopper', 'bs', 50, 42, 'a short, thick plug that is narrower at the bottom',
   'It seals a flask or test tube. Use glycerin when you push a thermometer or tube through one.',
   [['Find what seals a flask so you can shake it without spilling.', ['watchglass']],
@@ -128,7 +128,7 @@ add('washbottle', 'move', 'Wash bottle', 'bs', 64, 112, 'a soft squeeze bottle w
    ['Squeeze it and it squirts deionized (DI) water. Find it.', ['transferpipet']]]);
 add('dropbottle', 'move', 'Dropper bottle', 'bs', 46, 78, 'a small brown bottle with a rubber squeeze top',
   'It stores a liquid you use by the drop, such as the indicator phenolphthalein. Brown glass keeps light out.',
-  [['Your titration needs 2 drops of phenolphthalein. Find where the indicator is kept.', ['transferpipet']],
+  [['Your titration needs 2 or 3 drops of phenolphthalein. Find where the indicator is kept.', ['transferpipet']],
    ['Find the small bottle that stores a liquid and has its own dropper.', []]]);
 add('scoopula', 'move', 'Scoopula', 'wL', 28, 126, 'a long metal strip, curved like a gutter, with a pointed end',
   'It scoops solid chemicals. Never put extra solid back in the bottle.',
@@ -143,19 +143,19 @@ add('forceps', 'move', 'Forceps', 'wL', 34, 112, 'two thin metal arms joined at 
 add('bunsen', 'heat', 'Bunsen burner', 'b', 64, 112, 'a metal tube standing on a round base, with a rubber hose on the side',
   'It burns gas for strong heating. Open the air collar for a hot blue flame. Never use it near flammable liquids.',
   [['You need to heat a crucible until it glows red. Find the heat source.', ['hotplate']],
-   ['Turn the collar to let in more air and get a hot blue flame. Find it.', []]]);
+   ['Turn the collar to let in more air and get a hot blue flame. Find it.', []]], { c: '1A 3A' });
 add('striker', 'heat', 'Striker', 'wL', 54, 104, 'a bent wire handle with a small metal cup on the end',
   'It scrapes a flint to make a spark that lights a Bunsen burner.',
   [['Find what makes the spark to light a Bunsen burner.', []],
-   ['Squeeze it and flint scrapes steel. Find it.', []]]);
+   ['Squeeze it and flint scrapes steel. Find it.', []]], { c: '1A 3A' });
 add('hotplate', 'heat', 'Hot plate', 'b', 104, 66, 'a flat white square top on a box with two dials',
-  'It heats with no flame, so it is the safe choice near flammable liquids. Many can also spin a stir bar.',
+  'It heats with no flame. Its hot top can still light flammable vapor, so keep bottles away from it. It stays hot after you turn it off.',
   [['You need to warm a flammable liquid. Find the heat source with no open flame.', []],
    ['One knob heats and one knob spins a magnet. Find it.', []]]);
 add('crucible', 'heat', 'Crucible and lid', 'bs', 64, 62, 'a small white cup with a lid that has a tiny knob',
   'It is porcelain, so it survives red-hot heat. Weigh it cool, because fingerprints and warm air change the reading.',
   [['You are burning magnesium to make magnesium oxide. Find what holds the magnesium.', ['evapdish']],
-   ['Find the small porcelain cup that can be heated until it glows.', ['evapdish', 'mortar']]]);
+   ['Find the small porcelain cup that can be heated until it glows.', ['evapdish', 'mortar']]], { c: '1A 3A' });
 add('tongs', 'heat', 'Crucible tongs', 'wL', 58, 128, 'metal scissor handles with bent, pointed tips',
   'They pick up a hot crucible or its lid. They also keep finger oils off, so the mass stays right.',
   [['Your crucible is hot. Find what you pick it up with.', ['gloves', 'forceps']],
@@ -171,7 +171,7 @@ add('tubeclamp', 'heat', 'Test tube holder', 'wL', 42, 122, 'a springy wire hand
 add('claytriangle', 'heat', 'Clay triangle', 'wbs', 82, 74, 'three clay tubes on twisted wire, making a triangle',
   'It sits on an iron ring and holds a crucible right in the flame.',
   [['The crucible would fall through the iron ring. Find what holds it over the flame.', ['wiregauze']],
-   ['Find the three clay tubes that cradle a crucible.', []]]);
+   ['Find the three clay tubes that cradle a crucible.', []]], { c: '1A 3A' });
 add('wiregauze', 'heat', 'Wire gauze', 'wbs', 84, 72, 'a square of metal mesh with a white circle in the middle',
   'It spreads heat evenly under a beaker. It is also a safe place to set a hot crucible.',
   [['A beaker is going on an iron ring over a burner. Find what goes under it to spread the heat.', ['claytriangle', 'hotplate']],
@@ -216,9 +216,9 @@ add('thermometer', 'weigh', 'Thermometer', 'wL', 26, 140, 'a thin glass stick wi
   [['Find what tells you when the water reaches 100 °C.', ['calorimeter', 'hotplate']],
    ['You need ΔT for a calorimetry calculation. Find what you read it from.', ['calorimeter']]]);
 add('phpaper', 'weigh', 'pH paper', 'bs', 58, 64, 'a small tub of paper strips with a rainbow color chart',
-  'Dip it and match the color to the chart to estimate the pH.',
+  'Touch a drop of the solution to it with a stirring rod, then match the color to the chart.',
   [['Find the quick way to check whether a solution is acidic or basic.', ['dropbottle']],
-   ['Dip a strip and match its color to a chart. Find it.', []]]);
+   ['Put a drop on a strip and match its color to a chart. Find it.', []]]);
 add('cuvette', 'weigh', 'Cuvette', 'bs', 38, 66, 'a small, square, clear tube with flat sides',
   'It holds a sample in a spectrophotometer. Wipe its clear sides, because fingerprints absorb light.',
   [['You are measuring how much light a blue solution absorbs. Find what holds the sample.', ['testtube']],
@@ -242,7 +242,7 @@ add('eyewash', 'safe', 'Eyewash station', 'f', 92, 134, 'a green bowl on a post 
   [['Acid splashed in your lab partner’s eye! Find where to take them.', ['shower']],
    ['Find where you flush your eyes for at least 15 minutes.', ['shower']]]);
 add('shower', 'safe', 'Safety shower', 'f', 96, 206, 'a tall pole with a big water head at the top and a triangle pull handle',
-  'Pull the handle, take off wet clothing and rinse for at least 15 minutes.',
+  'Pull the handle, take off wet clothing and rinse for at least 15 minutes. Have someone tell your instructor.',
   [['A lot of acid spilled down someone’s arms and shirt. Find where they should go right away.', ['eyewash']],
    ['Pull the triangle handle and water pours down. Find it.', []]]);
 add('extinguisher', 'safe', 'Fire extinguisher', 'wf', 56, 108, 'a red metal can with a handle, a gauge and a short black hose',
@@ -288,6 +288,53 @@ add('tubebrush', 'waste', 'Test tube brush', 'wL', 32, 132, 'a long twisted wire
   'It scrubs the inside of test tubes. Push gently, because the wire end can poke through the bottom.',
   [['Find what scrubs the inside of a narrow tube.', []],
    ['Your test tubes have dried gunk at the bottom. Find what cleans them.', ['washbottle']]]);
+
+/* CHEM 3B only (the OER lab manual): chromatography, spot tests and biochemistry.
+   contains: keep this piece out of a room where one of these is the answer, because it holds one or does the same job */
+const B = { c: '3B' };
+add('tlcplate', 'weigh', 'TLC plate', 'bs', 52, 86, 'a small white card with a thin pencil line near the bottom and a few colored spots',
+  'It separates a mixture. The liquid climbs the plate and carries each spot up a different distance. Hold it by its edges.',
+  [['You want to see which pain relievers are in a tablet. Find what you put the spots on.', ['filterpaper', 'spotplate', 'phpaper']],
+   ['Never touch its white coating, because your fingers leave marks. Find it.', []]], B);
+add('tlctank', 'hold', 'Developing chamber', 'bs', 84, 104, 'a covered glass with a white card standing in a little liquid',
+  'It is a covered beaker with about 0.5 cm of solvent. The cover keeps the air inside full of vapor, so the plate runs evenly.',
+  [['Find where your TLC plate stands while the solvent climbs.', ['tlcplate']],
+   ['Keep its solvent below the pencil line, and don’t move it until it’s done. Find it.', ['tlcplate']]], { c: '3B', contains: ['beaker', 'tlcplate'] });
+add('capillary', 'move', 'Capillary tubes', 'bs', 46, 90, 'a little jar full of glass tubes as thin as needles',
+  'Each one puts a tiny spot on a TLC plate. Use a new one for each sample. They snap easily, so they go in the broken glass box.',
+  [['Your spots should be only 2 or 3 mm wide. Find what makes them.', ['transferpipet']],
+   ['Find the thinnest glass in the room. Use a fresh one for every sample.', []]], B);
+add('uvlamp', 'weigh', 'UV lamp', 'b', 108, 66, 'a dark box with a handle on top and a purple glow underneath',
+  'It makes hidden spots show up as dark marks on a TLC plate. Never look into it, and keep your skin out of the light.',
+  [['Your dry silica plate looks blank. Find what makes the spots show up.', ['ninspray', 'hairdryer']],
+   ['Look at the plate, never at this. Find it.', []]], B);
+add('spotplate', 'hold', 'Spot plate', 'bs', 92, 39, 'a thick white slab with two rows of small round dips',
+  'It holds many tiny tests side by side, a few drops in each well. It’s handy for iodine tests.',
+  [['You need to test six samples with 1 drop of iodine each. Find where to do it.', ['testtube', 'tuberack', 'watchglass']],
+   ['Each well holds just a few drops. Find it.', []]], B);
+add('hairdryer', 'heat', 'Hair dryer', 'b', 92, 86, 'a pink thing with a wide nozzle, a handle and a cord',
+  'It dries spots and warms a TLC plate so the ninhydrin color shows. Use the low setting, away from the solvent and the spray bottle.',
+  [['You sprayed your plate with ninhydrin. Find what warms it until purple spots show up.', ['hotplate', 'uvlamp']],
+   ['Find what blows warm air to dry your spots.', []]], B);
+add('fermtube', 'hold', 'Fermentation tube', 'bs', 74, 108, 'a bent glass tube with one tall closed arm and one open bulb, on a foot',
+  'Its closed arm traps the CO₂ gas that yeast makes from a sugar. Fill the closed arm all the way, with no air bubbles.',
+  [['Yeast is eating glucose and making CO₂. Find what traps the gas so you can see it.', []],
+   ['Tilt it until its closed arm is full, with no bubbles. Find it.', []]], B);
+add('ninspray', 'move', 'Ninhydrin spray', 'bs', 56, 108, 'a bottle with a trigger on top, a label and a purple splash on it',
+  'It turns amino acids purple. Spray it lightly in the fume hood, with gloves on, because it turns skin purple too.',
+  [['Your amino acid spots have no color. Find what turns them purple.', ['uvlamp']],
+   ['Use this only in the hood, and never without gloves. It stains skin for days. Find it.', []]], B);
+add('cheesecloth', 'move', 'Cheesecloth', 'bs', 82, 46, 'a soft, folded white cloth with big square holes in its weave',
+  'It strains out big, soft pieces, such as strawberry pulp or egg. Filter paper would clog.',
+  [['Your strawberry is mashed. Find what holds back the pulp and lets the juice through.', ['filterpaper', 'funnel', 'buchner']],
+   ['Two layers of this go in a funnel to strain out pulp. Find it.', ['filterpaper']]], B);
+add('icebath', 'heat', 'Ice bath', 'bs', 88, 88, 'a wide glass full of water and floating blue cubes',
+  'It cools things fast, to about 0 °C. Cooling makes more crystals form.',
+  [['Your aspirin is still dissolved at room temperature. Find what cools it so crystals form.', []],
+   ['You need an enzyme to be at about 0 °C. Find where the tube goes.', ['thermometer']]], { c: '3B', contains: ['beaker'] });
+['testtube', 'tuberack'].forEach(i => G[i].uses.forEach(u => u[1].push('spotplate', 'fermtube')));
+G.filterpaper.uses.forEach(u => u[1].push('cheesecloth'));
+G.dropbottle.uses[1][1].push('ninspray');
 
 /* ---------- look-alikes: [a, b, how they differ, clue for a, clue for b] ---------- */
 const PAIRS = [
@@ -337,8 +384,8 @@ const PAIRS = [
     'Find the piece that joins two rods and never touches the glassware.', 'Find the piece whose fingers hold the glassware.', ['buretclamp', 'ironring', 'tubeclamp']],
   ['claytriangle', 'wiregauze', 'A clay triangle holds a crucible in the flame. Wire gauze is flat mesh that goes under a beaker.',
     'Both sit on an iron ring. Find the one for a crucible.', 'Both sit on an iron ring. Find the one for a beaker.'],
-  ['bunsen', 'hotplate', 'A Bunsen burner has an open flame and gets hotter. A hot plate has no flame, so it is safer near flammable liquids.',
-    'Don’t mix up the heat sources. Find the one for red-hot heating.', 'Don’t mix up the heat sources. Find the one to use near a flammable liquid.'],
+  ['bunsen', 'hotplate', 'A Bunsen burner has an open flame and gets hotter. A hot plate has no flame, so it’s safer for warming a flammable liquid in a water bath.',
+    'Don’t mix up the heat sources. Find the one for red-hot heating.', 'Don’t mix up the heat sources. Find the one for warming a flammable liquid in a water bath.'],
   ['balance', 'anbalance', 'A top-loading balance is quick and reads to about 0.01 g. An analytical balance has glass doors and reads to 0.0001 g.',
     'Don’t mix up the balances. Find the open one for a quick mass to 0.01 g.', 'Don’t mix up the balances. Find the one that reads to 0.0001 g.'],
   ['balance', 'hotplate', 'A balance has a pan and a number display. A hot plate has a flat square top and dials.',
@@ -361,23 +408,39 @@ const PAIRS = [
     'Don’t mix up the things that stir. Find the one that is a magnet.', 'Don’t mix up the things that stir. Find the one you use by hand.', ['thermometer', 'hotplate']],
   ['glassbox', 'wSol', 'Broken glass goes in its own box, because it cuts. Solid waste is for solid chemicals.',
     'A cracked test tube, empty and clean. Find where it goes.', 'Dried CuCO₃ on used filter paper. Find where it goes.'],
+  ['capillary', 'transferpipet', 'A capillary tube leaves a tiny spot, 2 or 3 mm wide. A transfer pipet drops whole drops.',
+    'Both move tiny amounts of liquid. Find the one for spotting a TLC plate.', 'Both move tiny amounts of liquid. Find the plastic one you squeeze to add drops.', ['dropbottle', 'washbottle', 'buret']],
+  ['cheesecloth', 'filterpaper', 'Cheesecloth has big holes, for soft pulp. Filter paper traps even fine crystals.',
+    'Don’t mix up the filters. Find the one for strawberry pulp.', 'Don’t mix up the filters. Find the one that catches fine crystals.', ['funnel', 'buchner']],
+  ['ninspray', 'washbottle', 'The ninhydrin spray makes a fine mist that turns amino acids purple. A wash bottle squirts DI water.',
+    'Don’t mix up the squeeze and spray bottles. Find the one that needs a fume hood.', 'Don’t mix up the squeeze and spray bottles. Find the one that holds only DI water.', ['dropbottle']],
+  ['fermtube', 'testtube', 'A fermentation tube has a tall closed arm that traps gas. In a test tube, the gas just floats away.',
+    'Both are glass tubes for small tests. Find the one that traps gas.', 'Both are glass tubes for small tests. Find the one you can heat in a boiling water bath.', ['spotplate', 'tuberack']],
+  ['spotplate', 'tuberack', 'A spot plate has wells, and each test is just a few drops. A rack only holds the tubes.',
+    'Both keep many samples in order. Find the one the drops go right into.', 'Both keep many samples in order. Find the one that holds tubes.', ['testtube']],
+  ['uvlamp', 'hairdryer', 'A UV lamp shows hidden spots with light. A hair dryer dries or warms the plate.',
+    'Both plug in, and both help you read a TLC plate. Find the one that could hurt your eyes.', 'Both plug in, and both help you read a TLC plate. Find the one that blows warm air.', ['hotplate']]
 ];
 
 /* ---------- setups: find every piece ---------- */
 const KITS = [
-  { id: 'titration', name: 'a titration', need: ['buret', 'buretclamp', 'ringstand', 'erlenmeyer', 'dropbottle'], avoid: ['beaker', 'funnel', 'washbottle', 'volpipet', 'gradpipet', 'pipetbulb', 'transferpipet', 'stirbar', 'hotplate', 'utilityclamp', 'clampholder', 'gradcyl', 'volflask', 'filterflask', 'roundbottom', 'phpaper', 'anbalance', 'balance', 'weighboat', 'wAq'],
+  { id: 'titration', c: '1A 3A', name: 'a titration', need: ['buret', 'buretclamp', 'ringstand', 'erlenmeyer', 'dropbottle'], avoid: ['beaker', 'funnel', 'washbottle', 'volpipet', 'gradpipet', 'pipetbulb', 'transferpipet', 'stirbar', 'hotplate', 'utilityclamp', 'clampholder', 'gradcyl', 'volflask', 'filterflask', 'roundbottom', 'phpaper', 'anbalance', 'balance', 'weighboat', 'wAq'],
     say: 'The buret clamp holds the buret on the ring stand. The acid and 2 drops of indicator go in the Erlenmeyer flask below.' },
   { id: 'crucible', name: 'heating a crucible red-hot', need: ['bunsen', 'striker', 'ringstand', 'ironring', 'claytriangle', 'crucible'], avoid: ['tongs', 'wiregauze', 'hotplate', 'evapdish', 'beakertongs', 'anbalance', 'balance', 'utilityclamp', 'clampholder', 'gloves', 'forceps'],
     say: 'The ring goes on the stand, the clay triangle on the ring, and the crucible on the triangle. The burner goes underneath.' },
   { id: 'vacuum', name: 'a vacuum filtration', need: ['buchner', 'filterflask', 'filterpaper'], avoid: ['funnel', 'erlenmeyer', 'ringstand', 'utilityclamp', 'clampholder', 'washbottle', 'stirrod', 'stopper', 'beaker', 'watchglass', 'scoopula'],
     say: 'The paper lies flat in the Büchner funnel, the funnel sits on the filter flask, and a hose on the side arm pulls the vacuum.' },
-  { id: 'dilution', name: 'an exact dilution', need: ['volpipet', 'pipetbulb', 'volflask', 'washbottle'], avoid: ['transferpipet', 'gradpipet', 'gradcyl', 'buret', 'beaker', 'erlenmeyer', 'stopper', 'dropbottle', 'funnel', 'stirbar', 'stirrod'],
+  { id: 'dilution', c: '1A 3A', name: 'an exact dilution', need: ['volpipet', 'pipetbulb', 'volflask', 'washbottle'], avoid: ['transferpipet', 'gradpipet', 'gradcyl', 'buret', 'beaker', 'erlenmeyer', 'stopper', 'dropbottle', 'funnel', 'stirbar', 'stirrod'],
     say: 'The bulb fills the volumetric pipet, the pipet moves an exact volume into the volumetric flask, and the wash bottle adds DI water up to the line.' },
   { id: 'gravity', name: 'a gravity filtration', need: ['funnel', 'filterpaper', 'ironring', 'ringstand', 'beaker'], avoid: ['buchner', 'filterflask', 'erlenmeyer', 'stirrod', 'washbottle', 'utilityclamp', 'clampholder', 'watchglass', 'roundbottom', 'volflask', 'evapdish', 'gradcyl', 'testtube', 'claytriangle', 'wiregauze'],
     say: 'The iron ring holds the funnel on the stand, the folded paper sits in the funnel, and the beaker catches the liquid.' },
   { id: 'weighing', name: 'weighing a solid to 0.0001 g', need: ['anbalance', 'weighboat', 'scoopula'], avoid: ['balance', 'watchglass', 'beaker', 'forceps', 'gloves', 'mortar', 'evapdish', 'crucible', 'tongs'],
     say: 'The weigh boat goes on the pan, then tare. Add the solid with the scoopula and close the doors before you read.' },
   { id: 'cuffs', name: 'getting dressed for lab', need: ['goggles', 'labcoat', 'gloves'], avoid: [], say: 'Splash goggles, a lab coat, and gloves when the chemicals call for them. Add long pants and closed-toe shoes at home.' },
+  { id: 'tlc', c: '3B', name: 'running a TLC plate', need: ['beaker', 'parafilm', 'tlcplate', 'pencil', 'capillary', 'uvlamp'], avoid: ['marker', 'tlctank', 'icebath', 'evapdish', 'watchglass', 'foil', 'ruler', 'forceps', 'gloves', 'ninspray', 'hairdryer', 'transferpipet', 'spotplate', 'fumehood', 'filterpaper', 'gradcyl'],
+    say: 'Draw the line in pencil, spot it with capillary tubes, stand it in the beaker with parafilm over the top, then look at the dry plate under the UV lamp.' },
+  { id: 'iodine', c: '3B', name: 'a vitamin C titration', need: ['buret', 'buretclamp', 'ringstand', 'erlenmeyer', 'funnel'], avoid: ['beaker', 'dropbottle', 'washbottle', 'volpipet', 'pipetbulb', 'transferpipet', 'stirbar', 'hotplate', 'utilityclamp', 'clampholder', 'gradcyl', 'volflask', 'filterflask', 'buchner', 'mortar', 'cheesecloth', 'anbalance', 'balance', 'weighboat', 'wHal'],
+    say: 'The funnel fills the buret with iodine, then comes out. The vitamin C and starch go in the Erlenmeyer flask below.' }
 ];
 
 /* ---------- waste: what goes where (Dr. Dan's rule) ---------- */
@@ -388,7 +451,7 @@ const WASTE = [
   ['a salt solution, NaCl(aq)', 'wAq', 'NaCl has chlorine, but as chloride ions in a salt. Only organic halides and Br₂ or I₂ solutions count as halogenated.'],
   ['leftover hydrochloric acid, HCl(aq)', 'wAq', 'HCl doesn’t make waste halogenated. It is an acid in water, so it is aqueous.'],
   ['iron(III) chloride, FeCl₃, dissolved in water', 'wAq', 'It is a dissolved salt. Chloride ions don’t make it halogenated.'],
-  ['calcium chloride solution from a cold-pack test', 'wAq', 'It is a salt dissolved in water, so it is aqueous.'],
+  ['calcium chloride solution from a cold-pack test', 'wAq', 'It is a salt dissolved in water, so it is aqueous.', '1A 3A'],
   ['dichloromethane, CH₂Cl₂', 'wHal', 'It is an organic compound with C–Cl bonds, so it is halogenated.'],
   ['a solution of bromine, Br₂', 'wHal', 'Br₂ and I₂ solutions go in halogenated waste.'],
   ['iodine, I₂, solution from an iodine test', 'wHal', 'Br₂ and I₂ solutions go in halogenated waste.'],
@@ -402,10 +465,36 @@ const WASTE = [
   ['ethyl acetate, C₄H₈O₂', 'wNon', 'It is an organic liquid with no halogen.'],
   ['dry silver chloride, AgCl, precipitate', 'wSol', 'It is a solid that doesn’t dissolve in water, so it goes in solid waste.'],
   ['used filter paper with dry CaCO₃ on it', 'wSol', 'Solids and used filter paper go in solid waste.'],
-  ['a pile of spilled, dry copper(II) oxide powder', 'wSol', 'Dry solids go in solid waste.'],
-  ['magnesium oxide scraped from a crucible', 'wSol', 'It is a solid, so it goes in solid waste.'],
+  ['a pile of spilled, dry copper(II) oxide powder', 'wSol', 'Dry solids go in solid waste.', '1A 3A'],
+  ['magnesium oxide scraped from a crucible', 'wSol', 'It is a solid, so it goes in solid waste.', '1A 3A'],
   ['a chipped beaker, clean and empty', 'glassbox', 'Broken or chipped glass goes in the broken glass box, never the regular trash.'],
   ['a snapped glass stirring rod, clean', 'glassbox', 'Sharp glass goes in the broken glass box.'],
+  /* CHEM 3B: each one follows the Waste Instructions of that experiment in the OER lab manual */
+  ['a bromine test tube, with Br₂ in CH₂Cl₂', 'wHal', 'Br₂ and CH₂Cl₂ both count as halogenated. Pour it out in the hood.', '3B'],
+  ['a Lucas test tube that turned cloudy', 'wHal', 'The cloudiness is an alkyl chloride, which is an organic compound with a C–Cl bond.', '3B'],
+  ['an iodoform test tube with yellow solid in it', 'wHal', 'Iodoform, CHI₃, has C–I bonds, and there’s leftover I₂ in the tube too.', '3B'],
+  ['a spot plate with iodine and starch in its wells', 'wHal', 'I₂ solutions go in halogenated waste, even just a few drops.', '3B'],
+  ['a finished vitamin C titration, blue-black with iodine and starch', 'wHal', 'It has I₂ in it, so it is halogenated.', '3B'],
+  ['leftover iodine solution in your buret', 'wHal', 'I₂ solutions go in halogenated waste. Never pour leftovers back into the stock bottle.', '3B'],
+  ['olive oil dissolved in CH₂Cl₂', 'wHal', 'Olive oil has no halogen, but the CH₂Cl₂ does. One halogenated part makes it all halogenated.', '3B'],
+  ['a Tollens’ test tube with a silver mirror and leftover aldehyde', 'wNon', 'It holds an organic compound, and silver doesn’t change that. Pour it out right away, because old Tollens’ reagent can explode.', '3B'],
+  ['a KMnO₄ test tube with cyclohexene in it', 'wNon', 'Cyclohexene is organic and has no halogen. The KMnO₄ doesn’t change where it goes.', '3B'],
+  ['a purple tube of FeCl₃ and salicylic acid', 'wNon', 'Salicylic acid is organic. The chlorine in FeCl₃ is an ion in a salt, so it doesn’t make the tube halogenated.', '3B'],
+  ['a tube of aniline mixed with HCl', 'wNon', 'Aniline is an organic compound with no halogen. HCl doesn’t make it halogenated.', '3B'],
+  ['a wintergreen-smelling ester, still in methanol', 'wNon', 'Esters and alcohols are organic and have no halogen.', '3B'],
+  ['a red Seliwanoff’s test tube', 'wNon', 'It has resorcinol in it, which is an organic reagent. The HCl doesn’t make it halogenated.', '3B'],
+  ['TLC solvent made of ethyl acetate and hexane', 'wNon', 'Both are organic and have no halogen.', '3B'],
+  ['TLC solvent made of isopropyl alcohol and ammonia', 'wNon', 'Isopropyl alcohol is organic and has no halogen.', '3B'],
+  ['a tube of gelatin and ninhydrin, now purple', 'wNon', 'Ninhydrin is an organic reagent with no halogen.', '3B'],
+  ['a strawberry DNA tube with alcohol on top', 'wNon', 'The alcohol is organic and has no halogen.', '3B'],
+  ['a brick-red Benedict’s test tube', 'wAq', 'It is copper and a sugar in water. Sugars and proteins mixed with these reagents count as aqueous.', '3B'],
+  ['a violet biuret test tube, with CuSO₄, NaOH and egg white', 'wAq', 'Copper in water is aqueous waste, and the protein doesn’t change that.', '3B'],
+  ['egg white mixed with silver nitrate, AgNO₃', 'wAq', 'It is a metal salt in water with a protein, so it is aqueous.', '3B'],
+  ['egg white mixed with nitric acid', 'wAq', 'It is an acid in water with a protein, so it is aqueous.', '3B'],
+  ['an amino acid TLC plate you sprayed with ninhydrin', 'wSol', 'A used plate is a dry solid with chemicals on it.', '3B'],
+  ['your aspirin crystals and their filter paper', 'wSol', 'They are solids. The liquid that went through the filter is non-halogenated organic waste.', '3B'],
+  ['strawberry pulp in used cheesecloth', 'wSol', 'It’s a solid with detergent and salt on it.', '3B'],
+  ['a glass capillary tube you used on a TLC plate', 'glassbox', 'It is thin glass that snaps easily and can cut someone.', '3B']
 ];
 const WASTE_IDS = ['wAq', 'wHal', 'wNon', 'wSol', 'glassbox'];
 
@@ -515,7 +604,7 @@ function readWhy(q, c) {
 function slipOf(id, c) { const q = readOf(id); if (!q || !c.rd || q.inst !== c.rd.inst) return id; const T = c.rd.n, n = q.n; return !q.R.flat && n === (q.R.up ? T - 5 : T + 5) ? 'read the top edge' : n === mirror(T) ? 'counted from the wrong end' : Math.abs(n - T) === 10 ? 'one line off' : c.rd.st && (n === c.rd.st || n === c.rd.ch) ? 'skipped the math' : 'wrong reading'; }
 
 /* ---------- clue bank ---------- */
-const inCourse = (id, course) => !G[id] || !G[id].c || G[id].c === course;
+const inCourse = (id, course) => !G[id] || !G[id].c || G[id].c.includes(course);
 const ids = course => Object.keys(G).filter(i => !G[i].lab && inCourse(i, course));   /* lab: 1 = a lab-day extra (labs.js), only in lab sets */
 /* labs.js and setups.js plug in here: clue makers and banks by type, and defs for ids that are not equipment */
 const MORE = { clue: {}, bank: {}, def: null };
@@ -558,9 +647,9 @@ function bank(type, course) {
   if (type === 'shape') out = L.filter(i => !NO_SHAPE.includes(i)).map(i => 'shape|' + i);
   if (type === 'use') L.forEach(i => G[i].uses.forEach((u, k) => out.push('use|' + i + '|' + k)));
   if (type === 'twin') PAIRS.forEach((p, k) => { if (p.lab) return; out.push('twin|' + k + '|0', 'twin|' + k + '|1'); });
-  if (type === 'kit') out = KITS.filter(k => !k.lab).map(k => 'kit|' + k.id);
-  if (type === 'waste') out = WASTE.map((w, k) => 'waste|' + k);
-  if (type === 'read') out = Object.keys(CASES).map(k => 'read|' + k);
+  if (type === 'kit') out = KITS.filter(k => !k.lab && (!k.c || k.c.includes(course))).map(k => 'kit|' + k.id);
+  if (type === 'waste') out = WASTE.map((w, k) => (!w[3] || w[3].includes(course)) && 'waste|' + k).filter(Boolean);
+  if (type === 'read') out = Object.keys(CASES).filter(k => k !== 'heat' || course !== '3B').map(k => 'read|' + k);
   if (type === 'haz') out = Object.keys(HAZ).map(i => 'haz|' + i);
   return out.filter(ok);
 }

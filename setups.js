@@ -1,10 +1,11 @@
 /* Lab Lost & Found! · setups.js: big bench pictures, drawn from parts. One picture does two jobs:
      🔧 Build It            the parts appear one step at a time (steps)
      🦺 What’s wrong here?  the finished setup with one mistake in it (faults)
-   Facts follow the CHEM 3A lab manual (Spring 2027) and its Lab Safety Contract.
+   Facts follow the CHEM 3A lab manual (Spring 2027), its Lab Safety Contract, and the CHEM 3B OER lab manual.
+   c: the courses that use a setup (none = all three).
    A part: [key, name, what it looks like now, why it is fine, drawing, x, y, w, h].  x,y = bottom middle, like every item in the game.
    draw(f, has): f = the fault id ('' = all good); has(key) = is this part in the picture yet?  Each fault changes one part only.
-   fault: id → [part that is wrong, title, why and how to fix it, how it looks (list view), hint] */
+   fault: id → [part that is wrong (a+b = a tap on either counts), title, why and how to fix it, how it looks (list view), hint] */
 (function (root) {
 'use strict';
 const P = root.PB || require('./gear.js'), A = root.PB_ART || require('./art.js'), { O, S, T, f, rc, pth, el, ci, tx, I } = A;
@@ -25,7 +26,7 @@ const bench = () => rc(0, 0, 1600, 1000, 0, f('#e4f3ec')) + Array.from({ length:
 
 const X = {};
 /* ---------- titration ---------- */
-X.titration = { name: 'Titration', icon: '⚗️', gear: 'buret', kit: 'titration', draw: (q, has) => { const bx = 836, off = q === 'off', fx = off ? 1010 : bx;
+X.titration = { c: '1A 3A', name: 'Titration', icon: '⚗️', gear: 'buret', kit: 'titration', draw: (q, has) => { const bx = 836, off = q === 'off', fx = off ? 1010 : bx;
   return [
     ['stand', 'Ring stand', 'on the bench, holding up the clamp', 'It holds everything straight up.', rod(690, Y0, 4.3), ...box('ringstand', 690, Y0, 4.3)],
     ['buret', 'Buret', 'in the clamp, filled with NaOH', 'It is straight up, and filled just below zero.', at('buret', bx, 706, 2.9, { liq: '#a9dcf7' }), bx - 6, 560, 90, 390],
@@ -41,13 +42,13 @@ X.titration = { name: 'Titration', icon: '⚗️', gear: 'buret', kit: 'titratio
   steps: [['ringstand', 'Ring stand', ['stand'], 'The heavy base goes on the bench first.', '', 1],
     ['buretclamp', 'Buret clamp', ['clamp'], 'It screws onto the rod, up high.', 'It needs a rod to hold on to.', 2],
     ['buret', 'Buret, rinsed with NaOH', ['buret'], 'Rinse with DI water 3 times, then NaOH 3 times. Then clamp it straight up.', 'Nothing is there to hold it yet.', 3],
-    ['funnel', 'Funnel, then pour in NaOH', ['funnel'], 'The funnel keeps NaOH from spilling. Fill the buret below your eye level.', 'There’s no buret to fill yet.', 4],
+    ['funnel', 'Funnel, then pour in NaOH', ['funnel'], 'Close the stopcock first. The funnel keeps NaOH from spilling. Fill the buret below your eye level.', 'There’s no buret to fill yet.', 4],
     ['washbottle', 'Take out the funnel and clear the tip', ['-funnel', 'lens'], 'Let a little NaOH run out, so there’s no bubble in the tip. Then record your first reading.', 'Fill the buret first.', 5],
     ['erlenmeyer', 'Flask of acid and indicator', ['flask', 'drops'], 'The acid and 2 or 3 drops of phenolphthalein go right under the tip. Now you can titrate.', 'Get the buret full and read it first.', 6]],
   decoys: [['beaker', 'Beaker of acid', 'A beaker’s wide top splashes when you swirl. Use the cone-shaped flask.']] };
 
 /* ---------- heating a crucible ---------- */
-X.crucible = { name: 'Heating a crucible', icon: '🔥', gear: 'crucible', kit: 'crucible', draw: (q, has) => { const cx = 860, ry = 520, y2 = q === 'yellow';
+X.crucible = { c: '1A 3A', name: 'Heating a crucible', icon: '🔥', gear: 'crucible', kit: 'crucible', draw: (q, has) => { const cx = 860, ry = 520, y2 = q === 'yellow';
   return [
     ['stand', 'Ring stand', 'on the bench, holding the iron ring', 'The ring is over its base, so it won’t tip.', rod(610, Y0, 4.3), ...box('ringstand', 610, Y0, 4.3)],
     ['burner', 'Bunsen burner', y2 ? 'lit, with a tall, floppy yellow flame' : 'lit, with a steady blue flame', 'The flame is blue and its tip touches the crucible.', (!has.build || has('lit') ? burner(cx, Y0, 2.35, y2) : at('bunsen', cx, Y0, 2.35)), cx, Y0, 150, 350],
@@ -63,12 +64,12 @@ X.crucible = { name: 'Heating a crucible', icon: '🔥', gear: 'crucible', kit: 
     book: ['book', 'A notebook is too close to the flame.', 'Paper catches fire fast. Keep paper, sleeves and long hair away from a burner.', '', 'What could catch fire?'],
     fuel: ['fuel', 'Ethanol is next to a flame.', 'Its vapor can travel to the flame and catch fire. Never have flammable liquids near an open flame.', '', 'Read the labels on the bench.'] },
   steps: [['ringstand', 'Ring stand', ['stand'], 'Start with the stand.', '', 1],
-    ['bunsen', 'Bunsen burner, gas still off', ['burner'], 'Put it under where the ring will go, so you can set the right height.', 'Start with the stand.', 2],
-    ['ironring', 'Iron ring', ['ring'], 'Screw it on above the burner, so the flame’s tip will reach the crucible.', 'You need the stand and the burner first, so you know how high it goes.', 3],
+    ['bunsen', 'Bunsen burner, gas still off', ['burner'], 'Put it under where the ring goes, so you can set the right height.', 'Start with the stand.', 2],
+    ['ironring', 'Iron ring', ['ring'], 'Screw it on above the burner, so the crucible sits just above the inner blue cone, the hottest part of the flame.', 'Start with the stand.', 2],
     ['claytriangle', 'Clay triangle', ['tri'], 'It lies flat on the ring.', 'It needs the ring under it.', 4],
     ['crucible', 'Crucible and lid', ['cruc'], 'Set it in the triangle. Check that it doesn’t wobble.', 'It would fall right through.', 5],
-    ['wiregauze', 'Wire gauze and tongs on the bench', ['mat', 'tongs'], 'Get these ready before anything is hot.', 'Finish the tower first.', 6],
-    ['striker', 'Goggles on, then light the burner', ['lit'], 'Lighting comes last. Turn on the gas, spark it right away, and open the air until the flame is blue.', 'Never light the burner until everything else is ready.', 7]],
+    ['wiregauze', 'Wire gauze and tongs on the bench', ['mat', 'tongs'], 'Get these ready before anything is hot.', 'This can wait.', 6, []],
+    ['striker', 'Check your goggles, then light the burner', ['lit'], 'Lighting comes last. Turn on the gas, spark it right away, and open the air until the flame is blue.', 'Never light the burner until everything else is ready.', 7]],
   decoys: [['wiregauze', 'Wire gauze on the ring', 'Gauze is for a beaker. It would block heat from the crucible.']] };
 
 /* ---------- gravity filtration ---------- */
@@ -87,10 +88,10 @@ X.gravity = { name: 'Gravity filtration', icon: '🫗', gear: 'funnel', kit: 'gr
     hole: ['paper', 'The filter paper has a hole in it.', 'The solid goes right through. Start again with new paper, and press it gently into the funnel.', '', 'Look closely at the paper.'],
     miss: ['beaker', 'The beaker is not under the funnel.', 'You would lose your filtrate all over the bench. Slide it over until the stem touches its wall.', '', 'Where will the liquid land?'] },
   steps: [['ringstand', 'Ring stand', ['stand'], 'Start with the stand.', '', 1],
-    ['ironring', 'Iron ring', ['ring'], 'Screw it on high enough to fit the funnel and beaker under it.', 'It needs a stand.', 2],
+    ['ironring', 'Iron ring', ['ring'], 'Screw it on high enough that the beaker fits under the funnel’s stem.', 'It needs a stand.', 2],
     ['funnel', 'Stem funnel', ['funnel'], 'Set it in the ring.', 'It has nothing to sit in yet.', 3],
     ['filterpaper', 'Folded filter paper, wet with DI water', ['paper'], 'Fold it in half twice and open it into a cone. A little water makes it stick to the glass.', 'You need the funnel first.', 4],
-    ['beaker', 'Beaker under the stem', ['beaker', 'rod2'], 'Touch the stem to the wall of the beaker, so the liquid runs down without splashing.', 'Set up the funnel and paper first.', 5],
+    ['beaker', 'Beaker under the stem', ['beaker', 'rod2'], 'Touch the stem to the wall of the beaker, so the liquid runs down without splashing.', 'Set up the funnel first.', 5, ['funnel']],
     ['stirrod', 'Pour the mixture down the stirring rod', ['pour'], 'Pour slowly and stay below the edge of the paper.', 'Don’t pour until something can catch it!', 6]],
   decoys: [['buchner', 'Büchner funnel', 'That one needs a vacuum. Gravity filtration uses a stem funnel.']] };
 
@@ -111,7 +112,7 @@ X.vacuum = { name: 'Vacuum filtration', icon: '🌬️', gear: 'buchner', kit: '
     ['filterflask', 'Filter flask in the clamp', ['flask', 'clamp'], 'Clamp its neck so it can’t tip over.', 'Without a stand, it will tip.', 2],
     ['buchner', 'Büchner funnel', ['funnel'], 'It sits in a rubber ring, which makes a seal.', 'It needs a flask to sit in.', 3],
     ['filterpaper', 'Filter paper', ['paper'], 'It lies flat and covers every hole.', 'You need the funnel first.', 4],
-    ['!💨', 'Hose to the vacuum tap', ['hose', 'tap'], 'It goes from the side arm to the tap.', 'Put the funnel and paper on first.', 5],
+    ['!💨', 'Hose to the vacuum tap', ['hose', 'tap'], 'It goes from the side arm to the tap.', 'Clamp the flask first.', 5, ['flask']],
     ['washbottle', 'Vacuum on, wet the paper, then pour', ['pull'], 'Water and the vacuum pull the paper down flat. Now pour in the mixture.', 'Nothing is ready to catch the solid yet.', 6]],
   decoys: [['erlenmeyer', 'Erlenmeyer flask', 'Its glass is thin and it has no side arm. A vacuum could break it.']] };
 
@@ -138,7 +139,7 @@ X.weighing = { name: 'Weighing a solid', icon: '⚖️', gear: 'anbalance', kit:
   decoys: [['scoopula', 'Pour the solid right on the pan', 'Chemicals damage the pan. Always use a boat or paper.']] };
 
 /* ---------- transferring with a volumetric pipet, and filling to the line ---------- */
-X.dilution = { name: 'Dilution', icon: '🧪', gear: 'volflask', kit: 'dilution', draw: (q, has) => { const b = has.build, bulbIn = q === 'bulb', high = q === 'air', over = q === 'over', px = 560, py = high ? 700 : 852, full = !b || has('fill');
+X.dilution = { c: '1A 3A', name: 'Dilution', icon: '🧪', gear: 'volflask', kit: 'dilution', draw: (q, has) => { const b = has.build, bulbIn = q === 'bulb', high = q === 'air', over = q === 'over', px = 560, py = high ? 700 : 852, full = !b || has('fill');
   return [
     ['stock', 'Beaker of Solution A', 'about half full', 'It has enough liquid to keep the pipet tip under.', at('beaker', px, Y0, 3, { liq: '#c7a5ee' }), px, Y0, 226, 150],
     (!b || has('pipet')) && ['pipet', 'Volumetric pipet', high ? 'its tip is above the liquid' : 'its tip is under the liquid', 'The tip stays under the liquid, so it doesn’t suck in air.', at('volpipet', px, py, 2.9, { liq: '#c7a5ee' }), px, py - 130, 90, 330],
@@ -159,7 +160,7 @@ X.dilution = { name: 'Dilution', icon: '🧪', gear: 'volflask', kit: 'dilution'
   decoys: [['gradcyl', 'Measure Solution A in a graduated cylinder', 'It’s not exact enough for a dilution. Use the volumetric pipet.']] };
 
 /* ---------- coffee-cup calorimeter ---------- */
-X.calorimeter = { name: 'Calorimeter', icon: '☕', gear: 'calorimeter', kit: 'calorimeter', draw: (q, has) => { const b = has.build, cx = 830, ty = q === 'touch' ? 848 : q === 'above' ? 560 : 780, lidOff = q === 'lid', wet = !b || has('water');
+X.calorimeter = { c: '1A 3A', name: 'Calorimeter', icon: '☕', gear: 'calorimeter', kit: 'calorimeter', draw: (q, has) => { const b = has.build, cx = 830, ty = q === 'touch' ? 848 : q === 'above' ? 560 : 780, lidOff = q === 'lid', wet = !b || has('water');
   return [
     ['stand', 'Ring stand', 'on the bench, holding the thermometer clamp', 'It holds the thermometer, so you don’t have to.', rod(520, Y0, 4.3), ...box('ringstand', 520, Y0, 4.3)],
     ['cups', 'Foam cups', 'two cups, one inside the other', 'Two cups keep in more heat than one.', pth(`M${cx - 190},470 L${cx - 145},880 H${cx + 145} L${cx + 190},470z`, `${f('#fffdf9')} ${S5}`) + pth(`M${cx - 160},480 L${cx - 122},856 H${cx + 122} L${cx + 160},480z`, `${f('#f3ece0')} ${S5}`) + (wet ? pth(`M${cx - 140},640 L${cx - 119},852 H${cx + 119} L${cx + 140},640z`, f('#a9dcf7')) + el(cx, 640, 140, 14, f('#d6effb')) : '') + tx(cx, 0, 1, ''), cx, 880, 380, 200],
@@ -171,7 +172,7 @@ X.calorimeter = { name: 'Calorimeter', icon: '☕', gear: 'calorimeter', kit: 'c
   faults: { touch: ['therm', 'The thermometer is touching the bottom.', 'Then it reads the temperature of the cup, not the liquid, and it can poke a hole in the foam. Raise it so the bulb is in the middle of the liquid.', '', 'Look at the bulb.'],
     above: ['therm', 'The thermometer isn’t in the liquid.', 'It’s reading the temperature of the air. Lower it until the bulb is under the liquid.', '', 'Look at the bulb.'],
     lid: ['lid', 'The lid is off.', 'Heat escapes to the air, so ΔT comes out too small. Put the lid on right after you add the solid.', '', 'How could heat get out?'] },
-  steps: [['calorimeter', 'Nest one foam cup inside the other', ['cups'], 'Two cups hold heat better than one.', '', 1],
+  steps: [['calorimeter', 'Nest one cup inside the other', ['cups'], 'Two cups hold heat better than one.', '', 1],
     ['gradcyl', 'Add a measured volume of water', ['water'], 'You need its mass for q = mcΔT.', 'You need the cups first.', 2],
     ['thermometer', 'Clamp the thermometer in the water', ['stand', 'clampT', 'therm'], 'Its bulb is in the liquid, not on the bottom.', 'There’s nothing to measure yet.', 3],
     ['thermometer', 'Record the starting temperature', ['t0', 'paper'], 'Wait until it stops changing. This is T initial.', 'Put the thermometer in first.', 4],
@@ -181,12 +182,12 @@ X.calorimeter = { name: 'Calorimeter', icon: '☕', gear: 'calorimeter', kit: 'c
 
 /* ---------- hot-water bath ---------- */
 X.bath = { name: 'Hot-water bath', icon: '♨️', gear: 'hotplate', kit: 'bath', draw: (q, has) => { const b = has.build, cx = 860, brim = q === 'brim', touch = q === 'touch', cord = q === 'cord', hot = !b || has('heat'), wet = !b || has('water');
-  const lv = brim ? 352 : 440, cy = 640;
+  const lv = brim ? 352 : q === 'dry' ? 610 : q === 'half' ? 478 : 440, cy = 640;
   return [
     ['stand', 'Ring stand', 'behind the hot plate, holding the clamp', 'It’s steady, and it keeps your hands away from the heat.', rod(500, Y0, 4.3), ...box('ringstand', 500, Y0, 4.3)],
     ['cord', 'Power cord', cord ? 'hanging in a loop off the front of the bench' : 'running back to the wall', 'It’s out of the way, so nobody can snag it.', (d => pth(d, `fill="none" stroke="${O}" stroke-width="20" stroke-linecap="round"`) + pth(d, T('#6f6880', 10)))(cord ? 'M1068,820 Q1160,830 1180,900 Q1200,990 1290,985 Q1370,980 1360,860 V690' : 'M1068,820 Q1200,850 1300,820 Q1370,790 1360,690') + rc(1318, 610, 84, 100, 12, `${f('#fffefb')} ${S5}`) + pth('M1346,640 v20 M1374,640 v20', T(O, 7)), cord ? 1250 : 1300, cord ? 996 : 860, cord ? 230 : 200, cord ? 190 : 250],
     ['plate', 'Hot plate', hot ? 'turned on' : 'turned off', 'It has no flame, so it’s the safe choice.', at('hotplate', cx, Y0, 4.2) + (hot ? ci(cx - 118, Y0 - 63, 10, f('#ffe08a')) : ''), cx, Y0, 430, 210],
-    ['bath', 'Beaker of water', brim ? 'water all the way up to the rim' : 'about two-thirds full of water', 'It’s two-thirds full, so it won’t boil over.', pth(`M${cx - 150},320 V${cy + 20} Q${cx - 150},${cy + 48} ${cx - 122},${cy + 48} H${cx + 122} Q${cx + 150},${cy + 48} ${cx + 150},${cy + 20} V320`, `${f('#e3f3fb90')} ${SG}`) + (wet ? pth(`M${cx - 146},${lv} H${cx + 146} V${cy + 20} Q${cx + 146},${cy + 44} ${cx + 120},${cy + 44} H${cx - 120} Q${cx - 146},${cy + 44} ${cx - 146},${cy + 20}z`, f('#a9dcf7c8')) + el(cx, lv, 146, 14, f('#dff3fd')) + (hot ? [[-70, 600, 11], [-20, 560, 8], [60, 610, 12], [100, 540, 9], [-110, 540, 8]].map(p => ci(cx + p[0], p[1], p[2], `fill="#ffffffa0" stroke="#fff" stroke-width="3"`)).join('') : '') : '') + el(cx, 320, 156, 18, `${f('#f4fbff80')} ${SG}`) + (brim ? pth(`M${cx + 154},340 q22,40 6,86 q-14,-30 -6,-86z M${cx - 158},346 q-16,34 -4,64 q12,-26 4,-64z`, `${f('#8fd0f5')} ${SG}`) : ''), cx + 95, 690, 120, 380],
+    ['bath', 'Beaker of water', brim ? 'water all the way up to the rim' : q === 'dry' ? 'only a little water at the bottom' : 'about two-thirds full of water', 'It’s two-thirds full, so it won’t boil over.', pth(`M${cx - 150},320 V${cy + 20} Q${cx - 150},${cy + 48} ${cx - 122},${cy + 48} H${cx + 122} Q${cx + 150},${cy + 48} ${cx + 150},${cy + 20} V320`, `${f('#e3f3fb90')} ${SG}`) + (wet ? pth(`M${cx - 146},${lv} H${cx + 146} V${cy + 20} Q${cx + 146},${cy + 44} ${cx + 120},${cy + 44} H${cx - 120} Q${cx - 146},${cy + 44} ${cx - 146},${cy + 20}z`, f('#a9dcf7c8')) + el(cx, lv, 146, 14, f('#dff3fd')) + (hot ? [[-70, 600, 11], [-20, 560, 8], [60, 610, 12], [100, 540, 9], [-110, 540, 8]].map(p => ci(cx + p[0], q === 'dry' ? 634 : p[1], p[2], `fill="#ffffffa0" stroke="#fff" stroke-width="3"`)).join('') : '') : '') + el(cx, 320, 156, 18, `${f('#f4fbff80')} ${SG}`) + (brim ? pth(`M${cx + 154},340 q22,40 6,86 q-14,-30 -6,-86z M${cx - 158},346 q-16,34 -4,64 q12,-26 4,-64z`, `${f('#8fd0f5')} ${SG}`) : ''), cx + 95, 690, 120, 380],
     (!b || has('therm')) && ['therm', 'Thermometer', touch ? 'its bulb is resting on the bottom of the beaker' : 'its bulb is in the middle of the water', 'Its bulb is in the water and doesn’t touch the glass.', thermo(cx - 60, touch ? 684 : 590, touch ? 480 : 440), cx - 60, touch ? 690 : 600, 84, 260],
     (!b || has('clampT')) && ['clamp', 'Clamp', 'on the stand, gripping the thermometer', 'It holds the thermometer off the bottom.', clampArm(500, cx - 110, 236) + grip(cx - 60, 236, 26), 640, 274, 270, 80]
   ].filter(Boolean); },
@@ -201,7 +202,7 @@ X.bath = { name: 'Hot-water bath', icon: '♨️', gear: 'hotplate', kit: 'bath'
   decoys: [['bunsen', 'Heat it with a Bunsen burner', 'Hot-water baths are often used for flammable liquids. Never use a flame.']] };
 
 /* ---------- heating a solid in a test tube ---------- */
-X.heattube = { name: 'Heating a test tube', icon: '🧯', gear: 'tubeclamp', draw: q => { const aim = q === 'aim', plug = q === 'plug', gog = q === 'gog', cx = 700;
+X.heattube = { c: '1A 3A', name: 'Heating a test tube', icon: '🧯', gear: 'tubeclamp', draw: q => { const aim = q === 'aim', plug = q === 'plug', gog = q === 'gog', cx = 700;
   /* the tube tilts away from Otti (left), or right at them */
   const d = aim ? 1 : -1, tube = `<g transform="translate(${cx} 560) rotate(${d * 52})"><g transform="scale(3.4) translate(0 8)">${pth('M-12,-92 V-14 a12,13 0 0 0 24,0 V-92', `${f('#e3f3fb90')} ${S.replace(O, GO)}`) + pth('M-10,-22 V-14 a10,11 0 0 0 20,0 V-20z', f('#fff')) + el(0, -93, 15, 4, `${f('#f4fbff')} ${S.replace(O, GO)}`)}${plug ? pth('M-15,-112 L-10,-86 H10 L15,-112z', `${f('#8c93ad')} ${S}`) + el(0, -112, 15, 4.5, `${f('#adb4ca')} ${S}`) : ''}</g></g>`;
   const ox = cx + d * 252, oy = 350;
@@ -218,7 +219,7 @@ X.heattube = { name: 'Heating a test tube', icon: '🧯', gear: 'tubeclamp', dra
     gog: ['otti', 'Otti’s goggles are up on their head.', 'Goggles only work over your eyes. Keep them on until everyone is done, even if you’re just watching.', '', 'Check the people, too.'] } };
 
 /* ---------- collecting a gas over water ---------- */
-X.gas = { name: 'Collecting a gas', icon: '🫧', gear: 'eudiometer', kit: 'gas', draw: (q, has) => { const b = has.build, cx = 880, lift = q === 'lift', air = q === 'air', bot = lift ? 520 : 800, top = bot - 640, gas = air ? 190 : b && has('react') ? 250 : 0;
+X.gas = { c: '1A 3A', name: 'Collecting a gas', icon: '🫧', gear: 'eudiometer', kit: 'gas', draw: (q, has) => { const b = has.build, cx = 880, lift = q === 'lift', air = q === 'air', bot = lift ? 520 : 800, top = bot - 640, gas = air ? 190 : b && has('react') ? 250 : 0;
   return [
     ['stand', 'Ring stand', 'on the bench, holding the clamp', 'It holds the tube so it can’t fall over.', rod(520, Y0, 4.3), ...box('ringstand', 520, Y0, 4.3)],
     (!b || has('tube')) && ['tube', 'Eudiometer', air ? 'upside down, with a big empty space at the top' : lift ? 'upside down, with its open end above the water' : 'upside down, with its open end under the water', 'It starts full, and its open end is under water.', pth(`M${cx - 36},${bot} V${top + 40} a36,40 0 0 1 72,0 V${bot}`, `${f('#f4fbff')} ${SG}`) + pth(gas ? `M${cx - 32},${bot - 3} V${top + gas} H${cx + 32} V${bot - 3}z` : `M${cx - 32},${bot - 3} V${top + 42} a32,36 0 0 1 64,0 V${bot - 3}z`, f('#a9dcf7')) + Array.from({ length: 19 }, (_, i) => pth(`M${cx - 32},${top + 70 + i * 26} h${i % 5 ? 20 : 36}`, T(GO, 4))).join('') + (b && has('react') ? [[-8, 700], [10, 620], [-4, 540], [8, 470]].map(p => ci(cx + p[0], p[1], 8, `fill="#fff" stroke="${GO}" stroke-width="3"`)).join('') : ''), cx, bot - (lift ? 0 : 210), 110, lift ? 330 : 420],
@@ -234,8 +235,8 @@ X.gas = { name: 'Collecting a gas', icon: '🫧', gear: 'eudiometer', kit: 'gas'
     ['steelwool', 'Shiny magnesium on fishing line, hung at the top', ['mg'], 'Clean it with steel wool, so only pure Mg reacts.', 'Fill the tube first. Mg starts to react when it touches the acid.', 3],
     ['stopper', 'One-hole stopper', ['s1'], 'It holds the line in place, and its hole lets liquid out.', 'The magnesium goes in first.', 4],
     ['eudiometer', 'Finger on the hole, turn it over into the water', ['tube', 'plug'], 'Take your finger off once the hole is under water. The acid sinks down to the Mg.', 'The liquid would pour out! Put in the stopper first.', 5],
-    ['utilityclamp', 'Clamp the tube and let it react', ['clampT', 'react', 'soda'], 'When the bubbles stop, wait for it to cool. Then read the gas volume and the temperature.', 'Turn the tube over into the water first.', 6]],
-  decoys: [['buret', 'Collect the gas in a buret', 'A buret is open at both ends, so the gas would leak out.']] };
+    ['utilityclamp', 'Clamp the tube and let it react', ['clampT', 'react', 'soda'], 'Record the water temperature while it reacts. When the bubbles stop, read the gas volume.', 'Turn the tube over into the water first.', 6]],
+  decoys: [['buret', 'Collect the gas in a buret', 'A buret’s lines stop before the stopcock, so you couldn’t read all of the gas. Use the gas collection tube (eudiometer).']] };
 
 /* ---------- ready for lab? ---------- */
 X.ready = { name: 'Ready for lab?', icon: '🥽', gear: 'goggles', draw: q => { const x = 800, k = 5.3, c = (a, b) => [x + a * k, Y0 + b * k];
@@ -259,6 +260,64 @@ X.ready = { name: 'Ready for lab?', icon: '🥽', gear: 'goggles', draw: q => { 
     drink: ['drink', 'There’s a drink in the lab.', 'No food or drinks, not even water. Chemicals can get on the cup and into your mouth.', '', 'What doesn’t belong in lab?'],
     buds: ['buds', 'Headphones are on.', 'You won’t hear an alarm, or someone shouting “watch out!” Leave them in your bag.', '', 'Could they hear an alarm?'] } };
 
+/* ---------- CHEM 3B: running a TLC plate ---------- */
+const DOTS = [['#9d6fd0', .52], ['#e58a3c', .3], ['#4f9fd6', .72], ['#9d6fd0', .52]];
+X.tlc = { c: '3B', name: 'Running a TLC plate', icon: '🧫', gear: 'tlcplate', kit: 'tlc', draw: (q, has) => { const b = has.build, inn = !b || has('in'), deep = q === 'deep', ink = q === 'ink', open = q === 'open', big = q === 'big', front = b && has('front'), cx = 640, px = inn ? cx : 1130, py = inn ? 852 : 860, H = 420, W = 250, line = py - 74, lv = deep ? 742 : 822;
+  /* what the solvent has carried so far: nothing before it goes in, halfway while it runs, all the way at the end */
+  const run = front ? 1 : inn ? .55 : 0, wet = line - 300 * run, spot = (x, i) => el(x, line - 300 * run * DOTS[i][1], 11, 13, f(DOTS[i][0]) + (b && front && !has('vis') ? ' opacity=".28"' : ''));
+  const card = rc(px - W / 2, py - H, W, H, 6, `${f('#fffefb')} ${S5}`) + (run ? rc(px - W / 2 + 4, wet - 6, W - 8, py - wet, 0, f('#e4eef6')) : '') + ((!b || has('line')) ? (ink ? pth(`M${px - 112},${line} H${px + 112}`, T('#5a3fc0', 13)) + [-90, -52, -8, 34, 80].map((x, i) => pth(`M${px + x},${line} q${i % 2 ? 10 : -8},-50 ${i % 2 ? -4 : 6},-${[92, 130, 74, 118, 96][i]}`, T('#7b63d8b0', 15))).join('') : pth(`M${px - 112},${line} H${px + 112}`, T('#8d879b', 4))) + [1, 2, 3, 4].map(n => tx(px - 135 + n * 54, line + 42, 28, String(n), '#8d879b')).join('') : '') + ((!b || has('spots')) ? [0, 1, 2, 3].map(i => spot(px - 81 + i * 54, i)).join('') : '') + (front ? pth(`M${px - 112},${wet - 6} H${px + 112}`, T('#8d879b', 4)) : '');
+  const beaker = pth(`M${cx - 200},372 V840 Q${cx - 200},876 ${cx - 164},876 H${cx + 164} Q${cx + 200},876 ${cx + 200},840 V372`, `${f('#e3f3fb66')} ${SG}`) + el(cx, 372, 202, 18, `fill="none" ${SG}`);
+  const lid = open ? pth('M880,882 L920,850 Q1000,842 1140,852 L1112,884 Q1010,876 880,882z', `${f('#f4f0faf0')} ${S5}`) + pth('M950,860 l-14,14 M1020,856 l-6,18 M1086,858 l-12,18', T('#c9bfd4', 5)) : pth(`M${cx - 206},362 Q${cx},352 ${cx + 206},362 L${cx + 210},404 Q${cx + 150},418 ${cx + 96},404 Q${cx + 20},420 ${cx - 52},406 Q${cx - 140},420 ${cx - 210},402z`, `${f('#f4f0fae0')} ${S5}`) + pth(`M${cx - 176},376 l12,20 M${cx - 90},372 l6,24 M${cx + 6},372 l-4,28 M${cx + 92},374 l-8,22 M${cx + 172},376 l-10,18`, T('#c9bfd4', 5));
+  return [
+    ['tank', 'Beaker', 'standing on the bench with a little liquid in it', 'It’s wide enough that the plate doesn’t touch the sides.', beaker, cx, Y0, 420, 520],
+    ['plate', 'TLC plate', ink ? 'with a thick purple start line that is spreading upward' : !b || has('line') ? 'with a thin gray start line near the bottom' : 'a blank white card', 'Its start line is in pencil, and pencil doesn’t dissolve.', card, px, py, W, H],
+    ['solvent', 'Solvent', deep ? 'covering the start line' : 'a thin layer, below the start line', 'It is below the start line, so the spots don’t wash off.', pth(`M${cx - 196},${lv} H${cx + 196} V838 Q${cx + 196},872 ${cx + 162},872 H${cx - 162} Q${cx - 196},872 ${cx - 196},838z`, f(deep ? '#8fd0f5a0' : '#8fd0f590')) + el(cx, lv, 196, 11, f('#dff3fdc0')) + pth(`M${cx - 196},${lv} H${cx + 196}`, T('#5fa9d6', 4)), cx, 874, 400, 874 - lv + 12],
+    ['cover', 'Parafilm', open ? 'lying on the bench beside the beaker' : 'stretched over the top of the beaker', 'It keeps the vapor in, so the solvent climbs evenly.', lid, open ? 1010 : cx, open ? 890 : 418, open ? 270 : 440, open ? 54 : 70],
+    (!b || (inn && has('lens'))) && ['lens', 'Starting spots, up close', big ? 'four huge blobs that run into each other' : 'four tiny dots with space between them', 'They’re tiny, 2 or 3 mm wide, so they stay apart.', lens(1250, 400, 165, cx + 112, line, rc(1070, 220, 360, 360, 0, f('#fffefb')) + [0, 1, 2, 3].map(i => el(1142 + i * 72, 392, big ? 50 : 15, big ? 44 : 16, f(DOTS[i][0] + (big ? 'd8' : ''))) + tx(1142 + i * 72, 494, 34, String(i + 1), '#8d879b')).join('')), 1250, 566, 330, 330],
+    b && has('uv') && ['uv', 'UV lamp', 'turned on, shining down on the plate', '', at('uvlamp', 1420, 470, 2.3), 1420, 470, 250, 150],
+    !b && ['pencil', 'Pencil', 'on the bench', 'It’s the right tool to mark a plate.', `<g transform="translate(190 906) rotate(90) scale(1.9)">${I.pencil({})}</g>`, 294, 926, 214, 46]
+  ].filter(Boolean); },
+  faults: { deep: ['solvent', 'The solvent is too deep.', 'It covers the start line, so the spots wash off into the beaker and don’t climb. Use about 0.5 cm of solvent.', '', 'Where is the start line?'],
+    ink: ['plate', 'The start line is in ink.', 'Ink dissolves in the solvent and runs up the plate with your spots. Draw the line in pencil.', '', 'What drew that line?'],
+    open: ['cover+tank', 'The beaker isn’t covered.', 'Solvent dries off the plate before it can climb, so the spots don’t move right, and you breathe the vapor. Keep it covered.', '', 'Where does the vapor go?'],
+    big: ['lens', 'The spots are too big.', 'They run into each other, so you can’t tell them apart. Touch the capillary tube to the plate for just an instant.', '', 'Look at the close-up.'] },
+  steps: [['beaker', 'About 0.5 cm of solvent in a beaker, covered with parafilm', ['tank', 'solvent', 'cover'], 'Pour it in the fume hood. The covered beaker fills with vapor while you mark the plate.', '', 1],
+    ['pencil', 'Draw the start line and marks in pencil', ['plate', 'line'], 'Press lightly, so you don’t scrape the coating. Hold the plate by its edges.', '', 1],
+    ['capillary', 'Touch a tiny spot of each sample to its mark', ['spots'], 'Use a new capillary tube for each sample.', 'Draw the line first, so you know where the spots go.', 2, ['line']],
+    ['hairdryer', 'Let the spots dry', ['dry'], 'Wet spots spread out. A hair dryer on low speeds it up.', 'There aren’t any spots to dry yet.', 3, ['spots']],
+    ['tlcplate', 'Stand the plate in the beaker and cover it', ['in', 'lens'], 'The solvent has to stay below the line. Then leave it alone while the solvent climbs.', 'You need dry spots on the plate, and solvent in the beaker.', 4],
+    ['forceps', 'Take it out near the top and mark the solvent front', ['-in', '-lens', 'front'], 'Do it about 1 cm from the top, in pencil, right away. The wet edge disappears as it dries.', 'The solvent hasn’t climbed yet.', 5],
+    ['uvlamp', 'Dry the plate, then look at it under the UV lamp', ['uv', 'vis'], 'Circle each spot in pencil. For amino acids, you spray ninhydrin and warm the plate instead.', 'Run the plate first.', 6]],
+  decoys: [['marker', 'Draw the start line with a marker', 'Marker ink dissolves in the solvent and runs up the plate.']] };
+
+/* ---------- CHEM 3B: test tubes in hot water ---------- */
+X.tubes = { c: '3B', name: 'Heating tubes in hot water', icon: '🌡️', gear: 'tubeclamp', draw: q => { const aim = q === 'aim', plug = q === 'plug', near = q === 'near', cx = 700, d = aim ? 1 : -1, B = X.bath.draw(q === 'dry' ? 'dry' : 'half', Object.assign(() => true, {})).filter(p => /^(plate|bath)$/.test(p[0])), mv = p => [p[0], p[1], p[2], p[3], `<g transform="translate(-160 0)">${p[4]}</g>`, p[5] - 160, p[6], p[7], p[8]];
+  const tube = `<g transform="translate(${cx} 640) rotate(${d * 22})"><g transform="scale(3.6)">${pth('M-12,-116 V-14 a12,13 0 0 0 24,0 V-116', `${f('#e3f3fb90')} ${S.replace(O, GO)}`) + pth('M-10,-40 V-14 a10,11 0 0 0 20,0 V-40z', f('#f3a86ad8')) + el(0, -117, 15, 4, `${f('#f4fbff')} ${S.replace(O, GO)}`)}${plug ? pth('M-15,-136 L-10,-110 H10 L15,-136z', `${f('#8c93ad')} ${S}`) + el(0, -136, 15, 4.5, `${f('#adb4ca')} ${S}`) : ''}</g></g>`, tx1 = cx + d * 156;
+  return [
+    ['alc', 'Bottle of ethanol', near ? 'right next to the hot plate' : 'capped, far down the bench', 'It is capped and far from the heat.', bottle(near ? 420 : 150, Y0, 2.1, 'ethanol', '#e2f0ff'), near ? 420 : 150, Y0, 118, 190],
+    mv(B[0]), (b => (b[5] = cx, b[7] = 310, b[2] = q === 'dry' ? b[2] : 'about half full of water', b[3] = 'The water is higher than the liquid in the tube.', b))(mv(B[1])),
+    ['tube', 'Test tube', aim ? 'its open end is tilted toward Otti' : 'its open end is tilted away from everyone', 'It is tilted away from everyone.', tube, cx + d * 60, 634, 190, 330],
+    plug && ['plug', 'Rubber stopper', 'pushed into the top of the tube', '', '', tx1 + d * 22, 262, 120, 110],
+    ['hold', 'Test tube holder', 'gripping the tube near its top', 'It keeps your fingers away from the hot water.', `<g transform="translate(${tx1 - d * 20} 296) rotate(${d * 60})"><g transform="scale(2) translate(0 8)">${I.tubeclamp({})}</g></g>`, tx1 + d * 96, 330, 190, 150],
+    ['otti', 'Otti', 'watching, with goggles and a lab coat on', 'Otti’s goggles and coat are on.', `<g transform="translate(1290 890) scale(4.3)">${A.critter('otter', { strap: '#5fb98c', mood: 'smile' })}</g>`, 1290, 880, 330, 500]
+  ].filter(Boolean); },
+  faults: { aim: ['tube', 'The tube points at someone.', 'Hot liquid can shoot out of it. Point it away from everyone, and that includes you.', '', 'If something shoots out, where does it go?'],
+    plug: ['plug', 'The tube is closed with a stopper.', 'Pressure builds up as it heats, so the stopper can shoot out or the tube can break. Never heat a closed container.', '', 'Where can the vapor go?'],
+    near: ['alc', 'The ethanol is too close to the heat.', 'Ethanol is very flammable. Cap it and keep it far from the hot plate.', '', 'What on this bench can burn?'],
+    dry: ['bath', 'There isn’t enough water in the bath.', 'The water is lower than the liquid in the tube, so it heats slowly and unevenly, and the beaker can boil dry. Fill it about half full, and add water as it boils away.', '', 'Compare the two liquid levels.'] } };
+
+/* ---------- CHEM 3B: vitamin C titration (the titration bench, with iodine) ---------- */
+{ const T3 = X.titration, F = T3.faults, lead = t => t.replace('NaOH', 'iodine');
+X.iodine = { c: '3B', name: 'Vitamin C titration', icon: '🍊', gear: 'buret', kit: 'iodine', draw: (q, has) => T3.draw(q, has).map(p => { p = p.slice(); if (p[0] === 'drops') { p[1] = 'Starch solution'; p[3] = 'The indicator is closed and out of the way.'; } [2, 3].forEach(i => p[i] = lead(p[i])); p[4] = p[4].replace(/#a9dcf7/g, '#c98a3a').replace(/#f9d7e4/g, '#fdf0cf').replace('>phth<', '>starch<'); return p; }),
+  faults: { funnel: F.funnel, bubble: F.bubble, off: ['flask', F.off[1], lead(F.off[2]), '', F.off[4]] },
+  steps: [['ringstand', 'Ring stand', ['stand'], 'The heavy base goes on the bench first.', '', 1],
+    ['buretclamp', 'Buret clamp', ['clamp'], 'It screws onto the rod, up high.', 'It needs a rod to hold on to.', 2],
+    ['buret', 'Buret, rinsed with iodine solution', ['buret'], 'Rinse with DI water, then with a little iodine. The iodine rinse goes in halogenated waste.', 'Nothing is there to hold it yet.', 3],
+    ['funnel', 'Funnel, then pour in the iodine', ['funnel'], 'Close the stopcock first. Fill the buret below your eye level, to just under the 0 mark. Wear gloves, because iodine stains.', 'There’s no buret to fill yet.', 4],
+    ['washbottle', 'Take out the funnel and clear the tip', ['-funnel', 'lens'], 'Let a little iodine run into a waste beaker, so there’s no bubble in the tip. Then record your first reading.', 'Fill the buret first.', 5],
+    ['erlenmeyer', 'Flask of vitamin C and starch', ['flask', 'drops'], 'Put it right under the tip, on white paper. Stop when a blue-black color stays for 20 seconds.', 'Get the buret full and read it first.', 6]],
+  decoys: [['beaker', 'Beaker of vitamin C and starch', 'A beaker’s wide top splashes when you swirl. Use the cone-shaped flask.']] }; }
+
 /* setups that need a find-the-pieces round of their own (the other six are in gear.js KITS) */
 P.KITS.push(
   { id: 'bath', lab: 1, name: 'a hot-water bath', need: ['hotplate', 'beaker', 'thermometer', 'utilityclamp', 'clampholder', 'ringstand'], avoid: ['bunsen', 'calorimeter', 'erlenmeyer', 'buretclamp', 'tubeclamp', 'wiregauze', 'ironring', 'evapdish', 'tuberack', 'testtube', 'washbottle', 'gradcyl'], say: 'The clamp holds the thermometer, so its bulb hangs in the water.' },
@@ -266,14 +325,14 @@ P.KITS.push(
   { id: 'gas', lab: 1, name: 'collecting hydrogen over water', need: ['eudiometer', 'stopper', 'steelwool', 'beaker', 'utilityclamp', 'clampholder', 'ringstand'], avoid: ['gradcyl', 'buret', 'buretclamp', 'thermometer', 'calorimeter', 'erlenmeyer', 'washbottle', 'forceps', 'tubeclamp', 'ironring', 'gloves', 'goggles', 'filterflask', 'evapdish'], say: 'The gas collects at the top of the upside-down eudiometer. The clamp holds it in the beaker of water.' });
 
 /* ---------- plug the pictures into the game ---------- */
-const ids = Object.keys(X), builds = ids.filter(i => X[i].steps), none = Object.assign(() => true, {});
+const ids = Object.keys(X), forC = (i, c) => !c || !X[i].c || X[i].c.includes(c), builds = c => ids.filter(i => X[i].steps && forC(i, c)), none = Object.assign(() => true, {});
 const parts = (id, fault, has) => X[id].draw(fault || '', has || none).filter(p => !has || has(p[0])).map(p => ({ key: p[0], id: 'pt~' + id + '~' + p[0] + (fault ? '~' + fault : ''), name: p[1], look: p[2], fine: p[3], svg: p[4], x: p[5], y: p[6], w: p[7], h: p[8] }));
 const memo = {};
 P.MORE.def = i => { if (typeof i !== 'string' || i.slice(0, 3) !== 'pt~') return null; if (memo[i]) return memo[i]; const p = i.split('~'), q = X[p[1]] && parts(p[1], p[3]).find(x => x.key === p[2]);
   return q ? memo[i] = { id: i, part: 1, name: q.name, plain: q.name, look: q.look, fact: q.fine, w: q.w, h: q.h, at: '' } : null; };
 P.TYPES.fault = { icon: '🧐', label: 'What’s wrong?', can: 'spot the mistake in a lab setup' };
-P.MORE.clue.fault = p => { const s = X[p[1]], F = s && s.faults[p[2]]; return F ? { id: p[1], sid: p.join('|'), ok: ['pt~' + p[1] + '~' + F[0] + '~' + p[2]], text: (p[1] === 'ready' ? 'Is this bear ready for lab? ' : s.name + '. ') + 'One thing is wrong. Tap it.', title: F[1], say: F[2], tip: F[4] } : null; };
-P.MORE.bank.fault = () => [].concat(...ids.map(i => Object.keys(X[i].faults).map(k => 'fault|' + i + '|' + k)));
+P.MORE.clue.fault = p => { const s = X[p[1]], F = s && s.faults[p[2]]; return F ? { id: p[1], sid: p.join('|'), ok: F[0].split('+').map(k => 'pt~' + p[1] + '~' + k + '~' + p[2]), text: (p[1] === 'ready' ? 'Is this bear ready for lab? ' : s.name + '. ') + 'One thing is wrong. Tap it.', title: F[1], say: F[2], tip: F[4] } : null; };
+P.MORE.bank.fault = c => [].concat(...ids.filter(i => forC(i, c)).map(i => Object.keys(X[i].faults).map(k => 'fault|' + i + '|' + k)));
 /* the items of a picture, in the same shape as a room's items */
 const items = (id, fault, has) => parts(id, fault, has).map((q, n) => Object.assign(q, { n, slot: n, k: 'pic', liq: '' }));
 /* n pictures from an ordered list of keys: a new setup each time while they last */

@@ -5,7 +5,7 @@ const {serve,route,chromium}=require('./browser.js');const N=+process.argv[2]||6
 await p.goto('http://127.0.0.1:'+s.address().port+'/lablostfound/?mute=1&preview=1&mode=shift');await p.waitForTimeout(500);
 /* drawn rooms: same outlines as the painted layers, but a browser counts the clear part of a picture as solid */
 const L=await p.evaluate(async N=>{SC.pics={};const out=[],W=$('world');document.body.appendChild(W);W.style.cssText='position:fixed;left:0;top:0;width:1600px;height:1000px;z-index:99999;background:#fff';apply=()=>{};const bad={};let n=0;
- for(const sc of SC.order)for(const k of SKILLS)for(let i=0;i<N;i++){S.mode='shift';S.scene=sc;S.skill=k;J.course=i%2?'3A':'1A';startRound();W.style.cssText='position:fixed;left:0;top:0;width:1600px;height:1000px;z-index:99999;background:#fff';
+ for(const sc of SC.order)for(const k of SKILLS)for(let i=0;i<N;i++){S.mode='shift';S.scene=sc;S.skill=k;J.course=['1A','3A','3B'][i%3];startRound();W.style.cssText='position:fixed;left:0;top:0;width:1600px;height:1000px;z-index:99999;background:#fff';
   for(const q of S.b.items){n++;const e=node(q.n);let own=0,see=0;const hide=[];const K=9;for(let a=0;a<K;a++)for(let d=0;d<K;d++){const x=q.x-q.w/2+(a+.5)*q.w/K,y=q.y-q.h+(d+.5)*q.h/K;if(x<2||y<2||x>1598||y>998){own++;continue}const st=document.elementsFromPoint(x,y);const at=st.findIndex(z=>e.contains(z));if(at<0)continue;own++;if(at===0)see++}
    const v=own?see/own:0;if(v<.65){const t=q.id+' @'+sc+' slot '+q.slot;(bad[t]=bad[t]||[]).push(+v.toFixed(2))}
    if(S.nibAt){}}}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<!-- Lab Lost & Found! · ready.html: what a class misses most before each lab, for the instructor.
+     Reads the same anonymous answers as the Chemistry Professor Hub (?items=1&game=lablostfound). It never sends or saves anything.
+     Links: ?course=3A&lab=5a&days=14 · ?class=drdan (only answers from class links) · ?example=1 (made-up numbers) -->
+<title>Lab Readiness • Lab Lost &amp; Found! • ItsDrDan</title><link rel="icon" type="image/webp" href="assets/logo.webp">
+<style>
+:root{--ink:#43334e;--muted:#6c5b76;--line:#eadfe6;--card:#fffdfb;--plum:#54405f;--bar:#c2557a}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font:17px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#f7f1ee;padding:16px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+main{max-width:1080px;margin:auto}h1{font-size:28px;margin:0}h2{font-size:21px;margin:26px 0 8px}p{margin:4px 0}.muted{color:var(--muted);font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}.pill,select{min-height:44px;font:inherit;font-weight:700;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);padding:6px 14px;cursor:pointer;max-width:100%}.pill[aria-pressed=true]{background:var(--plum);border-color:var(--plum);color:#fff}
+label.ck{display:inline-flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}label.ck input{width:22px;height:22px}
+:focus-visible{outline:3px solid #3b4bc4;outline-offset:2px}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin:12px 0}.warn{background:#fff3cf;border-color:#e6c766}
+.top{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.top .panel{margin:0;display:flex;flex-direction:column;gap:6px}.pic{height:110px;display:grid;place-items:center}.pic svg{height:104px;width:auto;max-width:100%}.top h3{margin:0;font-size:20px}.big{font-size:26px;font-weight:800}
+.r{display:grid;grid-template-columns:44px 1fr 190px;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.r:first-child{border-top:0}.r .i svg{height:42px;width:auto;max-width:44px}.r b{display:block}.m{display:flex;align-items:center;gap:8px;justify-content:flex-end;font-weight:700;white-space:nowrap}.m i{flex:1;height:12px;border-radius:6px;background:#efe4ea;overflow:hidden;min-width:50px}.m i s{display:block;height:100%;background:var(--bar);border-radius:6px}
+@media(max-width:620px){.r{grid-template-columns:44px 1fr}.r .m{grid-column:2;justify-content:flex-start}}
+a{color:#3b4bc4;font-weight:700}@media print{.row,.noprint{display:none!important}body{background:#fff;padding:0}.panel{break-inside:avoid}}
+</style></head><body><main>
+<h1>🧪 Lab Readiness</h1><p class="muted">What students miss most in Lab Lost &amp; Found!, so you know what to show at the start of lab. No names are collected.</p>
+<div class="row" id="course" role="group" aria-label="Course"></div>
+<div class="row"><select id="lab" aria-label="Experiment"></select><select id="days" aria-label="Time range"><option value="7">Last 7 days</option><option value="14">Last 14 days</option><option value="30">Last 30 days</option><option value="150">This term</option></select><label class="ck"><input type="checkbox" id="mine"> Only my class links</label><button type="button" class="pill" id="print">🖨️ Print</button></div>
+<div id="out" aria-live="polite"></div>
+<p class="muted noprint"><a href="./">Open the game</a> · <a href="https://itsdrdan.github.io/games/stats.html">Chemistry Professor Hub</a></p>
+</main>
+<script src="gear.js?v=132"></script><script src="art.js?v=132"></script><script src="scenes.js?v=132"></script><script src="labs.js?v=132"></script><script src="labs3b.js?v=132"></script><script src="setups.js?v=132"></script>
+<script>
+'use strict';
+const URL0='https://script.google.com/macros/s/AKfycbylSKoW9GE6AkN4HiC1uts3Y5Z4oUPHY7OQ88vXrjpcanooloYRTIGW9cS5n0dulp4vQg/exec',MIN=5;
+const P=PB,A=PB_ART,L=PB_LABS,U=PB_SETUPS,$=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),q=new URLSearchParams(location.search);
+const S={c:['3A','1A','3B'].includes((q.get('course')||'').toUpperCase())?q.get('course').toUpperCase():'3A',lab:q.get('lab')||'',days:['7','14','30','150'].includes(q.get('days'))?q.get('days'):'14',mine:q.get('class')==='drdan',ex:q.get('example')==='1'};
+const labs=()=>L.LABS[S.c],lab=()=>labs().find(l=>l.id===S.lab)||labs()[0],label=l=>(l.id==='fire'?'':'Exp '+l.id+': ')+l.name;
+const cache={};let seq=0;
+/* everything in the game that gets students ready for one lab: its own slips, its pieces in the other modes, and its bench setup */
+function keysOf(l){const own=L.slips(l).map((s,i)=>'lab|'+S.c+'-'+l.id+'|'+i),set=new Set(own.map(k=>P.clue(k).id)),other=['name','shape','use','twin'].flatMap(t=>P.bank(t,S.c)).filter(k=>set.has(P.clue(k).id)),b=l.build?U.X[l.build].steps.map((s,i)=>'build|'+l.build+'|'+i).concat(Object.keys(U.X[l.build].faults).map(f=>'fault|'+l.build+'|'+f)):[];return{own,other,b}}
+function example(l){const r=P.rng('ex'+S.c+l.id+S.days),k=keysOf(l),o=[];k.own.concat(k.other,k.b).forEach(i=>{const n=Math.floor(r()*30)+3,hard=/twin|waste/.test(i)||r()<.25,c=Math.round(n*(hard?.35+r()*.3:.68+r()*.3));o.push({item:i,n,correct:c,sessions:Math.ceil(n*.7)})});return{items:o}}
+async function load(l){if(S.ex)return example(l);const u=URL0+'?items=1&game=lablostfound&days='+S.days+'&course='+S.c+(S.mine?'&inst=drdan':'');if(!cache[u]){const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error(r.status);const d=await r.json();if(!Array.isArray(d.items))throw new Error('format');cache[u]=d}return cache[u]}
+const pct=x=>Math.round(100*(x.n-x.ok)/x.n),meter=x=>x.n<MIN?`<div class="m muted">${x.n?x.n+' answer'+(x.n>1?'s':'')+' so far':'No answers yet'}</div>`:`<div class="m"><i aria-hidden="true"><s style="width:${pct(x)}%"></s></i><span>${pct(x)}% missed <span class="muted">of ${x.n}</span></span></div>`;
+const rank=(a,b)=>(b.n>=MIN)-(a.n>=MIN)||(a.n>=MIN?pct(b)-pct(a)||b.n-a.n:b.n-a.n),row=(id,t,s,x)=>`<div class="r"><div class="i">${P.G[id]?A.icon(id):'🔧'}</div><div><b>${esc(t)}</b><span class="muted">${esc(s)}</span></div>${meter(x)}</div>`;
+async function show(){const me=++seq,l=lab();S.lab=l.id;controls();const out=$('out');out.innerHTML='<p class="muted">Loading…</p>';let d;
+ try{d=await load(l)}catch(e){if(me!==seq)return;out.innerHTML='<div class="panel warn"><b>The answers didn’t load.</b><p>Check your internet connection, then try again.</p><p><button type="button" class="pill" id="again">Try again</button></p></div>';$('again').onclick=show;return}if(me!==seq)return;
+ const by={};d.items.forEach(x=>{const o=by[x.item]||(by[x.item]={n:0,ok:0});o.n+=+x.n||0;o.ok+=+x.correct||0});const g=k=>by[k]||{n:0,ok:0},sum=ks=>ks.reduce((a,k)=>({n:a.n+g(k).n,ok:a.ok+g(k).ok}),{n:0,ok:0}),K=keysOf(l),all=sum(K.own.concat(K.other,K.b));
+ const link=`./?course=${S.c}&lab=${encodeURIComponent(l.id)}`,ex=S.ex?'<div class="panel warn"><b>Example numbers.</b> These are made up, not from students. <button type="button" class="pill" id="real">Show real answers</button></div>':'';
+ if(!all.n){out.innerHTML=ex+`<div class="panel"><h2 style="margin-top:0">No answers yet for ${esc(label(l))}</h2><p>Give students this link a few days before lab. Their answers show up here in about 15 minutes.</p><p><a href="${link}&class=drdan">Lab Day link for this experiment</a></p><p class="muted">Counting starts with version 1.3. Older answers don’t say which slip was missed.</p><p><button type="button" class="pill" id="exb">See an example</button></p></div>`;$('exb').onclick=()=>{S.ex=true;show()};wire();return}
+ /* pieces: one line for each right answer, with every slip about it added together */
+ const ids=[...new Set(K.own.map(k=>P.clue(k).id))],pieces=ids.map(id=>{const own=K.own.filter(k=>P.clue(k).id===id),ks=own.concat(K.other.filter(k=>P.clue(k).id===id)),x=sum(ks),worst=ks.filter(k=>g(k).n>=MIN).sort((a,b)=>pct(g(b))-pct(g(a)))[0];return Object.assign(x,{id,worst,own:own[0]})}).sort(rank);
+ const first=pieces.filter(x=>x.n>=MIN&&pct(x)>=25).slice(0,3),bs=l.build?U.X[l.build]:null;
+ out.innerHTML=ex+`<h2>${esc(label(l))}</h2><p>${all.n} answers, <b>${Math.round(100*all.ok/all.n)}% right on the first try</b>.</p>
+<h2>Show these first</h2>${first.length?`<div class="top">${first.map(x=>{const c=P.clue(x.worst||x.own);return `<div class="panel"><div class="pic">${A.icon(x.id)}</div><h3>${esc(P.G[x.id].name)}</h3><div class="big">${pct(x)}% missed</div><p>${esc(c.pair!=null?P.PAIRS[c.pair][2]:c.say||P.G[x.id].fact)}</p><p class="muted">Missed most: “${esc(c.text)}”</p></div>`}).join('')}</div>`:`<div class="panel">${pieces.some(x=>x.n>=MIN)?'Nothing stands out. Every piece was missed less than 25% of the time.':'There aren’t enough answers yet to pick anything. Each piece needs at least '+MIN+'.'}</div>`}
+<h2>Every piece, waste container and safety stop</h2><p class="muted">Most missed first. This adds up Lab Day, Gear School and the other modes.</p><div class="panel">${pieces.map(x=>row(x.id,P.G[x.id].name,P.G[x.id].fact,x)).join('')}</div>
+<h2>Each slip for this lab</h2><div class="panel">${K.own.map(k=>Object.assign({k},g(k))).sort(rank).map(x=>{const c=P.clue(x.k);return row(c.id,c.text,'Answer: '+P.G[c.id].name,x)}).join('')}</div>
+${bs?`<h2>Bench setup: ${esc(bs.name)}</h2><div class="panel">${K.b.map(k=>Object.assign({k},g(k))).sort(rank).map(x=>{const p=x.k.split('|'),s=p[0]==='build'?bs.steps[+p[2]]:null,f=s?null:bs.faults[p[2]];return row(s?s[0]:'',s?'Step '+(+p[2]+1)+': '+s[1]:'Mistake to spot: '+f[1],s?s[3]:f[2],x)}).join('')}</div>`:''}
+<p class="noprint"><a href="${link}&mode=class">📽️ Play this lab with the class</a></p>`;wire()}
+function wire(){const b=$('real');if(b)b.onclick=()=>{S.ex=false;show()}}
+function controls(){$('course').innerHTML=['3A','1A','3B'].map(c=>`<button type="button" class="pill" aria-pressed="${c===S.c}">CHEM ${c}</button>`).join('');$('course').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{S.c=['3A','1A','3B'][i];S.lab='';show();$('course').children[i].focus()});
+ $('lab').innerHTML=labs().map(l=>`<option value="${l.id}"${l.id===S.lab?' selected':''}>${esc(label(l))}</option>`).join('');$('days').value=S.days;$('mine').checked=S.mine;
+ try{const u=new URLSearchParams({course:S.c,lab:S.lab,days:S.days});if(S.mine)u.set('class','drdan');if(S.ex)u.set('example','1');history.replaceState(null,'','?'+u)}catch(e){}}
+$('lab').onchange=e=>{S.lab=e.target.value;show()};$('days').onchange=e=>{S.days=e.target.value;show()};$('mine').onchange=e=>{S.mine=e.target.checked;show()};$('print').onclick=()=>print();show();
+</script></body></html>
