@@ -9,5 +9,7 @@ const L=await p.evaluate(async N=>{SC.pics={};const out=[],W=$('world');document
   for(const q of S.b.items){n++;const e=node(q.n);let own=0,see=0;const hide=[];const K=9;for(let a=0;a<K;a++)for(let d=0;d<K;d++){const x=q.x-q.w/2+(a+.5)*q.w/K,y=q.y-q.h+(d+.5)*q.h/K;if(x<2||y<2||x>1598||y>998){own++;continue}const st=document.elementsFromPoint(x,y);const at=st.findIndex(z=>e.contains(z));if(at<0)continue;own++;if(at===0)see++}
    const v=own?see/own:0;if(v<.65){const t=q.id+' @'+sc+' slot '+q.slot;(bad[t]=bad[t]||[]).push(+v.toFixed(2))}
    if(S.nibAt){}}}
- return{n,bad}},N);
+ /* chaos levels: tilted and upside-down pieces and the clutter must not hide anything (bubbles and ducklings move, so they are left out) */
+ for(let v=1;v<=13;v++)for(let i=0;i<N;i++){S.mode='chaos';S.lv=v;startRound();const D=$('dark');if(D)D.remove();W.style.cssText='position:fixed;left:0;top:0;width:1600px;height:1000px;z-index:99999;background:#fff';document.querySelectorAll('.duck,.bub').forEach(e=>e.remove());for(const q of S.b.items){n++;const e=node(q.n);let own=0,see=0;for(let a=0;a<9;a++)for(let d=0;d<9;d++){const x=q.x-q.w/2+(a+.5)*q.w/9,y=q.y-q.h+(d+.5)*q.h/9;if(x<2||y<2||x>1598||y>998)continue;const st=document.elementsFromPoint(x,y),at=st.findIndex(z=>e.contains(z));if(at<0)continue;own++;if(at===0)see++}const u=own?see/own:0;if(u<.65){const t='chaos '+v+' '+q.id+' tilt '+(q.tilt||0)+' @'+S.b.scene+' slot '+q.slot;(bad[t]=bad[t]||[]).push(+u.toFixed(2))}}}
+return{n,bad}},N);
 const B=Object.entries(L.bad);B.sort((a,b)=>a[1][0]-b[1][0]).slice(0,60).forEach(x=>console.log('✗',x[0],x[1].join(' ')));console.log(L.n+' pieces looked at: '+(B.length?B.length+' hard to see':'all in plain view'));await b.close();s.close();process.exit(B.length||err?1:0)})();

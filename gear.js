@@ -516,7 +516,9 @@ function slipOf(id, c) { const q = readOf(id); if (!q || !c.rd || q.inst !== c.r
 
 /* ---------- clue bank ---------- */
 const inCourse = (id, course) => !G[id] || !G[id].c || G[id].c === course;
-const ids = course => Object.keys(G).filter(i => inCourse(i, course));
+const ids = course => Object.keys(G).filter(i => !G[i].lab && inCourse(i, course));   /* lab: 1 = a lab-day extra (labs.js), only in lab sets */
+/* labs.js and setups.js plug in here: clue makers and banks by type, and defs for ids that are not equipment */
+const MORE = { clue: {}, bank: {}, def: null };
 const TYPES = {
   name: { icon: '🏷️', label: 'Names', can: 'match lab equipment to its name' },
   shape: { icon: '👤', label: 'Shapes', can: 'spot lab equipment from its shape' },
@@ -531,6 +533,7 @@ const low = s => /^(Büchner|Erlenmeyer|Bunsen|SDS|pH)/.test(s) ? s : s[0].toLow
 /* a clue: {key, type, id, text, ok:[ids], avoid:[ids], bring:[ids that must be there], n: how many to find} */
 function clue(key) {
   const p = key.split('|'), t = p[0], id = p[1], i = +p[2] || 0; let c = null;
+  if (MORE.clue[t]) { c = MORE.clue[t](p, key); return c && Object.assign({ key, type: t, avoid: [], n: 1 }, c); }
   if (t === 'read') { if (!CASES[id]) return null; if (p.length < 4) return clue(expand(['read|' + id], rng(key))[0]); return readClue(id, +p[2], p[3].split(',').map(Number), +p[4] || 0, +p[5] || 0); }
   if (t === 'name' && G[id]) c = { text: 'Find the ' + low(G[id].name) + '.', ok: [id], avoid: [] };
   if (t === 'shape' && G[id]) c = { text: 'Find the item with this shape.', ok: [id], avoid: SHAPE_AVOID[id] || [] };
@@ -550,12 +553,12 @@ const NO_SHAPE = ['wAq', 'wHal', 'wNon', 'fumehood', 'wSol', 'sds', 'filterpaper
 
 function bank(type, course) {
   const L = ids(course), ok = k => { const c = clue(k); return c && c.ok.every(x => HAZ[x] || inCourse(x, course)) && (c.bring || []).every(x => inCourse(x, course)); };
-  let out = [];
+  let out = MORE.bank[type] ? MORE.bank[type](course) : [];
   if (type === 'name') out = L.map(i => 'name|' + i);
   if (type === 'shape') out = L.filter(i => !NO_SHAPE.includes(i)).map(i => 'shape|' + i);
   if (type === 'use') L.forEach(i => G[i].uses.forEach((u, k) => out.push('use|' + i + '|' + k)));
-  if (type === 'twin') PAIRS.forEach((p, k) => { out.push('twin|' + k + '|0', 'twin|' + k + '|1'); });
-  if (type === 'kit') out = KITS.map(k => 'kit|' + k.id);
+  if (type === 'twin') PAIRS.forEach((p, k) => { if (p.lab) return; out.push('twin|' + k + '|0', 'twin|' + k + '|1'); });
+  if (type === 'kit') out = KITS.filter(k => !k.lab).map(k => 'kit|' + k.id);
   if (type === 'waste') out = WASTE.map((w, k) => 'waste|' + k);
   if (type === 'read') out = Object.keys(CASES).map(k => 'read|' + k);
   if (type === 'haz') out = Object.keys(HAZ).map(i => 'haz|' + i);
@@ -599,7 +602,7 @@ function hazMix(keys, n, scene, first) {
 const need = cs => { const s = new Set(); cs.forEach(c => { c.ok.forEach(i => s.add(i)); (c.bring || []).forEach(i => s.add(i)); }); return s.size; };
 function fits(cs, scene) { if (!scene) return true; const s = new Set(); cs.forEach(c => { c.ok.forEach(i => s.add(i)); (c.bring || []).forEach(i => s.add(i)); }); for (let i = 0; i < 6; i++) if (place([...s], scene, rng('fit' + i))) return true; return false; }
 
-const def = id => G[id] || HAZ[id] || rdef(id);
+const def = id => G[id] || HAZ[id] || rdef(id) || (MORE.def && MORE.def(id)) || null;
 function box(id, slot) { const g = def(id), lay = slot.k === 'L' && g.at.includes('L') && g.h > g.w; return lay ? { w: Math.round(g.h * .97), h: Math.round(g.w * .8 + g.h * .24), lay: true } : { w: g.w, h: g.h, lay: false }; }
 function fit(id, s) { const g = def(id); if (!g.at.includes(s.k)) return false; const b = box(id, s); return b.w <= s.w && b.h <= s.h; }
 /* give every item a slot: the pickiest items first */
@@ -628,7 +631,7 @@ function board(o) {
     const { out, free } = base;
     /* helpful company: look-alikes of the targets first, then a mix */
     const pals = []; PAIRS.forEach(p => { if (okAll.has(p[0])) pals.push(p[1]); if (okAll.has(p[1])) pals.push(p[0]); });
-    const pool = [...new Set(shuf(pals, r).concat(shuf(o.pool || ids(course), r)))].filter(i => inCourse(i, course) && !no.has(i) && !must.has(i) && i !== 'fumehood');
+    const pool = [...new Set(shuf(pals, r).concat(shuf(o.pool || ids(course), r)))].filter(i => inCourse(i, course) && !no.has(i) && !must.has(i) && i !== 'fumehood' && (!G[i].lab || (o.pool || []).includes(i)));
     for (const id of pool) { if (out.length >= fill) break; const c = free.filter(s => fit(id, s)); if (!c.length) continue; const s = c[Math.floor(r() * c.length)]; free.splice(free.indexOf(s), 1); out.push({ id, s }); }
     /* nothing hides behind something else: a filler piece that covers or is covered goes back to the shelf; if two needed pieces clash, deal again */
     const size = q => { const b = box(q.id, q.s); return { x: q.s.x, y: q.s.k === 'w' ? q.s.y + b.h : q.s.y, w: b.w, h: b.h }; };
@@ -653,6 +656,7 @@ const hits = (b, c) => b.items.filter(q => c.ok.includes(q.id));
 function pairOf(a, b) { return PAIRS.find(p => (p[0] === a && p[1] === b) || (p[0] === b && p[1] === a)); }
 function wrong(tapped, c) {
   const g = def(tapped); if (!g) return '';
+  if (g.part) return '<b>' + g.name + ':</b> that’s fine. ' + g.fact;
   if (g.haz) return g.name + '. ' + g.fix;
   if (g.read) return c.rd ? readWhy(g.read, c) : '<b>That’s a ' + g.plain + '.</b> ' + g.fact;
   const head = '<b>That’s ' + (/^(Gloves|Splash|Forceps|Crucible tongs|Beaker tongs|pH paper|Filter paper)/.test(g.name) ? '' : /^(Aqueous|Halogenated|Non-|Solid)/.test(g.name) ? 'the ' : g.a + ' ') + low(g.name) + (/waste$/.test(g.name) ? ' container' : '') + '.</b> ';
@@ -662,6 +666,6 @@ function wrong(tapped, c) {
   return head + g.fact;
 }
 
-const API = { G, HAZ, FAMS, PAIRS, KITS, WASTE, WASTE_IDS, TYPES, NO_SHAPE, READS, CASES, readOf, expand, level, val, lineV, bigV, slipOf, clue, bank, ids, inCourse, rng, shuf, clash, pickClues, hazMix, place, fit, box, board, hits, wrong, pairOf, def, low };
+const API = { add, MORE, G, HAZ, FAMS, PAIRS, KITS, WASTE, WASTE_IDS, TYPES, NO_SHAPE, READS, CASES, readOf, expand, level, val, lineV, bigV, slipOf, clue, bank, ids, inCourse, rng, shuf, clash, pickClues, hazMix, place, fit, box, board, hits, wrong, pairOf, def, low };
 root.PB = API; if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);

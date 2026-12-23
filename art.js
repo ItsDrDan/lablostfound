@@ -105,6 +105,34 @@ I.glassbox = o => pth('M-38,-92 L-28,-102 H42 L36,-92z', `${f('#f2d3a4')} ${S}`)
 I.dustpan = o => pth('M-46,-34 L-8,-40 L2,-6 L-38,-1 Q-48,-14 -46,-34z', `${f('#7fc4e8')} ${S}`) + pth('M-8,-26 L10,-30', `fill="none" stroke="${O}" stroke-width="12" stroke-linecap="round"`) + pth('M-8,-26 L10,-30', T('#5fa6d0', 6)) + pth('M14,-10 L22,-42 L46,-36 L40,-6z', `${f('#f3d79b')} ${S}`) + pth('M22,-34 L18,-10 M30,-34 L27,-8 M38,-32 L35,-7', T('#cfa85a', 2.4)) + pth('M20,-46 L48,-39 L46,-32 L18,-39z', `${f('#ff8f7a')} ${S}`) + pth('M34,-44 L38,-56', `fill="none" stroke="${O}" stroke-width="11" stroke-linecap="round"`) + pth('M34,-44 L38,-56', T('#ff8f7a', 6)) + face(-24, -22, .8);
 I.tubebrush = o => { let b = ''; for (let i = 0; i < 9; i++) b += `M-11,${-6 - i * 5.4} L11,${-9 - i * 5.4} M11,${-6 - i * 5.4} L-11,${-9 - i * 5.4} `; return pth('M0,-104 V-4', T(O, 5)) + pth(b, `fill="none" stroke="${O}" stroke-width="5" stroke-linecap="round"`) + pth(b, T('#fff3d6', 2.6)) + ci(0, -116, 11, `fill="none" stroke="${O}" stroke-width="7"`) + ci(0, -116, 11, T(MET, 2.6)); };
 
+/* ---------- lab-day extras (labs.js) ---------- */
+I.ruler = o => rc(-12, -138, 24, 137, 4, `${f('#ffe08a')} ${S}`) + ticks(-12, -8, 6.2, 21, 6, 12, 5, O) + tx(6, -32, 9, '1') + tx(6, -63, 9, '2') + tx(6, -94, 9, '3') + tx(6, -125, 9, '4');
+I.metalbar = o => pth('M-34,-16 L-26,-24 H36 L28,-16z', `${f('#f2f5fa')} ${S}`) + pth('M28,-16 L36,-24 V-9 L28,-1z', `${f('#98a4b8')} ${S}`) + rc(-34, -16, 62, 15, 1, `${f(MET)} ${S}`) + shine('M-26,-11 h22');
+I.weighpaper = o => pth('M-35,-8 L-6,-25 L35,-14 L6,-1z', `${f('#fffefb')} ${S}`) + pth('M-20,-16.5 L20,-7.5 M14,-19.5 L-14,-4.5', T('#d3c9dc', 2.4));
+I.steelwool = o => pth('M-30,-10 Q-36,-26 -20,-32 Q-8,-44 8,-38 Q28,-38 30,-20 Q34,-2 14,-2 H-14 Q-28,0 -30,-10z', `${f('#b6bfcd')} ${S}`) + pth('M-22,-14 q6,-14 18,-8 q12,6 20,-6 M-18,-24 q10,10 20,2 q8,-8 18,0 M-16,-7 q14,-8 34,-2 M-4,-34 q8,6 20,4', T('#76829a', 2.6)) + face(0, -17, .8);
+I.eudiometer = o => (o.liq ? pth('M-9,-140 H9 V-3 H-9z', f(o.liq)) : '') + pth('M-11,-2 V-172 a11,12 0 0 1 22,0 V-2', `${f('#e3f3fb80')} ${SG}`) + ticks(-10, -34, 8, 17, 7, 13, 5) + el(0, -3, 13, 3.4, `${f('#f4fbff')} ${SG}`) + shine('M-5,-164 V-146');
+I.litmus = o => pth('M-12,-40 L-15,-60 h7 l2,20 M-3,-40 V-62 h7 V-40 M6,-40 L11,-58 h7 L14,-40', `${f('#ef7f92')} ${S}`) + rc(-19, -42, 38, 41, 7, `${f('#eef8fdcc')} ${SG}`) + pth('M-10,-36 V-10 M0,-36 V-10 M10,-36 V-10', T('#ef7f92', 6)) + rc(-17, -28, 34, 16, 3, `${f('#fffefb')} ${S}`) + tx(0, -16, 11, 'litmus', '#b0405a', 'textLength="28" lengthAdjust="spacingAndGlyphs"');
+I.marker = o => rc(-8, -62, 16, 61, 6, `${f('#fffefb')} ${S}`) + rc(-9, -100, 18, 42, 6, `${f('#4a4258')} ${S}`) + pth('M9,-92 h4 v26', T(O, 4)) + pth('M-8,-40 H8 M-8,-16 H8', T('#4a4258', 4)) + pth('M-3,-94 v18', T('#ffffff90', 3));
+I.spectroscope = o => pth('M-48,-50 H34 L50,-42 V-10 L34,-2 H-48z', `${f('#5d5470')} ${S}`) + rc(-55, -42, 12, 32, 3, `${f('#8c93ad')} ${S}`) + el(-55, -26, 4.5, 11, `${f('#e4f6ff')} ${S}`) + pth('M49,-34 V-18', T('#fff1a8', 5)) + ['#ef5a72', '#f7b04d', '#f7e24d', '#6cc79a', '#5f9fe0', '#8a5fb8'].map((c, i) => rc(-30 + i * 9, -38, 8, 14, 1, f(c))).join('') + face(-3, -15, .7).replace(/#54405f/g, '#ffffff');
+I.swab = o => [[-10, -78, -4], [-1, -84, 0], [9, -80, 4]].map(p => pth(`M${p[2]},-20 L${p[0]},${p[1] + 6}`, T('#c98645', 4)) + el(p[0], p[1] + 4, 5.5, 8, `${f('#fff')} ${S}`)).join('') + pth('M-20,-46 L-16,-1 H16 L20,-46z', `${f('#a9e0d4')} ${S}`) + face(0, -24, .8);
+I.foil = o => pth('M36,-14 Q50,-20 48,-2 L-30,-2 Q-24,-14 -34,-14z', `${f('#eef2f8')} ${S}`) + rc(-44, -40, 84, 28, 13, `${f(MET)} ${S}`) + el(-32, -26, 12, 14, `${f('#eef2f8')} ${S}`) + el(-32, -26, 5, 6, `${f('#d9a873')} ${S}`) + pth('M-12,-34 l14,14 M8,-35 l12,13 M-2,-8 l10,3 M16,-9 l12,4', T('#ffffffd0', 3));
+const tub = (lid, label) => rc(-24, -70, 48, 14, 5, `${f(lid)} ${S}`) + pth('M-22,-56 H22 L20,-7 Q20,-1 14,-1 H-14 Q-20,-1 -20,-7z', `${f('#fffefb')} ${S}`) + label;
+I.bicarb = o => tub('#5f9fe0', rc(-19, -46, 38, 28, 3, f('#dcecfb')) + tx(0, -28, 11.5, 'NaHCO₃', '#2f5f9a', 'textLength="35" lengthAdjust="spacingAndGlyphs"') + ci(-10, -10, 2.4, f('#5f9fe0')) + ci(0, -11, 3, f('#5f9fe0')) + ci(9, -9, 2.2, f('#5f9fe0')));
+I.citricacid = o => tub('#f79a4d', rc(-19, -46, 38, 28, 3, f('#fff3c4')) + el(0, -36, 9, 6.5, `${f('#ffdf4d')} stroke="#c9930f" stroke-width="2"`) + tx(0, -21, 9, 'citric acid', '#8a5a00', 'textLength="35" lengthAdjust="spacingAndGlyphs"'));
+
+/* ---------- clutter for the chaos levels: always silly, never equipment, never a hazard. [width, height, drawing] ---------- */
+const MESS = [
+  [44, 34, () => pth('M-20,-6 L-16,-24 L-4,-32 L12,-29 L20,-14 L14,-2 L-10,-1z', `${f('#fffefb')} ${S}`) + pth('M-12,-20 l12,6 l10,-10 M-8,-6 l8,-8 l12,4', T('#cfc4d8', 2.4))],
+  [54, 30, () => pth('M-26,-8 L26,-28 L4,-1 L-4,-10z', `${f('#dff1fb')} ${S}`) + pth('M26,-28 L-4,-10', T(O, 2.4))],
+  [48, 34, () => pth('M-18,-32 H-4 V-18 Q14,-20 20,-10 Q22,-1 12,-1 H-12 Q-20,-2 -18,-12z', `${f('#ffb3a6')} ${S}`) + pth('M-18,-26 H-4 M-18,-20 H-4', T('#fff', 3))],
+  [44, 40, () => ci(0, -20, 18, `${f('#c7b2f0')} ${S}`) + pth('M-14,-28 Q2,-20 12,-34 M-17,-16 Q2,-8 17,-22 M-8,-5 Q6,-6 15,-12', T('#8f76c2', 2.8)) + pth('M10,-5 Q24,2 22,-8', T('#8f76c2', 3))],
+  [40, 44, () => pth('M-16,-2 Q-20,-30 4,-42 Q20,-24 -4,-6z', `${f('#a9e0b4')} ${S}`) + pth('M-16,-1 L4,-36', T('#4f9a66', 2.6))],
+  [46, 34, () => pth('M-22,-4 L-12,-30 L16,-26 L22,-2z', `${f('#fff1a8')} ${S}`) + pth('M-8,-22 L12,-19 M-11,-14 L14,-11', T('#c9a84a', 2.4))],
+  [42, 30, () => pth('M-20,-14 a10,10 0 0 1 20,0 a10,10 0 0 1 20,0 q0,14 -20,14 q-20,0 -20,-14z', `${f('#ffc2d6')} ${S}`).replace('-14 a', '-16 a')],
+  [40, 46, () => el(0, -30, 15, 16, `${f('#ff9d8f')} ${S}`) + pth('M0,-14 q-6,7 2,13', T(O, 2.6)) + shine('M-7,-36 q2,-5 6,-6')]
+];
+const duckling = c => el(0, -13, 17, 12, `${f(c || '#ffe08a')} ${S}`) + ci(13, -28, 11, `${f(c || '#ffe08a')} ${S}`) + pth('M22,-29 l9,3 l-9,4z', `${f('#ffb347')} ${S}`) + ci(15, -31, 2, f(O)) + pth('M-10,-15 q7,8 14,0', T(O, 2.4)) + pth('M-4,-2 v3 M5,-2 v3', T('#e08a1e', 3.4)) + rc(6, -35, 18, 9, 4, `fill="#e8f8ff90" stroke="#5fb98c" stroke-width="2.4"`);
+
 /* ---------- things that are wrong ---------- */
 const H = {};
 H.zLit = o => `<g transform="scale(.8)">` + burner() + flame(0, -107, 1.05) + `</g>`;
@@ -127,20 +155,20 @@ H.zPlug = o => `<g transform="scale(.87)">` + pth('M-52,-8 Q-46,-22 -10,-20 Q40,
    critter(kind, {coat, pose, goggles, prop}): about 84 wide, 140 tall. Every one wears goggles, a coat and closed shoes. */
 const FUR = { otter: ['#a9764f', '#f3dcc0'], bunny: ['#f6eef2', '#ffffff'], frog: ['#8ccf7a', '#dff3c9'], bear: ['#c98f5c', '#f5dcb8'], hedge: ['#8a6a5a', '#f8e3cc'], duck: ['#f5f3ee', '#ffffff'] };
 function critter(kind, o) {
-  o = o || {}; const [c, b] = FUR[kind], coat = o.coat || '#fffefc', m = o.mood || 'smile'; let s = '';
+  o = o || {}; const [c, b] = FUR[kind], coat = o.coat || (o.tee ? '#ff9d8f' : '#fffefc'), m = o.mood || 'smile'; let s = '';
   if (kind === 'otter') s += pth('M22,-22 Q52,-18 48,-44', `fill="none" stroke="${O}" stroke-width="19" stroke-linecap="round"`) + pth('M22,-22 Q52,-18 48,-44', T(c, 13));
-  s += rc(-19, -12, 17, 12, 5, `${f('#5f7fae')} ${S}`) + rc(2, -12, 17, 12, 5, `${f('#5f7fae')} ${S}`);
+  s += o.sandals ? [-10.5, 10.5].map(x => rc(x - 9, -5, 18, 5, 2, `${f('#ffb347')} ${S}`) + el(x, -9, 7.5, 5, `${f(b)} ${S}`) + pth(`M${x - 7},-8 q7,-7 14,0`, T('#ef6a8a', 3.4))).join('') : rc(-19, -12, 17, 12, 5, `${f('#5f7fae')} ${S}`) + rc(2, -12, 17, 12, 5, `${f('#5f7fae')} ${S}`);
   if (kind === 'bunny') s += pth('M-20,-112 Q-34,-160 -18,-160 Q-6,-158 -8,-116z M8,-116 Q6,-158 18,-160 Q34,-160 20,-112z', `${f(c)} ${S}`) + pth('M-19,-122 Q-24,-148 -18,-150 M19,-122 Q24,-148 18,-150', T('#ffc2cf', 6));
   if (kind === 'bear' || kind === 'otter') { const r = kind === 'bear' ? 11 : 8; s += ci(-28, -112, r, `${f(c)} ${S}`) + ci(28, -112, r, `${f(c)} ${S}`) + ci(-28, -112, r * .45, f(b)) + ci(28, -112, r * .45, f(b)); }
   if (kind === 'hedge') s += pth('M-36,-66 L-46,-78 L-38,-84 L-48,-98 L-36,-102 L-40,-118 L-26,-116 L-24,-131 L-10,-124 L0,-136 L10,-124 L24,-131 L26,-116 L40,-118 L36,-102 L48,-98 L38,-84 L46,-78 L36,-66z', `${f(c)} ${S}`);
-  s += pth('M-27,-14 Q-31,-54 -20,-62 H20 Q31,-54 27,-14 Q0,-8 -27,-14z', `${f(coat)} ${S}`) + pth('M0,-58 V-12 M-9,-60 L0,-46 L9,-60', T(O, 2.6)) + rc(9, -44, 11, 11, 2, `${f('#eef0fa')} ${S}`);
+  s += pth('M-27,-14 Q-31,-54 -20,-62 H20 Q31,-54 27,-14 Q0,-8 -27,-14z', `${f(coat)} ${S}`) + (o.tee ? pth('M-25,-26 Q0,-20 25,-26 L27,-14 Q0,-8 -27,-14z', `${f('#6f9bd0')} ${S}`) + pth('M-22,-52 Q0,-47 22,-52 M-24,-42 Q0,-37 24,-42 M-25,-33 Q0,-28 25,-33', T('#ffffffd0', 4)) + pth('M-9,-61 Q0,-52 9,-61', T(O, 2.6)) : pth('M0,-58 V-12 M-9,-60 L0,-46 L9,-60', T(O, 2.6)) + rc(9, -44, 11, 11, 2, `${f('#eef0fa')} ${S}`));
   if (kind === 'frog') s += ci(-19, -118, 13, `${f(c)} ${S}`) + ci(19, -118, 13, `${f(c)} ${S}`);
   s += pth('M-38,-86 Q-38,-120 0,-120 Q38,-120 38,-86 Q38,-58 0,-58 Q-38,-58 -38,-86z', `${f(kind === 'hedge' ? b : c)} ${S}`);
   if (kind === 'otter' || kind === 'bear') s += el(0, -74, 17, 12, f(b));
   if (kind === 'bunny') s += pth('M-7,-119 q7,-9 14,0', T(O, 2.6));
   if (kind === 'duck') s += pth('M-4,-120 q-2,-12 8,-14 M2,-120 q4,-8 11,-7', T(O, 3.4));
   /* goggles, worn over the eyes */
-  s += pth('M-38,-92 H38', T(o.strap || '#5fb98c', 6)) + rc(-29, -103, 58, 25, 12, `${f('#e8f8ffd0')} stroke="${O}" stroke-width="3.4"`) + shine('M-22,-97 l5,-1');
+  const gy = o.gogUp ? -21 : 0; if (!o.noGog) s += pth(`M${gy ? -33 : -38},${-92 + gy} H${gy ? 33 : 38}`, T(o.strap || '#5fb98c', 6)) + rc(-29, -103 + gy, 58, 25, 12, `${f('#e8f8ffd0')} stroke="${O}" stroke-width="3.4"`) + shine(`M-22,${-97 + gy} l5,-1`);
   const y = -90;
   s += m === 'sleepy' ? pth(`M-18,${y} q5,5 10,0 M8,${y} q5,5 10,0`, T(O, 3)) : ci(-13, y, 4.6, f(O)) + ci(13, y, 4.6, f(O)) + ci(-11.4, y - 1.8, 1.6, f('#fff')) + ci(14.6, y - 1.8, 1.6, f('#fff'));
   s += el(-27, -73, 5.5, 3.4, f('#ff9db0b0')) + el(27, -73, 5.5, 3.4, f('#ff9db0b0'));
@@ -148,7 +176,7 @@ function critter(kind, o) {
   else s += (kind === 'frog' ? '' : el(0, -76.5, 4, 3, f(O))) + (m === 'open' ? pth('M-6,-72 h12 q0,9 -6,9 q-6,0 -6,-9z', `${f('#e0647c')} stroke="${O}" stroke-width="2"`) : pth(kind === 'frog' ? 'M-11,-73 q11,9 22,0' : 'M-7,-72 q3.5,4.5 7,0 q3.5,4.5 7,0', T(O, 2.6)));
   if (kind === 'otter') s += pth('M-20,-76 h-12 M-20,-71 l-11,4 M20,-76 h12 M20,-71 l11,4', T('#7d5539', 1.8));
   /* arms */
-  const arm = (d) => pth(d, `fill="none" stroke="${O}" stroke-width="15" stroke-linecap="round"`) + pth(d, T(coat, 9.5));
+  const arm = (d) => pth(d, `fill="none" stroke="${O}" stroke-width="15" stroke-linecap="round"`) + pth(d, T(o.tee ? c : coat, 9.5));
   const paw = (x, yy) => ci(x, yy, 6, `${f(kind === 'hedge' ? b : c)} ${S}`);
   if (o.pose === 'wave') s += arm('M-22,-48 L-28,-30') + paw(-29, -25) + arm('M22,-50 L40,-68') + paw(43, -73);
   else if (o.pose === 'hold') s += arm('M-22,-48 L-12,-32') + arm('M22,-48 L12,-32') + (o.prop || '') + paw(-10, -30) + paw(10, -30);
@@ -213,6 +241,6 @@ function item(id, o) {
 function layAt(g) { const a = 12 * Math.PI / 180, L = g.h, w = g.w; return `translate(${(L * Math.cos(a) / 2).toFixed(1)} ${(-w * .4 * Math.cos(a) - .5).toFixed(1)})`; }
 function icon(id, o) { const g = root.PB.def(id), p = 6, w = g.w + p * 2, h = g.h + p * 2; return `<svg viewBox="${-w / 2} ${-h + p} ${w} ${h}" aria-hidden="true" focusable="false">${item(id, o || { liq: '#8fd0f5' })}</svg>`; }
 
-root.PB_ART = { item, icon, closeUp, critter, nib, HATS, DECO, pics, face, clip, book, O, S, T, f, rc, pth, el, ci, tx, I, H, flame };
+root.PB_ART = { MESS, duckling, item, icon, closeUp, critter, nib, HATS, DECO, pics, face, clip, book, O, S, T, f, rc, pth, el, ci, tx, I, H, flame };
 if (typeof module !== 'undefined' && module.exports) module.exports = root.PB_ART;
 })(typeof window !== 'undefined' ? window : globalThis);
