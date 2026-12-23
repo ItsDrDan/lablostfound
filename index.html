@@ -214,6 +214,8 @@ body.big .play{margin:0;height:calc(100dvh - 24px);padding:0}body.big .stagebox{
 </div></div>
 <script src="gear.js?v=139"></script><script src="art.js?v=139"></script><script src="scenes.js?v=139"></script><script src="labs.js?v=139"></script>
 <script src="labs3b.js?v=139"></script><script src="setups.js?v=139"></script>
+<script>/* the FCC-Chem catalog copies only index.html and assets/: get the game's scripts from the live site there */
+if(!window.PB)['gear','art','scenes','labs','labs3b','setups'].forEach(function(f){document.write('<script src="https://itsdrdan.github.io/lablostfound/'+f+'.js?v=139"><\/script>')});</script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id),PBx=window.PB,ART=window.PB_ART,SC=window.PB_SCENES,LB=window.PB_LABS,SU=window.PB_SETUPS,GAME_ID='lablostfound',GAME_NAME='Lab Lost & Found!',GAME_ICON='🔬';
