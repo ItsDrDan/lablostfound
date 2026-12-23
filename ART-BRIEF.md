@@ -12,6 +12,7 @@ Everything is drawn in code first (`art.js`, `scenes.js`). Painted pictures repl
 | 1–4 | Rooms, painted over the empty drawn room (3:2). Same camera and edges, nothing added | source `room-<id>.png` → `tools/cut-rooms.js` → `assets/rooms/` | see README |
 | 5 | Logo: Otti holding a big beaker with Nib peeking out, round badge, transparent | `assets/logo.webp` | see README |
 | 6 | Mode icons ×5: open book with a beaker; magnifying glass over a flask; calendar page with a sun; checklist on a clipboard; stopwatch | `assets/modes/*.webp` | see README |
+| 6b | Mode icons ×5 (v1.2): lab coat with goggles; ring stand with flask and wrench; shield in goggles; dizzy tornado with a duckling; projector screen | `assets/modes/{labs,build,safety,chaos,class}.webp` | see README |
 | 7 | Share picture 1200×630 | `share.jpg` | made from the game |
 | 8 | Badges ×12, plain round bronze disc, ONE object, no scene | `assets/badges/*.webp` | later |
 | 9 | Painted cast cutouts, transparent, full body, front view | `assets/cast/*.webp` | later, only if they beat the drawings |
