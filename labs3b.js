@@ -21,7 +21,7 @@ P.PAIRS.push(...[
   ['zipbag', 'cheesecloth', 'The bag holds everything in while you mash. Cheesecloth lets the juice through.']
 ].map(p => Object.assign(p, { lab: 1 })));
 
-const EYES = [['shower'], 'Flush for at least 15 minutes with your eyelids open, and have someone tell your instructor.'];
+const EYES = [['shower'], 'Flush for at least 15 minutes with your eyelids open, and have someone tell your instructor. Get medical care if you need it.'];
 const GOG = ['goggles', 'Find what protects your eyes. It goes on first and stays on until everyone is done.', ['eyewash', 'fumehood', 'labcoat', 'gloves']];
 const glove = (t, say) => ['gloves', t, ['tongs', 'forceps', 'labcoat', 'goggles'], say];
 const TUBE = ['beaker', 'erlenmeyer', 'watchglass', 'evapdish', 'tuberack', 'spotplate', 'fermtube', 'roundbottom'], CYL = ['buret', 'beaker', 'volpipet', 'transferpipet'], DROP = ['dropbottle', 'washbottle', 'buret', 'capillary'], SCOOP = ['forceps', 'weighboat', 'woodstick'], HOLD = ['utilityclamp', 'tongs', 'beakertongs', 'gloves'];
@@ -160,7 +160,7 @@ const LABS = [
     safe: [['fumehood', 'You are spraying ninhydrin. Find where to do it.', [], 'Spray lightly, and don’t breathe the mist.'],
       glove('Your fingertips have amino acids on them! Find what keeps them off the plate.', 'They would show up as extra purple spots. Ninhydrin stains your skin, too.'), GOG],
     waste: [['wNon', 'Your TLC solvent is isopropyl alcohol and ammonia. Find where it goes.', [], 'Isopropyl alcohol is organic, with no halogen. Pour it out in the hood.'],
-      ['wSol', 'You are done with your purple-spotted plate. Find where it goes.', [], 'It is a solid with chemicals on it.'],
+      ['wSol', 'A paper towel has ninhydrin on it. Find where it goes.', [], 'Towels and gloves with chemicals on them go in solid waste, not the trash.'],
       ['glassbox', 'Your capillary tube snapped. Find where the pieces go.', ['dustpan'], 'It’s thin, sharp glass.']] },
   { id: '12', name: 'Peptides and Proteins', k: 'Unfold egg white five ways, get casein from milk, and run two color tests. Allergic to eggs or milk? Tell your instructor first.', ppe: ['goggles', 'labcoat', 'gloves'], build: 'gravity', gear: [
     ['cheesecloth', 'Strain the egg white and water. Find the cloth that catches the clumps.', ['filterpaper', 'funnel', 'buchner']],
@@ -230,7 +230,7 @@ L.LABS['3B'] = LABS;
 /* emergencies and safe choices that only come up in CHEM 3B */
 L.EMG.push(...[
   ['You are opening a bottle of bromine in CH₂Cl₂. Where do you work?', 'fumehood', [], 'Bromine vapor is very toxic, and CH₂Cl₂ vapor is harmful. Keep the tubes in the hood, too.'],
-  ['The Lucas reagent, which has concentrated HCl in it, splashed in someone’s eye. Where do they go?', 'eyewash', ['shower'], 'They flush for at least 15 minutes with their eyelids held open, while someone else tells your instructor.'],
+  ['The Lucas reagent, which has concentrated HCl in it, splashed in someone’s eye. Where do they go?', 'eyewash', ['shower'], 'They flush for at least 15 minutes with their eyelids held open, while someone else tells your instructor. Get medical care if you need it.'],
   ['A capillary tube snapped in your hand, but you aren’t cut. Where do the pieces go?', 'glassbox', ['dustpan'], 'Pick them up with forceps or sweep them up, and tell your instructor.'],
   ['One thing on this TLC bench can burn your eyes if you look into it. Find it.', 'uvlamp', [], 'Look at the plate, never at the lamp.'],
   ['You need ice-cold alcohol, but a regular freezer could light its vapor. What do you use?', 'icebath', [], 'Only a freezer made for flammable liquids is safe.'],

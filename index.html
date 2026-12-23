@@ -212,8 +212,8 @@ body.big .play{margin:0;height:calc(100dvh - 24px);padding:0}body.big .stagebox{
   <div class="fam">🐭 Nib’s hats <span id="nibN"></span></div><div class="nibs" id="nibs"></div><div class="badges" id="badges"></div><button type="button" class="dd-btn-quiet" id="resetBtn" style="margin-top:12px">Reset progress</button></div></details>
  <details class="card fold" id="bookPanel"><summary>📒 Equipment Book <span class="badge" id="bookChip"></span></summary><div class="body"><p style="margin:4px 0">Every piece in the game, with its job. Tap one to see its look-alikes. 🥉 1 right on the first tap · 🥈 3 · 🥇 5 from at least two kinds of slips.</p><div id="book"></div></div></details>
 </div></div>
-<script src="gear.js?v=132"></script><script src="art.js?v=132"></script><script src="scenes.js?v=132"></script><script src="labs.js?v=132"></script>
-<script src="labs3b.js?v=132"></script><script src="setups.js?v=132"></script>
+<script src="gear.js?v=137"></script><script src="art.js?v=137"></script><script src="scenes.js?v=137"></script><script src="labs.js?v=137"></script>
+<script src="labs3b.js?v=137"></script><script src="setups.js?v=137"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id),PBx=window.PB,ART=window.PB_ART,SC=window.PB_SCENES,LB=window.PB_LABS,SU=window.PB_SETUPS,GAME_ID='lablostfound',GAME_NAME='Lab Lost & Found!',GAME_ICON='🔬';
@@ -307,7 +307,7 @@ function paint(){document.body.classList.toggle('pic',!!S.b.custom);document.bod
  /* decoration never covers a piece that is already in the picture behind it */
  const covers=(x,y,w,h)=>drawn.some(q=>{const ox=Math.min(x+w/2,q.x+q.w/2)-Math.max(x-w/2,q.x-q.w/2),oy=Math.min(y,q.y)-Math.max(y-h,q.y-q.h);return ox>0&&oy>0&&ox*oy>.06*q.w*q.h});
  const nibSlots=b.free.map(i=>sc.slots[i]).filter(s=>/[bs]/.test(s.k)&&s.h>=84||s.k==='f');const ns=nibSlots.length?nibSlots[Math.floor(r()*nibSlots.length)]:null;S.nibAt=null;
- const bg=SC.pics[b.scene],im=(k,v)=>`<image href="assets/rooms/${b.scene}${k}.webp?v=132" x="${v[0]}" y="${v[1]}" width="${v[2]}" height="${v[3]}" preserveAspectRatio="none" onerror="noPics('${b.scene}')"/>`;if(bg)h+=`<rect width="1600" height="1000" fill="#e9dcc9"/>`+im('',bg.all);
+ const bg=SC.pics[b.scene],im=(k,v)=>`<image href="assets/rooms/${b.scene}${k}.webp?v=137" x="${v[0]}" y="${v[1]}" width="${v[2]}" height="${v[3]}" preserveAspectRatio="none" onerror="noPics('${b.scene}')"/>`;if(bg)h+=`<rect width="1600" height="1000" fill="#e9dcc9"/>`+im('',bg.all);
  sc.parts.forEach((p,k)=>{if(!bg||p.who)h+=p.svg;else if(bg[k])h+=im('-'+k,bg[k]);p.slots.forEach(s=>{const q=by[s.i];
   if(q){drawn.push(q);h+=`<g class="it" data-n="${q.n}" transform="translate(${q.x} ${q.y})">${s.k==='w'?'':`<ellipse cx="0" cy="-1" rx="${q.w*.46}" ry="7" fill="#54405f2b"/>`}<g class="in">${q.tilt?`<g transform="rotate(${q.tilt} 0 ${s.k==='w'?-q.h:-q.h/2})">`:''}${ART.item(q.id,q)}${q.tilt?'</g>':''}</g></g>`;return}
   const nibHere=ns&&s.i===ns.i,ok=ks.filter(d=>D[d][0]<=s.w&&D[d][1]<=s.h-(nibHere?16:0)&&!covers(s.x,s.k==='w'?s.y+D[d][1]:s.y,D[d][0],D[d][1])&&(s.k==='w'?/frame|notes/:s.k==='f'?/^box|crate|plant/:nibHere?/books|box|jar|plant/:/plant|cactus|books|jar|^box|model|lamp/).test(d));
@@ -481,7 +481,7 @@ const curLab=()=>LB.labOf(J.course,J.lab[J.course])||LB.LABS[J.course][0],labT=l
 function labRoom(){const l=curLab(),mine=l.gear.map(g=>g[0]);let best=null;const i=J.rounds%4;for(const sc of SC.order.slice(i).concat(SC.order.slice(0,i))){const b=make(sc,LB.labKeys(J.course,l.id,order),8,{fill:28,pool:PBx.ids(J.course).concat(mine)});if(b&&(!best||b.clues.length>best.clues.length))best=b;if(best&&best.clues.length>=7)break}
  const o={gear:0,safe:1,waste:2};if(best)best.clues.sort((a,b)=>o[a.part]-o[b.part]);return best}
 function labCard(){stopClock();renderPick();const l=curLab(),seen=new Set(),L=l.gear.map(g=>g[0]).filter(i=>!seen.has(i)&&seen.add(i));S.step=0;startRound();
- ovOpen(`<h3 id="ovT">🧪 ${esc(labT(l))}</h3><p style="margin:2px 0">${esc(l.k)}</p><div class="wear">${l.ppe.length?'<b>Wear:</b>'+l.ppe.map(i=>`<span>${ART.icon(i)}${esc(PBx.low(PBx.G[i].name))}</span>`).join(''):'<b>No chemicals today.</b> Goggles are still a good idea.'}</div>${l.drain?`<p style="margin:0 0 6px;font-size:15px">${esc(LB.DRAINOK)}</p>`:''}<div class="pack${L.length>9?' many':''}">${L.map(i=>`<div class="stk">${ART.icon(i)}${esc(PBx.G[i].name)}</div>`).join('')}</div>`,[['Find them →',()=>{$('ov').classList.add('hidden');toClue()}]])}
+ ovOpen(`<h3 id="ovT">🧪 ${esc(labT(l))}</h3><p style="margin:2px 0">${esc(l.k)}</p><div class="wear">${l.ppe.length?'<b>Wear:</b>'+l.ppe.map(i=>`<span>${ART.icon(i)}${esc(PBx.low(PBx.G[i].name))}</span>`).join(''):'<b>No chemicals today.</b> Goggles are still a good idea.'}</div>${l.note?`<p style="margin:0 0 6px;font-size:15px">${esc(l.note)}</p>`:''}${l.drain?`<p style="margin:0 0 6px;font-size:15px">${esc(LB.DRAINOK)}</p>`:''}<div class="pack${(L.length>9||l.note)?' many':''}">${L.map(i=>`<div class="stk">${ART.icon(i)}${esc(PBx.G[i].name)}</div>`).join('')}</div>`,[['Find them →',()=>{$('ov').classList.add('hidden');toClue()}]])}
 
 /* ---------- 🌪️ Chaos Shift ---------- */
 function mess(b,c){const r=PBx.rng('tilt'+b.seed);b.chaos=c;if(c.tilt)b.items.forEach(q=>{if(q.lay||q.k==='h'||r()>c.tilt)return;q.tilt=q.k==='w'?(r()<.5?-9:9):q.h<130&&r()<.45?180:r()<.5?-10:10});return b}

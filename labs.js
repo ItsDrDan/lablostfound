@@ -36,7 +36,7 @@ P.PAIRS.push(...[
 /* ---------- 2. lab sets ----------
    gear: [id, slip text, avoid, what to say (default: the piece's fact)].  safe / waste: same shape.
    ppe: what to wear.  build: the setup in setups.js that goes with it.  k: the steps in one line. */
-const EYES = [['shower'], 'Flush for at least 15 minutes with your eyelids open, and have someone tell your instructor.'];
+const EYES = [['shower'], 'Flush for at least 15 minutes with your eyelids open, and have someone tell your instructor. Get medical care if you need it.'];
 const GOG = ['goggles', 'Find what protects your eyes. It goes on first and stays on until everyone is done.', ['eyewash', 'fumehood', 'labcoat', 'gloves']];
 const DRAINOK = 'This lab’s solutions can go down the drain, because your manual says so. Never do that unless you are told to.';
 const L3 = [
@@ -53,7 +53,7 @@ const L3 = [
     ['scoopula', 'Move 4 to 6 g of salt from the bottle to your beaker. Find the tool.', ['forceps', 'weighboat']]],
     safe: [GOG, ['glassbox', 'You find a chipped beaker in your drawer. Find where it goes.', ['dustpan'], 'Never use chipped or cracked glass. Tell your instructor, too.']],
     waste: [] , drain: 1 },
-  { id: '1a', name: 'Making Measurements', k: 'Measure a metal bar two ways: with a ruler, and by how much water it pushes up.', ppe: [], gear: [
+  { id: '1a', name: 'Making Measurements', k: 'Measure a metal bar two ways: with a ruler, and by how much water it pushes up.', ppe: ['labcoat'], note: 'Goggles are optional for this lab. Follow your instructor’s rule.', gear: [
     ['ruler', 'Measure the length and width of the metal bar. Find the tool.', []],
     ['metalbar', 'Find the solid whose density you are measuring.', []],
     ['gradcyl', 'Slide the metal into this and see how far the water goes up. Find it.', ['buret', 'beaker']],
@@ -112,7 +112,7 @@ const L3 = [
     ['anbalance', 'Find the balance that reads to 0.0001 g.', []],
     ['washbottle', 'Rinse out the inner cup between runs. Find what squirts DI water.', []]],
     safe: [GOG, ['gloves', 'Find what protects your hands from the citric acid and sodium carbonate.', ['tongs', 'forceps', 'labcoat']]],
-    waste: [['wAq', 'You brushed spilled citric acid out of the balance. Find where it goes.', [], 'The manual sends balance spills to aqueous inorganic waste. The mixed acid and carbonate can go down the drain, because they neutralize each other.']] },
+    waste: [['wAq', 'You brushed spilled citric acid out of the balance. Find where it goes.', [], 'Citric acid can go in aqueous waste or down the sink in this lab. The mixed acid and carbonate can go down the drain too, because they neutralize each other.']] },
   { id: '8a', name: 'The Gas Constant, R', k: 'Collect hydrogen gas over water, then calculate R.', ppe: ['goggles', 'labcoat', 'gloves'], build: 'gas', gear: [
     ['eudiometer', 'Find the tube that collects the hydrogen and shows its volume.', ['gradcyl', 'buret']],
     ['steelwool', 'Clean the magnesium ribbon until it’s shiny. Find what you scrub it with.', ['tubebrush']],
@@ -126,7 +126,7 @@ const L3 = [
       ['bicarb', 'Find what neutralizes the leftover HCl before it goes down the drain.', [], 'Add it slowly until the fizzing stops. Then the manual lets you pour it down the drain.'],
       ['shower', 'A lot of 6 M HCl spilled down your lab partner’s arm. Find where they go right away.', ['eyewash']]],
     waste: [] },
-  { id: '9a', name: 'Solutions and Dilutions', k: 'Make a salt solution of known molarity, then dilute it.', ppe: ['goggles', 'labcoat'], build: 'dilution', gear: [
+  { id: '9a', name: 'Solutions and Dilutions', k: 'Make a salt solution of known molarity, then dilute it.', ppe: ['labcoat'], note: 'Goggles are optional for this lab. Follow your instructor’s rule.', build: 'dilution', gear: [
     ['volflask', 'Find where you make exactly 50.00 mL of Solution A.', ['gradcyl', 'volpipet', 'buret']],
     ['volpipet', 'Move exactly 10.00 mL of Solution A to the smaller flask. Find the tool.', ['buret', 'gradpipet', 'gradcyl']],
     ['pipetbulb', 'Find what fills your glass pipet.', ['transferpipet']],
@@ -136,7 +136,7 @@ const L3 = [
     ['weighpaper', 'Weigh the NaCl on a sheet of this. Find it.', ['weighboat', 'filterpaper', 'watchglass', 'beaker']],
     ['anbalance', 'Record every digit, to 0.0001 g. Find the balance.', []],
     ['transferpipet', 'You are a few drops below the line. Find what adds them.', ['dropbottle', 'washbottle', 'buret']]],
-    safe: [['sds', 'You will rinse with acetone. Find where you check whether it’s flammable.', ['firstaid'], 'Acetone is very flammable, so keep it away from flames.'], GOG],
+    safe: [['sds', 'You will rinse with acetone. Find where you check whether it’s flammable.', ['firstaid'], 'Acetone is very flammable, so keep it away from flames.'], ['goggles', 'Your instructor may ask you to wear these for this lab. Find what protects your eyes.', GOG[2]]],
     waste: [['wNon', 'You rinsed your flasks with acetone so they dry faster. Find where the acetone goes.', [], 'Acetone is organic and has no halogen. The salt solutions can go down the drain in this lab.']] },
   { id: '12b', name: 'Citric Acid in Soda', k: 'Titrate a soda with NaOH to find how much citric acid is in it.', ppe: ['goggles', 'labcoat', 'gloves'], build: 'titration', gear: [
     ['buret', 'Find what adds the NaOH and tells you the exact volume.', ['transferpipet', 'dropbottle', 'gradpipet']],
@@ -227,7 +227,7 @@ const L1 = [
     ['thermometer', 'You need the temperature of the boiling water. Find what measures it.', ['calorimeter']],
     ['stirbar', 'Find the magnet that keeps the bath water moving.', []],
     ['anbalance', 'The vapor weighs very little. Find the balance that reads to 0.0001 g.', []]],
-    safe: [['fumehood', 'Vapor comes out of the pinhole as it boils. Find where to work.', []], GOG, ['sds', 'Find where you look up whether your liquid is flammable.', ['firstaid']]],
+    safe: [['fumehood', 'Vapor comes out of the pinhole as it boils. Find where to work.', [], 'The hood pulls the vapor away. Your class may spread out across several hoods.'], GOG, ['sds', 'Find where you look up whether your liquid is flammable.', ['firstaid']]],
     waste: [['wHal', 'You have leftover unknown liquid, and one of the unknowns has chlorine in it. Find where it goes.', [], 'You don’t know what it is, so treat it as halogenated. Your manual says so for this lab.']] },
   { id: '7b', name: 'Calorimetry: Hess’s Law', k: 'Measure two heats of reaction, then add them to get a third.', ppe: ['goggles', 'labcoat', 'gloves'], build: 'calorimeter', gear: [
     ['calorimeter', 'Find the nested foam cups.', []],
@@ -237,7 +237,7 @@ const L1 = [
     ['transferpipet', 'Add the last drops up to the 40 mL line. Find what you use.', ['dropbottle', 'washbottle', 'buret']],
     ['anbalance', 'Weigh the solid copper(II) sulfate to 0.0001 g. Find the balance.', []],
     ['scoopula', 'Find what you scoop the copper(II) sulfate with.', ['forceps', 'weighboat']]],
-    safe: [['fumehood', 'You are pouring ammonia solution. Find where its vapor is pulled away from you.', []], GOG, ['eyewash', 'Ammonia splashed in someone’s eye. Find where to take them.', EYES[0], EYES[1]]],
+    safe: [['fumehood', 'You are pouring ammonia solution. Find where its vapor is pulled away from you.', [], 'Ammonia vapor stings your eyes and nose. Your class may spread out across several hoods.'], GOG, ['eyewash', 'Ammonia splashed in someone’s eye. Find where to take them.', EYES[0], EYES[1]]],
     waste: [['wAq', 'Your cup holds a deep blue copper and ammonia solution. Find where it goes.', [], 'Copper and ammonia in water are aqueous waste. Never pour them down the sink.']] },
   { id: '8a', name: 'Emission Spectra', k: 'Look at glowing gases and measure their lines.', ppe: [], gear: [
     ['spectroscope', 'Find what separates a lamp’s light into lines.', []], ['ruler', 'Use this straight edge to draw your calibration line. Find it.', []]],

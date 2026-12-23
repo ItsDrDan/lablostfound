@@ -190,7 +190,7 @@ add('buretclamp', 'support', 'Buret clamp', 'w', 104, 60, 'a butterfly-shaped cl
   'It holds one or two burets straight up on a ring stand.',
   [['Find what holds a buret straight up on a ring stand.', ['utilityclamp']],
    ['Find the butterfly-shaped clamp that can hold two tubes side by side.', []]]);
-add('utilityclamp', 'support', 'Utility clamp', 'w', 108, 52, 'a long rod with rubber-tipped fingers that close with a screw',
+add('utilityclamp', 'support', 'Utility clamp', 'wbs', 95, 46, 'a long rod with rubber-tipped fingers that close with a screw',
   'Its fingers close around a flask neck or test tube. A clamp holder attaches it to the ring stand.',
   [['Find the long-armed clamp that grips the neck of a flask.', ['buretclamp', 'tubeclamp']],
    ['Find the clamp with fingers that you tighten with a screw.', ['buretclamp']]]);
@@ -238,7 +238,7 @@ add('labcoat', 'safe', 'Lab coat', 'w', 104, 142, 'a long white jacket with pock
   [['Find what protects your arms and clothes from a spill.', ['gloves']],
    ['The safety contract says you wear this at all times during an experiment, over your clothes. Find it.', ['goggles', 'gloves']]]);
 add('eyewash', 'safe', 'Eyewash station', 'f', 92, 134, 'a green bowl on a post with two little water spouts',
-  'Flush your eyes for at least 15 minutes, hold your eyelids open, and have someone tell your instructor.',
+  'Flush your eyes for at least 15 minutes, hold your eyelids open, and have someone tell your instructor. Get medical care if you need it.',
   [['Acid splashed in your lab partner’s eye! Find where to take them.', ['shower']],
    ['Find where you flush your eyes for at least 15 minutes.', ['shower']]]);
 add('shower', 'safe', 'Safety shower', 'f', 96, 206, 'a tall pole with a big water head at the top and a triangle pull handle',
@@ -491,7 +491,7 @@ const WASTE = [
   ['a violet biuret test tube, with CuSO₄, NaOH and egg white', 'wAq', 'Copper in water is aqueous waste, and the protein doesn’t change that.', '3B'],
   ['egg white mixed with silver nitrate, AgNO₃', 'wAq', 'It is a metal salt in water with a protein, so it is aqueous.', '3B'],
   ['egg white mixed with nitric acid', 'wAq', 'It is an acid in water with a protein, so it is aqueous.', '3B'],
-  ['an amino acid TLC plate you sprayed with ninhydrin', 'wSol', 'A used plate is a dry solid with chemicals on it.', '3B'],
+  ['a paper towel with ninhydrin on it', 'wSol', 'It is a solid with chemicals on it, so it doesn’t go in the regular trash.', '3B'],
   ['your aspirin crystals and their filter paper', 'wSol', 'They are solids. The liquid that went through the filter is non-halogenated organic waste.', '3B'],
   ['strawberry pulp in used cheesecloth', 'wSol', 'It’s a solid with detergent and salt on it.', '3B'],
   ['a glass capillary tube you used on a TLC plate', 'glassbox', 'It is thin glass that snaps easily and can cut someone.', '3B']
