@@ -102,6 +102,16 @@ body:has(.ddtour-pop) .ov{visibility:hidden}   /* the tour points at the room be
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:10px}
 .list button{display:grid;grid-template-columns:56px 1fr;gap:8px;align-items:center;text-align:left;border:2px solid var(--line2);background:#fff;border-radius:14px;padding:6px 10px;min-height:62px;font-weight:700;font-size:14.5px;line-height:1.3}.list svg{width:54px;height:54px}.list button.found{background:#effaf1;border-color:#2f8a5b}
 .time{height:12px;border-radius:9px;background:#efe6ee;overflow:hidden}.time b{display:block;height:100%;background:#d95f55}
+/* the close-up: read one tool at eye level, then decide */
+.loupe{position:absolute;inset:0;z-index:6;background:#54405fc4;display:flex;align-items:stretch;justify-content:center;padding:8px}
+.loupe .lb{background:#fffdfb;border:3px solid var(--plum);border-radius:18px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;width:min(100%,470px);min-height:0}
+.loupe .lh{font-weight:900;font-size:17px;text-align:center}.loupe .lv{flex:1 1 0;min-height:0;display:grid;place-items:center;background:#eef6fb;border-radius:12px;overflow:hidden}.loupe .lv svg{width:100%;height:100%;display:block}
+.loupe .lr{display:grid;grid-template-columns:1fr 1fr;gap:8px}.loupe .lr button{min-height:48px;padding-left:4px;padding-right:4px;white-space:nowrap;font-size:clamp(14px,4vw,17px)}
+.crop{display:block;width:min(100%,250px);margin:6px 0 2px;border-radius:12px;background:#eef6fb;overflow:hidden}.crop svg{display:block;width:100%;height:auto}
+.stagebox .fbwrap .dd-btn{position:sticky;bottom:0}.stagebox .crop{width:min(100%,200px)}
+.gear.how{grid-column:1/-1;grid-template-columns:auto minmax(0,1fr)}.gear.how .p{display:flex;gap:6px;height:150px}.gear.how .p svg{height:150px;max-width:none;width:101px;background:#eef6fb;border-radius:10px}
+@media(max-width:620px){.gear.how{grid-template-columns:minmax(0,1fr)}.gear.how .p{justify-content:center}}
+@media(max-width:360px){.stagebox .fbwrap{grid-template-columns:minmax(0,1fr)}.stagebox .fbwrap .who{display:none}.stagebox .fbwrap.bad #fb,.stagebox .fbwrap.tip #fb{padding-right:34px}}
 /* below the game */
 .below{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px;align-items:start}
 .fold{padding:0}.fold>summary{cursor:pointer;list-style:none;padding:12px 18px;font-weight:900;font-size:18px;min-height:50px;display:flex;align-items:center;gap:8px}.fold>summary::-webkit-details-marker{display:none}.fold>summary:after{content:'▸';margin-left:auto}.fold[open]>summary:after{transform:rotate(90deg)}.fold>.body{padding:2px 18px 16px}
@@ -149,6 +159,7 @@ body.big .play{margin:0;height:calc(100dvh - 24px);padding:0}body.big .stagebox{
 <div class="dd-help"><span id="tourSlot"></span><details class="dd-tips"><summary>More tips</summary><ul>
  <li>Drag to look around. Pinch or use <b>+</b> and <b>−</b> to zoom.</li>
  <li>A wrong tap tells you what that piece is and how it’s different. Then try again.</li>
+ <li>On a <b>📏 Readings</b> slip, a tap opens a close-up. Look at as many as you like, then press <b>This is the one</b>.</li>
  <li>Right on the first tap earns stickers in the <b>Equipment Book</b>: bronze, silver, then gold.</li>
  <li>Slips you miss come back tomorrow in <b>🔁 Review</b>.</li>
  <li>Nib the mouse hides once in every room. Tap her for a new hat.</li>
@@ -162,6 +173,7 @@ body.big .play{margin:0;height:calc(100dvh - 24px);padding:0}body.big .stagebox{
   <div class="stagebox" id="stagebox"><div id="stage" tabindex="0" role="group" aria-roledescription="room" aria-label="The room. Use arrow keys to move between items and Enter to pick one. List view shows every item as a button."><div id="world"></div></div>
    <span class="stagechip" id="stageChip"></span>
    <div class="zoom"><button type="button" id="zIn" aria-label="Zoom in">+</button><button type="button" id="zOut" aria-label="Zoom out">−</button></div>
+   <div class="loupe hidden" id="loupe" role="dialog" aria-labelledby="lpT"><div class="lb"><div class="lh" id="lpT"></div><div class="lv" id="lpV"></div><div class="lr"><button type="button" class="dd-btn" id="lpYes">✓ This is the one</button><button type="button" class="dd-btn-quiet" id="lpNo">Keep looking</button></div></div></div>
   </div>
   <div class="side" id="side">
    <div class="fbwrap hidden" id="fbWrap"><div class="who" id="fbWho" aria-hidden="true"></div><div id="fb" role="status" aria-live="polite"></div><button type="button" class="x" id="fbX" aria-label="Close this note">✕</button><button type="button" class="dd-btn dd-wide" id="nextBottom">Next slip →</button></div>
@@ -181,7 +193,7 @@ body.big .play{margin:0;height:calc(100dvh - 24px);padding:0}body.big .stagebox{
   <div class="fam">🐭 Nib’s hats <span id="nibN"></span></div><div class="nibs" id="nibs"></div><div class="badges" id="badges"></div><button type="button" class="dd-btn-quiet" id="resetBtn" style="margin-top:12px">Reset progress</button></div></details>
  <details class="card fold" id="bookPanel"><summary>📒 Equipment Book <span class="badge" id="bookChip"></span></summary><div class="body"><p style="margin:4px 0">Every piece in the game, with its job. Tap one to see its look-alikes. 🥉 1 right on the first tap · 🥈 3 · 🥇 5 from at least two kinds of slips.</p><div id="book"></div></div></details>
 </div></div>
-<script src="gear.js?v=100"></script><script src="art.js?v=100"></script><script src="scenes.js?v=100"></script>
+<script src="gear.js?v=110"></script><script src="art.js?v=110"></script><script src="scenes.js?v=110"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id),PBx=window.PB,ART=window.PB_ART,SC=window.PB_SCENES,GAME_ID='lablostfound',GAME_NAME='Lab Lost & Found!',GAME_ICON='🔬';
@@ -190,11 +202,11 @@ if(PROJECT)(window.ddProjectQ=window.ddProjectQ||[]).push({off:true});   /* this
 const COURSES=['1A','3A'],esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const MODES=[
  {id:'school',g:'Learn',title:'Gear School',icon:'🎓',d:'Meet the pieces, then find them',a:'#5fa88a',b:'#ddf3e6'},
- {id:'shift',g:'Practice',title:'Stockroom Shift',icon:'🔎',d:'8 skills in 4 rooms, for stars',a:'#5c9fd0',b:'#dceffb'},
+ {id:'shift',g:'Practice',title:'Stockroom Shift',icon:'🔎',d:'9 skills in 4 rooms, for stars',a:'#5c9fd0',b:'#dceffb'},
  {id:'daily',g:'Practice',title:'Daily Scene',icon:'📅',d:'Same 8 slips for everyone today',a:'#d99a35',b:'#fff0cc'},
  {id:'check',g:'Test yourself',title:'Skill Check',icon:'📝',d:'12 slips, one tap each, no hints',a:'#8f76c2',b:'#ebe3fa'},
  {id:'rush',g:'Test yourself',title:'Rush Hour',icon:'⏱️',d:'Optional 2-minute clock',a:'#d9766c',b:'#ffe3de'}];
-const SKILLS=['name','shape','use','twin','kit','waste','haz','mix'],MIXT={icon:'🎲',label:'Mix'},skillOf=k=>k==='mix'?MIXT:PBx.TYPES[k];
+const SKILLS=['name','shape','use','twin','read','kit','waste','haz','mix'],MIXT={icon:'🎲',label:'Mix'},skillOf=k=>k==='mix'?MIXT:PBx.TYPES[k];
 const TIPS=['Wear goggles the whole time, even during cleanup.','Read the bottom of the meniscus at eye level.','Add acid to water, never water to acid.','Hot glass looks just like cold glass.','Long hair? Tie it back before you light a burner.','Label every beaker, even if it’s just water.','Never put extra chemical back in the bottle.','Know where the eyewash is before you need it.','A buret counts down the glass: zero is at the top.','Tell your instructor about every spill and every cut.','Wash your hands before you leave lab.','To smell something, wave the vapor toward you. Never sniff the bottle.'];
 
 /* ---------- saved progress ---------- */
@@ -218,19 +230,19 @@ const say=t=>{$('sr').textContent='';setTimeout(()=>{$('sr').textContent=String(
 /* ---------- building rounds ---------- */
 const order=(L)=>{const r=rp();return r?r.order(L):PBx.shuf(L,Math.random)};
 function bankFor(skill){if(skill!=='mix')return order(PBx.bank(skill,J.course));
- const L={};['name','shape','use','twin','waste'].forEach(t=>L[t]=order(PBx.bank(t,J.course)));const out=[],pat=['use','twin','name','use','twin','shape','waste','use'];for(let i=0;i<60;i++){const k=L[pat[i%8]].shift();if(k)out.push(k)}return out}
-const oneWaste=(c,out)=>c.type!=='waste'||!out.some(x=>x.type==='waste');
+ const L={};['name','shape','use','twin','read','waste'].forEach(t=>L[t]=order(PBx.bank(t,J.course)));if(S.mode==='rush')L.read=[];const out=[],pat=['use','twin','read','name','use','shape','waste','twin'];for(let i=0;i<60;i++){const k=L[pat[i%8]].shift();if(k)out.push(k)}return out}
+const oneWaste=(c,out)=>!/waste|read/.test(c.type)||!out.some(x=>x.type===c.type);
 const hazKeys=(n,first)=>PBx.hazMix(order(PBx.bank('haz',J.course)),n,SC.all[S.scene],first);
-function make(sceneId,keys,n,o){o=o||{};const scene=SC.all[sceneId],clues=PBx.pickClues(keys,n,scene,o.test);if(!clues.length)return null;
+function make(sceneId,keys,n,o){o=o||{};const scene=SC.all[sceneId],clues=PBx.pickClues(PBx.expand(keys,PBx.rng('read'+(o.seed||Math.random()))),n,scene,o.test);if(!clues.length)return null;
  const b=PBx.board({scene,clues,course:J.course,seed:o.seed||Math.random(),fill:o.fill||Math.min(36,scene.slots.length-4),pool:o.pool});if(b)b.seed=o.seed||String(Math.random());return b}
 function startRound(){stopClock();S.right=S.help=0;const r=rp();if(r&&S.step===0)r.roundStart(S.mode);
  let b=null,T=params.get('try');
  if(T&&!S.tried){S.tried=1;for(const sc of [S.scene].concat(SC.order)){const same=PBx.clue(T)?[T].concat(T.split('|')[0]==='haz'||T.split('|')[0]==='kit'?[]:bankFor(T.split('|')[0])):[];b=same.length&&make(sc,same,4);if(b){S.scene=sc;break}}}
  if(!b&&S.mode==='school'){const F=PBx.FAMS[S.lesson][0],L=PBx.ids(J.course).filter(i=>PBx.G[i].fam===F);
-  const ks=S.step===0?order(L.map(i=>'name|'+i)):order(PBx.bank('use',J.course).concat(F==='waste'?PBx.bank('waste',J.course):[]).filter(k=>{const c=PBx.clue(k);return PBx.G[c.id].fam===F}));
-  S.scene=S.lesson===5||S.lesson===6?'lab':SC.order[S.lesson%4];if(F==='safe')S.scene='lab';b=make(S.scene,ks,S.step===0?Math.min(8,L.length):6,{fill:20,pool:L.concat(PBx.shuf(PBx.ids(J.course),Math.random).slice(0,12))})}
+  const ks=S.step===2?order(PBx.bank('read',J.course)):S.step===0?order(L.map(i=>'name|'+i)):order(PBx.bank('use',J.course).concat(F==='waste'?PBx.bank('waste',J.course):[]).filter(k=>{const c=PBx.clue(k);return PBx.G[c.id].fam===F}));
+  S.scene=S.lesson===5||S.lesson===6?'lab':SC.order[S.lesson%4];if(F==='safe')S.scene='lab';b=make(S.scene,ks,S.step===0?Math.min(8,L.length):S.step===2?4:6,{fill:20,pool:L.concat(PBx.shuf(PBx.ids(J.course),Math.random).slice(0,12))})}
  if(!b&&S.mode==='shift'){const k=S.skill;b=k==='haz'?make(S.scene,hazKeys(4+Math.floor(Math.random()*3)),1,{fill:26}):make(S.scene,bankFor(k),k==='kit'?1:6,{test:k==='mix'?oneWaste:null,fill:k==='kit'?26:0})}
- if(!b&&S.mode==='daily'){const d=today(),rr=PBx.rng('d'+d+J.course),day=Math.floor(Date.parse(d+'T12:00:00Z')/864e5);S.scene=SC.order[day%4];const g=t=>PBx.shuf(PBx.bank(t,J.course),rr),L={use:g('use'),twin:g('twin'),name:g('name'),shape:g('shape'),waste:g('waste')},ks=[];for(let i=0;i<80;i++){const k=L[['use','twin','use','waste','name','twin','use','shape'][i%8]].shift();if(k)ks.push(k)}
+ if(!b&&S.mode==='daily'){const d=today(),rr=PBx.rng('d'+d+J.course),day=Math.floor(Date.parse(d+'T12:00:00Z')/864e5);S.scene=SC.order[day%4];const g=t=>PBx.shuf(PBx.bank(t,J.course),rr),L={use:g('use'),twin:g('twin'),name:g('name'),shape:g('shape'),read:g('read'),waste:g('waste')},ks=[];for(let i=0;i<80;i++){const k=L[['use','twin','read','waste','name','twin','use','shape'][i%8]].shift();if(k)ks.push(k)}
   b=make(S.scene,ks,8,{seed:'daily'+d+J.course,test:oneWaste})}
  if(!b&&(S.mode==='check'||S.mode==='rush')){S.scene=S.mode==='check'?SC.order[(J.rounds+S.step)%4]:SC.order[(J.rounds+S.step)%4];b=make(S.scene,bankFor('mix'),6,{test:oneWaste})}
  if(!b&&S.mode==='review'){const due=r?r.due():[];S.scene=SC.order[Math.floor(Math.random()*4)];const hz=due.filter(d=>d.key.startsWith('haz|')).map(d=>d.key.split('|')[1]).filter(x=>PBx.HAZ[x]),ks=due.filter(d=>!d.key.startsWith('haz|')).map(d=>{if(!PBx.clue(d.key))r.forget(d.key);return d.key}).filter(k=>PBx.clue(k)&&PBx.clue(k).ok.every(i=>PBx.inCourse(i,J.course)));
@@ -239,7 +251,7 @@ function startRound(){stopClock();S.right=S.help=0;const r=rp();if(r&&S.step===0
  if(!b){b=make(S.scene,bankFor('use'),6)||make('lab',bankFor('name'),6)}
  S.b=b;S.ci=0;S.st=b.clues.map(()=>({s:'',first:null,miss:0,hint:0,got:new Set()}));S.found=new Set();S.tries=0;S.hint=0;S.phase='find';S.kbd=-1;S.nibbed=false;
  b.clues.forEach(c=>{if(r&&c.type!=='haz')r.seen(c.key)});
- paint();closeFb();renderClue();renderSlips();renderStats();$('ov').classList.add('hidden');renderPick();
+ loupeClose();paint();closeFb();renderClue();renderSlips();renderStats();$('ov').classList.add('hidden');renderPick();
  if(S.mode==='rush'&&S.step===0){S.left=120;S.total=0;S.tot=0}if(S.mode==='rush')startClock();if(S.mode==='check'&&S.step===0){S.log=[]}}
 
 /* ---------- painting the room ---------- */
@@ -247,7 +259,7 @@ function paint(){const b=S.b,sc=SC.all[b.scene],r=PBx.rng('deco'+b.seed),free=ne
  /* decoration never covers a piece that is already in the picture behind it */
  const covers=(x,y,w,h)=>drawn.some(q=>{const ox=Math.min(x+w/2,q.x+q.w/2)-Math.max(x-w/2,q.x-q.w/2),oy=Math.min(y,q.y)-Math.max(y-h,q.y-q.h);return ox>0&&oy>0&&ox*oy>.06*q.w*q.h});
  const nibSlots=b.free.map(i=>sc.slots[i]).filter(s=>/[bs]/.test(s.k)&&s.h>=84||s.k==='f');const ns=nibSlots.length?nibSlots[Math.floor(r()*nibSlots.length)]:null;S.nibAt=null;
- const bg=SC.pics[b.scene],im=(k,v)=>`<image href="assets/rooms/${b.scene}${k}.webp?v=100" x="${v[0]}" y="${v[1]}" width="${v[2]}" height="${v[3]}" preserveAspectRatio="none" onerror="noPics('${b.scene}')"/>`;if(bg)h+=`<rect width="1600" height="1000" fill="#e9dcc9"/>`+im('',bg.all);
+ const bg=SC.pics[b.scene],im=(k,v)=>`<image href="assets/rooms/${b.scene}${k}.webp?v=110" x="${v[0]}" y="${v[1]}" width="${v[2]}" height="${v[3]}" preserveAspectRatio="none" onerror="noPics('${b.scene}')"/>`;if(bg)h+=`<rect width="1600" height="1000" fill="#e9dcc9"/>`+im('',bg.all);
  sc.parts.forEach((p,k)=>{if(!bg||p.who)h+=p.svg;else if(bg[k])h+=im('-'+k,bg[k]);p.slots.forEach(s=>{const q=by[s.i];
   if(q){drawn.push(q);h+=`<g class="it" data-n="${q.n}" transform="translate(${q.x} ${q.y})">${s.k==='w'?'':`<ellipse cx="0" cy="-1" rx="${q.w*.46}" ry="7" fill="#54405f2b"/>`}<g class="in">${ART.item(q.id,q)}</g></g>`;return}
   const nibHere=ns&&s.i===ns.i,ok=ks.filter(d=>D[d][0]<=s.w&&D[d][1]<=s.h-(nibHere?16:0)&&!covers(s.x,s.k==='w'?s.y+D[d][1]:s.y,D[d][0],D[d][1])&&(s.k==='w'?/frame|notes/:s.k==='f'?/^box|crate|plant/:nibHere?/books|box|jar|plant/:/plant|cactus|books|jar|^box|model|lamp/).test(d));
@@ -278,7 +290,7 @@ function centerOn(x,y,s,up){const b=box();if(s)view.s=Math.max(view.s,s);view.x=
  st.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey||document.body.classList.contains('big')))return;e.preventDefault();const r=st.getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0016)),e.clientX-r.left,e.clientY-r.top)},{passive:false});
  $('zIn').onclick=()=>zoomAt(1.35);$('zOut').onclick=()=>zoomAt(1/1.35);
  /* the finger that found a piece must not also press the note that just opened under it (phones send a click after the tap) */
- $('stagebox').addEventListener('click',e=>{if(e.detail&&S.tapT&&Date.now()-S.tapT<380&&!e.target.closest('.zoom')&&$('fbWrap').contains(e.target)){e.stopPropagation();e.preventDefault()}},true);
+ $('stagebox').addEventListener('click',e=>{if(e.detail&&S.tapT&&Date.now()-S.tapT<380&&!e.target.closest('.zoom')&&($('fbWrap').contains(e.target)||$('loupe').contains(e.target))){e.stopPropagation();e.preventDefault()}},true);
  let rt,side=innerWidth>innerHeight;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{placeFb();fitView();const now=innerWidth>innerHeight,b=$('stagebox').getBoundingClientRect();if(now!==side&&b.bottom>0&&b.top<innerHeight)toClue();side=now},160)})}
 
 /* ---------- which item did the tap mean? The box it is in, else the nearest one within a 44 px target ---------- */
@@ -295,9 +307,13 @@ function hideBubble(){clearTimeout(bubT);const b=$('bub');if(b)b.remove()}
 
 /* ---------- answering ---------- */
 const multi=c=>c.type==='kit'||c.type==='haz',feels=()=>`<svg viewBox="-50 -128 100 100">${ART.critter('otter',{mood:S.face||'smile',strap:'#5fb98c'})}</svg>`;
-function tapItem(q){if(S.phase!=='find'){if(!S.found.has(q.n)&&S.phase==='done'){closeFb();}return}
+/* a filled tool opens at eye level first; looking is free, only "This is the one" counts */
+function loupe(q){const d=PBx.def(q.id),e=$('loupe'),R=d.read;closeFb();hideBubble();S.lq=q;$('lpT').textContent='🔎 '+d.plain[0].toUpperCase()+d.plain.slice(1);$('lpV').innerHTML=ART.closeUp(R.inst,R.n,{liq:q.liq});e.classList.remove('hidden');snd('tap');say('Close-up. '+PBx.level(R.R,R.n));$('lpYes').focus({preventScroll:true})}
+function loupeClose(){S.lq=null;$('loupe').classList.add('hidden')}
+function tapItem(q,sure){if(S.phase!=='find'){if(!S.found.has(q.n)&&S.phase==='done'){closeFb();}return}
  const c=cur(),t=S.st[S.ci],name=PBx.def(q.id).name;if(!c)return;
  if(S.found.has(q.n)){bubble(q.x,q.y-q.h,'✓ '+name+' (found already)');return}
+ if(!sure&&c.type==='read'&&PBx.def(q.id).read)return loupe(q);
  if(c.ok.includes(q.id)&&!(multi(c)&&t.got.has(q.id))){
   S.found.add(q.n);mark(q,'ok');snd('ok');
   if(multi(c)){t.got.add(q.id);t.last=q;const left=c.n-t.got.size;log(c,q.id,c.type==='haz'?'haz|'+q.id:'',!t.hint);
@@ -305,11 +321,12 @@ function tapItem(q){if(S.phase!=='find'){if(!S.found.has(q.n)&&S.phase==='done')
   return finish(true,q)}
  /* wrong tap */
  snd('no');const e=node(q.n);if(e){e.classList.remove('no');void e.getBoundingClientRect();e.classList.add('no')}
- t.miss++;S.wrongs++;if(t.first===null&&!multi(c)){t.first=false;grade(c,false,q.id)}S.streak=0;S.slip=q.id;renderStats();
- const why=PBx.wrong(q.id,c);
+ t.miss++;S.wrongs++;if(t.first===null&&!multi(c)){t.first=false;grade(c,false,PBx.slipOf(q.id,c))}S.streak=0;S.slip=q.id;renderStats();
+ const why=PBx.wrong(q.id,c)+crop(q.id,q.liq);
  if(S.mode==='check'){reveal();return finish(false,q,why)}
  if(S.mode==='rush'){fb('bad',`<span class="h">Not that one</span><p>${why}</p>`,false);return}
  fb('bad',`<span class="h">Not quite. Look again.</span><p>${why}</p>`,false)}
+const crop=(id,liq)=>{const R=PBx.def(id).read;return R?`<span class="crop">${ART.closeUp(R.inst,R.n,{liq,mark:1,crop:1})}</span>`:''};
 function reveal(){const c=cur(),t=S.st[S.ci];S.b.items.filter(i=>c.ok.includes(i.id)&&!S.found.has(i.n)&&!(multi(c)&&t.got.has(i.id))).forEach((i,k,A)=>{if(!multi(c)&&k>0)return;if(multi(c)){if(t.got.has(i.id))return;t.got.add(i.id);if(c.type==='haz')log(c,i.id,'haz|'+i.id,false)}S.found.add(i.n);mark(i,'shown');t.last=i});return t.last}
 /* one record per slip: the first tap counts */
 function grade(c,ok,slip){const r=rp(),first=ok;let res=null;if(c.type!=='haz'&&r)res=r.answer(c.key,ok,{skill:c.type,slip:slip||''});track(c,PBx.G[c.id]?PBx.G[c.id].name:c.id,ok,slip);return res}
@@ -322,23 +339,23 @@ function finish(ok,q,why){const c=cur(),t=S.st[S.ci];S.phase='done';let clean=ok
  save();S.log&&S.log.push({c,ok:clean});
  const d=PBx.def(q&&ok?q.id:c.ok[0]),tgt=t.last||q;
  if(S.mode==='rush'){if(clean)S.tot++;renderStats();renderSlips();toast((ok?'✅ ':'👀 ')+d.name);setTimeout(()=>{if(S.mode==='rush'&&S.phase==='done')next()},380);return}
- const extra=c.say?`<p>${c.say}</p>`:c.type==='twin'?`<p>${PBx.PAIRS[c.pair][2]}</p>`:`<p>${d.haz?d.fix:esc(d.fact)}</p>`;
+ const extra=c.say?`<p>${c.say}</p>${c.type==='read'&&ok?crop(c.ok[0],q.liq):''}`:c.type==='twin'?`<p>${PBx.PAIRS[c.pair][2]}</p>`:`<p>${d.haz?d.fix:esc(d.fact)}</p>`;
  const head=multi(c)?(ok?(c.type==='haz'?'✅ This bench is safe again!':'✅ That’s the whole setup!'):'👀 Here are the rest.'):ok?'✅ Yes! '+esc(d.name):S.mode==='check'?'It was the '+esc(PBx.low(PBx.def(c.ok[0]).name))+'.':'👀 Here it is: '+esc(PBx.def(c.ok[0]).name);
  S.face=ok?'open':'smile';fb(ok?'good':'tip',`<span class="h">${head}</span>${!ok&&why?`<p>${why}</p>`:''}${multi(c)&&t.last&&PBx.def(t.last.id).haz&&ok?`<p>${esc(PBx.def(t.last.id).name)}. ${PBx.def(t.last.id).fix}</p>`:multi(c)&&c.type==='haz'?`<p>${c.ok.map(x=>'<b>'+esc(PBx.HAZ[x].name)+':</b> '+PBx.HAZ[x].fix).join('<br>')}</p>`:extra}`,true);
  if(tgt&&isNarrow())centerOn(tgt.x,tgt.y-tgt.h/2,0,.24);else if(tgt&&!ok)centerOn(tgt.x,tgt.y-tgt.h/2);
  renderStats();renderSlips();renderClue();badge();if([5,10,15,20].includes(S.streak)&&clean)toast('🔥 '+S.streak+' in a row!')}
 const nextOpen=()=>{for(let k=1;k<=S.st.length;k++){const i=(S.ci+k)%S.st.length;if(!S.st[i].s)return i}return-1};
 function next(){const i=nextOpen();if(i<0)return endRound();go(i)}
-function go(i){S.ci=i;S.hint=S.st[i].hint;S.phase=S.st[i].s?'done':'find';S.slip='';$('fx').innerHTML='';$('world').querySelectorAll('.glow').forEach(e=>e.classList.remove('glow'));closeFb();renderClue();renderSlips();toClue()}
+function go(i){loupeClose();S.ci=i;S.hint=S.st[i].hint;S.phase=S.st[i].s?'done':'find';S.slip='';$('fx').innerHTML='';$('world').querySelectorAll('.glow').forEach(e=>e.classList.remove('glow'));closeFb();renderClue();renderSlips();toClue()}
 function toClue(){if(window.ddView&&!document.body.classList.contains('big'))ddView.toQuestion($('clue'),{behavior:'auto'})}
 
 /* ---------- hints ---------- */
-function hint(){const c=cur(),t=S.st[S.ci];if(!c||S.phase!=='find')return;const todo=S.b.items.filter(q=>c.ok.includes(q.id)&&!S.found.has(q.n)&&!t.got.has(q.id)),q=todo[0];if(!q)return;t.hint++;
+function hint(){loupeClose();const c=cur(),t=S.st[S.ci];if(!c||S.phase!=='find')return;const todo=S.b.items.filter(q=>c.ok.includes(q.id)&&!S.found.has(q.n)&&!t.got.has(q.id)),q=todo[0];if(!q)return;t.hint++;
  if(t.hint===1&&t.first===null&&!multi(c)){t.first=false;const r=rp();if(r)r.answer(c.key,false,{skill:c.type,slip:'hint'});track(c,PBx.G[c.id].name,false,'hint')}S.streak=0;
- const d=PBx.def(q.id);if(t.hint%2===1&&!(t.hint>1&&multi(c))){fb('tip',`<span class="h">💡 What it looks like</span><p>Look for ${esc(d.look)}.</p><p>Tap 💡 Hint again to see which part of the room it’s in.</p>`,false)}
- else{const dx=(PBx.rng(S.b.seed+q.n)()-.5)*150,cx=Math.max(170,Math.min(1430,q.x+dx)),cy=Math.max(170,Math.min(830,q.y-q.h/2+dx*.4));$('fx').innerHTML=`<circle class="pulse" cx="${cx}" cy="${cy}" r="165"/>`;fb('tip',`<span class="h">💡 It’s inside the orange circle.</span><p>Look for ${esc(d.look)}.</p>`,false);centerOn(cx,cy,0,isNarrow()?.36:.5)}
+ const d=PBx.def(q.id);if(t.hint%2===1&&!(t.hint>1&&multi(c))){fb('tip',`<span class="h">💡 ${c.tip?'What to look for':'What it looks like'}</span><p>${c.tip?esc(c.tip):'Look for '+esc(d.look)+'.'}</p><p>Tap 💡 Hint again to see which part of the room it’s in.</p>`,false)}
+ else{const dx=(PBx.rng(S.b.seed+q.n)()-.5)*150,cx=Math.max(170,Math.min(1430,q.x+dx)),cy=Math.max(170,Math.min(830,q.y-q.h/2+dx*.4));$('fx').innerHTML=`<circle class="pulse" cx="${cx}" cy="${cy}" r="165"/>`;fb('tip',`<span class="h">💡 It’s inside the orange circle.</span><p>${c.tip?esc(c.tip):'Look for '+esc(d.look)+'.'}</p>`,false);centerOn(cx,cy,0,isNarrow()?.36:.5)}
  renderStats()}
-function showMe(){const c=cur();if(!c||S.phase!=='find')return;reveal();S.streak=0;finish(false)}
+function showMe(){loupeClose();const c=cur();if(!c||S.phase!=='find')return;reveal();S.streak=0;finish(false)}
 
 /* ---------- the note card (Otti talking): beside the room on wide screens, over the bottom of the room on phones ---------- */
 const isNarrow=()=>$('fbWrap').parentNode===$('stagebox');
@@ -347,6 +364,7 @@ function fb(k,html,nx){const w=$('fbWrap');w.className='fbwrap '+k;$('fb').inner
  if(window.ddView&&!document.body.classList.contains('big'))ddView.reveal(nx?$('nextBottom'):w,{keep:$('clue')});if(nx&&S.kbdUser)setTimeout(()=>$('nextBottom').focus({preventScroll:true}),30)}
 function closeFb(){$('fbWrap').className='fbwrap hidden';$('acts').classList.toggle('hidden',S.mode==='check'||S.mode==='rush'||S.phase==='done')}
 $('fbX').onclick=closeFb;
+$('lpYes').onclick=()=>{const q=S.lq;loupeClose();if(q)tapItem(q,true)};$('lpNo').onclick=()=>{loupeClose();$('stage').focus({preventScroll:true})};
 
 /* ---------- drawing the panels ---------- */
 function renderClue(){const c=cur();if(!c)return;const t=S.st[S.ci],T=PBx.TYPES[c.type];$('clue').innerHTML=`<div class="k"><span>${T.icon} ${c.type==='twin'?'Look-alikes':T.label}</span><span>Slip ${S.ci+1} of ${S.b.clues.length}${S.mode==='check'?' · part '+(S.step+1)+' of 2':''}</span></div><p>${esc(c.text)}</p>${c.type==='shape'?`<div class="shape" role="img" aria-label="Shape: ${esc(PBx.G[c.id].look)}">${ART.icon(c.id,{liq:'#8fd0f5'})}</div>`:''}${multi(c)?`<div class="k" style="margin-top:6px"><span>Found ${t.got.size} of ${c.n}</span></div>`:''}`}
@@ -366,7 +384,7 @@ function startMode(){stopClock();S.step=0;S.streak=0;S.log=null;S.newM=null;buil
  startRound()}
 /* lesson: meet the pieces first */
 function meet(){stopClock();renderPick();const F=PBx.FAMS[S.lesson],L=PBx.ids(J.course).filter(i=>PBx.G[i].fam===F[0]);S.step=0;S.scene='lab';startRound();
- ovOpen(`<h3 id="ovT">${F[1]}</h3><p style="margin:2px 0">Lesson ${S.lesson+1}: read each card, then find them in the room.</p><div class="meet">${L.map(i=>`<div class="gear"><div class="p">${ART.icon(i)}</div><div><b>${esc(PBx.G[i].name)}</b>${esc(PBx.G[i].fact)}</div></div>`).join('')}</div>`,[['Find them →',()=>{$('ov').classList.add('hidden');toClue()}]])}
+ ovOpen(`<h3 id="ovT">${F[1]}</h3><p style="margin:2px 0">Lesson ${S.lesson+1}: read each card, then find them in the room.</p><div class="meet">${L.map(i=>`<div class="gear"><div class="p">${ART.icon(i)}</div><div><b>${esc(PBx.G[i].name)}</b>${esc(PBx.G[i].fact)}</div></div>`).join('')}${S.lesson===0?`<div class="gear how"><div class="p">${ART.closeUp('cyl100',326,{mark:1})}${ART.closeUp('bur',1426,{mark:1,liq:'#f7a8c4'})}</div><div><b>How to read them</b>Get your eye level with the liquid. Read the bottom of the curve (the meniscus). Then estimate one digit past the lines.<br><b style="font-size:14px">Cylinder: 32.6 mL</b>Numbers get larger going up.<br><b style="font-size:14px">Buret: 14.26 mL</b>Numbers get larger going down.</div></div>`:''}</div>`,[['Find them →',()=>{$('ov').classList.add('hidden');toClue()}]])}
 function ovOpen(html,btns){const o=$('ov');$('ovBox').innerHTML=html+`<div class="row">${btns.map((b,i)=>`<button type="button" class="${i?'dd-btn-quiet':'dd-btn'}" data-b="${i}">${b[0]}</button>`).join('')}</div>`;o.classList.remove('hidden');o.scrollTop=0;$('ovBox').querySelectorAll('[data-b]').forEach(e=>e.onclick=()=>{o.classList.add('hidden');btns[+e.dataset.b][1]()});if(S.kbdUser)$('ovBox').focus({preventScroll:true})}
 
 /* ---------- end of a room ---------- */
@@ -375,9 +393,10 @@ function endRound(){J.rounds++;const n=starsFor(),r=rp();
  if(S.mode==='rush'){S.step++;save();return startRound()}
  if(S.mode==='check'&&S.step===0){S.step=1;save();toast('Part 1 done. New room!');startRound();toClue();return}
  if(S.mode==='school'&&S.step===0){S.s0=n;S.step=1;save();toast('Names done. Now find them by their jobs!');startRound();toClue();return}
+ if(S.mode==='school'&&S.step===1&&S.lesson===0){S.s0=Math.min(n,S.s0||n);S.step=2;save();toast('One more: now read them!');startRound();toClue();return}
  let title='Room complete!',star=n,btn=[];
  if(S.mode==='school'){const f=PBx.FAMS[S.lesson][0];star=Math.min(n,S.s0||n);J.lesson[f]=Math.max(J.lesson[f]||0,star);title='Lesson complete!';const nx=(S.lesson+1)%PBx.FAMS.length;btn=[['Next lesson: '+PBx.FAMS[nx][1]+' →',()=>{S.lesson=nx;meet();toTop()}],['Do this one again',()=>{S.step=0;meet()}]]}
- if(S.mode==='shift'){const k=S.skill+'|'+S.scene;J.stars[k]=Math.max(J.stars[k]||0,n);const i=SC.order.indexOf(S.scene),last=i===3,nx=SC.order[(i+1)%4];btn=[[last?'Next skill: '+skillOf(SKILLS[(SKILLS.indexOf(S.skill)+1)%8]).label+' →':'Next room: '+SC.all[nx].name+' →',()=>{if(last)S.skill=SKILLS[(SKILLS.indexOf(S.skill)+1)%8];S.scene=nx;startRound();toClue()}],['Shuffle this room',()=>{startRound();toClue()}]]}
+ if(S.mode==='shift'){const k=S.skill+'|'+S.scene;J.stars[k]=Math.max(J.stars[k]||0,n);const i=SC.order.indexOf(S.scene),last=i===3,nx=SC.order[(i+1)%4];btn=[[last?'Next skill: '+skillOf(SKILLS[(SKILLS.indexOf(S.skill)+1)%SKILLS.length]).label+' →':'Next room: '+SC.all[nx].name+' →',()=>{if(last)S.skill=SKILLS[(SKILLS.indexOf(S.skill)+1)%SKILLS.length];S.scene=nx;startRound();toClue()}],['Shuffle this room',()=>{startRound();toClue()}]]}
  if(S.mode==='daily'){const sc=S.st.filter(t=>t.first).length;if(!J.daily[today()])J.daily[today()]=sc+'/'+S.st.length;Object.keys(J.daily).sort().slice(0,-40).forEach(k=>delete J.daily[k]);title='Daily Scene done!';btn=[['Keep going in Stockroom Shift →',()=>{S.mode='shift';S.skill='mix';startMode();toTop()}]]}
  if(S.mode==='check'){const ok=S.log.filter(x=>x.ok).length,t=S.log.length;title='Skill Check: '+ok+' of '+t;star=ok/t>=.9?3:ok/t>=.7?2:1;if(ok===t)J.badges.ace=1;btn=[['New Skill Check →',()=>{startMode();toClue()}],['Back to practice',()=>{S.mode='shift';S.skill='mix';startMode();toTop()}]]}
  if(S.mode==='review'){title='Review done!';btn=[[r&&r.dueCount()?'More to review ('+r.dueCount()+') →':'Back to the stockroom →',()=>{if(!(r&&r.dueCount()))S.mode='shift';startMode();toTop()}]]}
@@ -390,14 +409,14 @@ function startClock(){stopClock();$('timeBar').classList.remove('hidden');S.tm=s
 function stopClock(){clearInterval(S.tm);S.tm=0;$('timeBar').classList.add('hidden')}
 
 /* ---------- list view (screen readers, switch control, or anyone who prefers a list) ---------- */
-function list(){const c=cur();if(S.phase!=='find')return;const o=$('ov');$('ovBox').innerHTML=`<h3 id="ovT">☰ Everything in this room</h3><p style="margin:2px 0"><b>${esc(c.text)}</b></p><div class="list">${S.b.items.map(q=>{const d=PBx.def(q.id),f=S.found.has(q.n);return `<button type="button" data-n="${q.n}" class="${f?'found':''}">${ART.icon(q.id,{liq:q.liq})}<span>${f?'✓ '+esc(d.name):esc(d.look[0].toUpperCase()+d.look.slice(1))}</span></button>`}).join('')}</div><div class="row"><button type="button" class="dd-btn-quiet" id="lClose">Back to the room</button></div>`;
+function list(){loupeClose();const c=cur();if(S.phase!=='find')return;const o=$('ov');$('ovBox').innerHTML=`<h3 id="ovT">☰ Everything in this room</h3><p style="margin:2px 0"><b>${esc(c.text)}</b></p><div class="list">${S.b.items.map(q=>{const d=PBx.def(q.id),f=S.found.has(q.n);return `<button type="button" data-n="${q.n}" class="${f?'found':''}">${ART.icon(q.id,{liq:q.liq})}<span>${f?'✓ '+esc(d.name):esc(d.look[0].toUpperCase()+d.look.slice(1))}</span></button>`}).join('')}</div><div class="row"><button type="button" class="dd-btn-quiet" id="lClose">Back to the room</button></div>`;
  o.classList.remove('hidden');o.scrollTop=0;$('lClose').onclick=()=>{o.classList.add('hidden');$('listBtn').focus({preventScroll:true})};$('ovBox').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{o.classList.add('hidden');const q=S.b.items[+b.dataset.n];if(!isNarrow())centerOn(q.x,q.y-q.h/2);tapItem(q)});$('ovBox').focus({preventScroll:true})}
 
 /* ---------- book, journey, badges, replay ---------- */
 function renderBook(){const I=PBx.ids(J.course),n=I.filter(i=>medal(i)).length,g=I.filter(i=>medal(i)===3).length;$('bookChip').textContent=n+'/'+I.length+' · 🥇 '+g;if(!$('bookPanel').open)return;$('book').innerHTML=PBx.FAMS.map(f=>`<h3 class="fam">${f[1]}</h3><div class="book">${I.filter(i=>PBx.G[i].fam===f[0]).map(i=>`<button type="button" class="stk m${medal(i)}" data-i="${i}">${ART.icon(i)}${esc(PBx.G[i].name)}<small>${MED[medal(i)]||'no sticker yet'}</small></button>`).join('')}</div>`).join('');$('book').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>gearCard(b.dataset.i))}
 function gearCard(id){const g=PBx.G[id],tw=PBx.PAIRS.filter(p=>(p[0]===id||p[1]===id)&&PBx.inCourse(p[0],J.course)&&PBx.inCourse(p[1],J.course));toTop();ovOpen(`<h3 id="ovT">${esc(g.name)} ${MED[medal(id)]}</h3><div style="height:170px;display:grid;place-items:center"><div style="height:170px">${ART.icon(id).replace('<svg','<svg style="height:170px"')}</div></div><p><b>${esc(g.fact)}</b></p>${tw.length?`<div class="meet">${tw.map(p=>{const o=p[0]===id?p[1]:p[0];return `<div class="gear"><div class="p">${ART.icon(o)}</div><div><b>vs. ${esc(PBx.low(PBx.G[o].name))}</b>${esc(p[2])}</div></div>`}).join('')}</div>`:''}`,[['Back',()=>{if(window.ddView)ddView.reveal($('bookPanel'),{block:'start'})}]])}
 $('bookPanel').addEventListener('toggle',renderBook);
-const BADGES=[['first','🔎 First find','Find one piece on the first tap',()=>J.right>=1],['f25','🧺 Full basket','25 first-tap finds',()=>J.right>=25],['f100','🏪 Stockroom pro','100 first-tap finds',()=>J.right>=100],['s5','🔥 Warm-up','5 in a row',()=>J.best>=5],['s12','🌋 On a roll','12 in a row',()=>J.best>=12],['rooms','🗺️ Every room','Earn a star in all 4 rooms',()=>SC.order.every(s=>SKILLS.some(k=>J.stars[k+'|'+s]))],['safe','🥽 Safety captain','A star in Safety in 2 rooms',()=>SC.order.filter(s=>J.stars['haz|'+s]).length>=2],['twin','👯 No more mix-ups','3 stars in Look-alikes',()=>SC.order.some(s=>J.stars['twin|'+s]===3)],['ace','📝 Perfect check','12 of 12 on a Skill Check',()=>J.badges.ace],['nib','🐭 Nib’s best friend','Find 5 of Nib’s hats',()=>J.hats.length>=5],['gold','🥇 Golden shelf','10 gold stickers',()=>Object.keys(J.got).filter(i=>medal(i)===3).length>=10],['school','🎓 Graduate','Finish all 8 lessons',()=>PBx.FAMS.every(f=>J.lesson[f[0]])]];
+const BADGES=[['first','🔎 First find','Find one piece on the first tap',()=>J.right>=1],['f25','🧺 Full basket','25 first-tap finds',()=>J.right>=25],['f100','🏪 Stockroom pro','100 first-tap finds',()=>J.right>=100],['s5','🔥 Warm-up','5 in a row',()=>J.best>=5],['s12','🌋 On a roll','12 in a row',()=>J.best>=12],['rooms','🗺️ Every room','Earn a star in all 4 rooms',()=>SC.order.every(s=>SKILLS.some(k=>J.stars[k+'|'+s]))],['safe','🥽 Safety captain','A star in Safety in 2 rooms',()=>SC.order.filter(s=>J.stars['haz|'+s]).length>=2],['twin','👯 No more mix-ups','3 stars in Look-alikes',()=>SC.order.some(s=>J.stars['twin|'+s]===3)],['read','📏 Sharp eye','3 stars in Readings',()=>SC.order.some(s=>J.stars['read|'+s]===3)],['ace','📝 Perfect check','12 of 12 on a Skill Check',()=>J.badges.ace],['nib','🐭 Nib’s best friend','Find 5 of Nib’s hats',()=>J.hats.length>=5],['gold','🥇 Golden shelf','10 gold stickers',()=>Object.keys(J.got).filter(i=>medal(i)===3).length>=10],['school','🎓 Graduate','Finish all 8 lessons',()=>PBx.FAMS.every(f=>J.lesson[f[0]])]];
 function badge(){BADGES.forEach(b=>{if(!J.badges['b_'+b[0]]&&b[3]()){J.badges['b_'+b[0]]=1;save();toast('🏅 New badge: '+b[1])}});renderJ()}
 function renderJ(){const L=Math.floor(J.xp/120)+1;$('jChip').textContent='Level '+L;$('lvl').textContent='Level '+L;$('xpFill').style.width=(J.xp%120)/1.2+'%';$('xpTxt').textContent=J.xp%120+' / 120 XP';$('nibN').textContent=J.hats.length+' of '+ART.HATS.length;$('nibs').innerHTML=ART.HATS.map((h,i)=>`<span title="${J.hats.includes(i)?h[0]:'Not found yet'}">${J.hats.includes(i)?`<svg viewBox="-26 -60 52 62" role="img" aria-label="${h[0]}">${ART.nib({hat:i})}</svg>`:'?'}</span>`).join('');$('badges').innerHTML=BADGES.map(b=>`<div class="bdg ${J.badges['b_'+b[0]]?'got':''}"><b>${b[1]}</b>${b[2]}${J.badges['b_'+b[0]]?' ✓':''}</div>`).join('')}
 function renderReplay(){const r=rp();if(!r)return;r.panel($('replayPanel'),{skills:Object.keys(PBx.TYPES),onReview:()=>{S.mode='review';startMode();toTop()}});const n=r.dueCount();$('dueChip').hidden=!n;$('dueChip').textContent='🔁 '+n+' to review'}
@@ -406,6 +425,7 @@ function renderReplay(){const r=rp();if(!r)return;r.panel($('replayPanel'),{skil
 function kmove(dx,dy){const I=S.b.items;let c=I[S.kbd];if(!c){S.kbd=0;c=I.slice().sort((a,b)=>a.x+a.y-b.x-b.y)[0];S.kbd=c.n}else{let best=null,bv=9e9;for(const q of I){if(q===c)continue;const ax=q.x-c.x,ay=(q.y-q.h/2)-(c.y-c.h/2),al=ax*dx+ay*dy,off=Math.abs(ax*dy)+Math.abs(ay*dx);if(al<=6)continue;const v=al+off*2.2;if(v<bv){bv=v;best=q}}if(!best)return;c=best;S.kbd=c.n}
  $('fx').innerHTML=`<rect x="${c.x-c.w/2-9}" y="${c.y-c.h-9}" width="${c.w+18}" height="${c.h+18}" rx="14" fill="none" stroke="#fff" stroke-width="12"/><rect x="${c.x-c.w/2-9}" y="${c.y-c.h-9}" width="${c.w+18}" height="${c.h+18}" rx="14" fill="none" stroke="#4b57d1" stroke-width="6"/>`;const b=box(),px=c.x*view.s+view.x,py=(c.y-c.h/2)*view.s+view.y;if(px<60||px>b.w-60||py<60||py>b.h-60)centerOn(c.x,c.y-c.h/2);say(PBx.def(c.id).look)}
 document.addEventListener('keydown',e=>{S.kbdUser=true;if(e.ctrlKey||e.metaKey||e.altKey)return;const ov=!$('ov').classList.contains('hidden');
+ if(e.key==='Escape'&&S.lq){$('lpNo').click();return}if(S.lq){if(e.key==='Tab'){e.preventDefault();(document.activeElement===$('lpYes')?$('lpNo'):$('lpYes')).focus()}return}
  if(e.key==='Escape'){if(ov&&$('lClose'))$('lClose').click();else if(document.body.classList.contains('big'))big(false);return}if(ov){if(e.key==='Tab'){const F=[...$('ovBox').querySelectorAll('button')];if(!F.length)return;const a=document.activeElement;if(e.shiftKey&&(a===F[0]||a===$('ovBox'))){e.preventDefault();F[F.length-1].focus()}else if(!e.shiftKey&&a===F[F.length-1]){e.preventDefault();F[0].focus()}}return}
  const onStage=document.activeElement===$('stage'),A={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
  if(onStage&&A){e.preventDefault();kmove(A[0],A[1]);return}if(onStage&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(S.phase==='done')$('nextBottom').click();else if(S.b.items[S.kbd])tapItem(S.b.items[S.kbd]);return}
@@ -427,7 +447,7 @@ const drawnLogo=()=>{$('logo').innerHTML=`<svg viewBox="-60 -118 120 122"><circl
 
 /* ---------- deep links, tour, start ---------- */
 {const c=(params.get('course')||'').toUpperCase(),m=params.get('mode'),k=params.get('skill'),s=params.get('scene'),l=+params.get('lesson');if(COURSES.includes(c))J.course=c;if(J.rounds)S.mode='shift';if(MODES.some(x=>x.id===m))S.mode=m;if(SKILLS.includes(k)){S.skill=k;if(!m)S.mode='shift'}if(SC.all[s])S.scene=s;if(l>=1&&l<=8){S.lesson=l-1;if(!m)S.mode='school'}if(params.get('try'))S.mode='shift'}
-const TOUR_STEPS=[['#modes','<b>Start with Gear School.</b> It shows you each piece, then you find it. Then try Stockroom Shift and the Daily Scene. Test yourself last.'],['#clue','This is your <b>slip</b>. It may give a name, a shape, or a job to do.'],['#stagebox','<b>Tap the piece</b> in the room. Drag to look around, and pinch or press + and − to zoom. A wrong tap tells you what you touched.'],['#side','<b>💡 Hint</b> tells you what to look for, then where. <b>👀 Show me</b> points to it. <b>☰ List view</b> turns the room into buttons.'],['#bookPanel','The <b>Equipment Book</b> has every piece, its job and its look-alikes. First-tap finds earn stickers.'],['#skillPanel','Slips you miss come back tomorrow in <b>🔁 Review</b>. Saved on this device.']];
+const TOUR_STEPS=[['#modes','<b>Start with Gear School.</b> It shows you each piece, then you find it. Then try Stockroom Shift and the Daily Scene. Test yourself last.'],['#clue','This is your <b>slip</b>. It may give a name, a shape, a job, or a <b>reading</b> such as 32.5 mL.'],['#stagebox','<b>Tap the piece</b> in the room. Drag to look around, and pinch or press + and − to zoom. A wrong tap tells you what you touched. On a reading slip, a tap opens a <b>close-up</b> first, and looking is free.'],['#side','<b>💡 Hint</b> tells you what to look for, then where. <b>👀 Show me</b> points to it. <b>☰ List view</b> turns the room into buttons.'],['#bookPanel','The <b>Equipment Book</b> has every piece, its job and its look-alikes. First-tap finds earn stickers.'],['#skillPanel','Slips you miss come back tomorrow in <b>🔁 Review</b>. Saved on this device.']];
 buildCourse();placeFb();renderAll();startMode();if(PROJECT)big(true);
 if(window.ddTour)ddTour.init({id:'lablostfound',button:'#tourSlot',steps:TOUR_STEPS,isNew:()=>!J.rounds&&!J.xp,auto:()=>!params.get('mode')&&!params.get('try')&&!params.get('skill')&&!PROJECT});
 addEventListener('load',()=>{placeFb();fitView();try{if(window.ddView&&ddView.inCanvas&&ddView.inCanvas())$('bigBtn').classList.add('hidden')}catch(e){}});

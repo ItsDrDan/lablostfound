@@ -181,11 +181,31 @@ const DECO = {
   crate: [90, 74, () => rc(-42, -60, 84, 58, 4, `${f('#e3ae72')} ${S}`) + pth('M-42,-41 H42 M-42,-22 H42', T('#b98650', 3)) + pth('M-30,-60 q4,-14 14,-10 q10,-8 18,2 q12,-6 18,8', `${f('#fff8ea')} ${S}`)],
   lamp: [54, 84, () => rc(-18, -8, 36, 7, 3, `${f('#8c93ad')} ${S}`) + pth('M-2,-8 L-8,-44 L8,-62', `fill="none" stroke="${O}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"`) + pth('M-10,-62 L10,-80 L26,-56z', `${f('#ffd45e')} ${S}`)],
 };
+/* ---------- filled copies for the reading slips (o.n = level, see READS in gear.js), and their eye-level close-up ---------- */
+const cyl = k => o => { const y = -17 - 87 * (o.n || 0) / 1000; return `<g transform="scale(${k})">` + rc(-24, -12, 48, 12, 5, `${f('#9ad0ea')} ${S}`) + pth(`M-13,-13 V${y} H13 V-13z`, f(o.liq || '#8fd0f5')) + el(0, y, 13, 3.2, f('#ffffff88')) + pth('M-14,-13 V-116 q0,-3 -5,-5 M14,-13 V-118 M-14,-13 H14', `fill="none" ${SG}`) + pth('M-14,-13 V-116 L14,-118 V-13z', f('#e3f3fb55')) + el(-1, -119, 16, 4.5, `${f('#f4fbff')} ${SG}`) + ticks(-2, -17, 8.7, 11, 9, 15, 5) + '</g>'; };
+I.cyl100 = cyl(.78); I.cyl10 = o => `<g transform="scale(.8 1)">${cyl(.62)(o)}</g>`;
+I.bur = o => { const y = -86 + 58 * (o.n || 0) / 5000; return pth('M-30,-8 L-24,-14 H24 L30,-8 V-3 Q30,-1 28,-1 H-28 Q-30,-1 -30,-3z', `${f('#8c93ad')} ${S}`) + rc(-23, -97, 6, 84, 3, `${f(MET)} ${S}`) + rc(-20, -66, 24, 6, 3, `${f('#7a9fd8')} ${S}`) + pth(`M3,${y} H11 V-27 H3z`, f(o.liq || '#8fd0f5')) + rc(2, -93, 10, 66, 2, `${f('#e3f3fb66')} stroke="${GO}" stroke-width="2.4"`) + ticks(3, -31, 5.8, 10, 4, 6, 5) + rc(2, -28, 10, 6, 2, `${f('#ff8f7a')} stroke="${O}" stroke-width="2"`) + rc(12, -28, 8, 5, 2, `${f('#ff8f7a')} stroke="${O}" stroke-width="2"`) + pth('M5,-22 L6.3,-15 H7.7 L9,-22z', `${f(GL)} stroke="${GO}" stroke-width="2"`); };
+I.thermo = o => { const y = -18 - 72 * (o.n || 0) / 1100; return pth('M-20,-26 H20 V-7 q0,5 -5,5 H-15 q-5,0 -5,-5z', f(o.liq || '#8fd0f5')) + rc(-4.5, -96, 9, 84, 4.5, `${f('#fbfdff')} stroke="${GO}" stroke-width="2.4"`) + ci(0, -13, 7, `${f('#ef5a72')} stroke="${GO}" stroke-width="2.4"`) + rc(-1.8, y, 3.6, -13 - y, 1.5, f('#ef5a72')) + ticks(.5, -34, 6, 10, 2.5, 3.5, 5) + pth('M-22,-44 V-8 Q-22,-1 -15,-1 H15 Q22,-1 22,-8 V-44', `${f('#e3f3fb70')} ${SG}`) + el(0, -44, 23, 4, `fill="none" ${SG}`); };
+/* close-up: always shows the numbered line below and above the level, 10 small lines between them. o.mark: draw the answer. o.crop: only the part around the level */
+function closeUp(inst, n, o) {
+  o = o || {}; const P = root.PB, R = P.READS[inst], lo = Math.floor(n / 100) * 100 - 22, u = 400 / 144, Y = v => R.up ? 400 - (v - lo) * u : (v - lo) * u, y = Y(n), liq = o.liq || '#8fd0f5';
+  const x0 = R.flat ? 92 : 40, x1 = R.flat ? 136 : 172, cx = (x0 + x1) / 2; let s = '', t = '', num = '';
+  if (R.flat) s += rc(x0, -20, x1 - x0, 440, 0, `${f('#fbfdff')} stroke="${GO}" stroke-width="4"`) + rc(cx - 8, y, 16, 440, 0, f('#ef5a72'));
+  else { const e = y - 5 * u; s += rc(x0, -20, x1 - x0, 440, 0, f('#f3fafe')) + pth(`M${x0},${e} Q${cx},${2 * y - e} ${x1},${e} V420 H${x0}z`, f(liq)) + pth(`M${x0},${e} Q${cx},${2 * y - e} ${x1},${e}`, T('#2f5f86', 3.4)) + pth(`M${x0},-20 V420 M${x1},-20 V420`, T(GO, 5)); }
+  for (let v = Math.ceil(lo / 10) * 10; v <= lo + 146; v += 10) { if (v < 0 || v > R.full) continue; const big = v % 100 === 0, mid = v % 50 === 0, L = R.flat ? (big ? 46 : mid ? 34 : 24) : (big ? 84 : mid ? 68 : 56), a = R.flat ? x1 : x1 - L; t += `M${a},${Y(v).toFixed(1)}h${L}`;
+    if (big) num += `<text x="${R.flat ? 192 : 184}" y="${(Y(v) + 11).toFixed(1)}" font-size="33" font-weight="900" font-family="Nunito,Arial,sans-serif" fill="#33475a">${P.bigV(R, v)}</text>`;
+    else if (o.mark && Math.abs(v - n) <= 10 && v !== n) num += `<text x="${R.flat ? 192 : 184}" y="${(Y(v) + 7).toFixed(1)}" font-size="20" font-weight="800" font-family="Nunito,Arial,sans-serif" fill="#5d7387">${P.lineV(R, v)}</text>`; }
+  s += pth(t, T('#33475a', 2.6)) + num;
+  if (o.mark) s += `<path d="M${x0 - 34},${y}H${x1 + 4}" stroke="#c2410c" stroke-width="3.6" stroke-dasharray="9 6" fill="none"/><path d="M${x0 - 38},${y - 9}l14,9l-14,9z" fill="#c2410c"/>`;
+  const top = o.crop ? Math.max(0, Math.min(400 - 150, y - 75)) : 0;
+  return `<svg viewBox="0 ${top.toFixed(1)} 270 ${o.crop ? 150 : 400}" role="img" aria-label="Close-up. ${P.level(R, n)}" preserveAspectRatio="xMidYMid meet">${s}</svg>`;
+}
 const pics = {};   /* id → file for painted art, e.g. {beaker: 'assets/gear/beaker.webp'} */
 function item(id, o) {
-  o = o || {}; const g = root.PB && root.PB.def(id), d = I[id] || H[id]; if (!d || !g) return '';
+  o = o || {}; const g = root.PB && root.PB.def(id); if (g && g.read) { o = Object.assign({}, o, { n: g.read.n, lay: false }); id = g.read.inst; } const d = I[id] || H[id]; if (!d || !g) return '';
   let s = pics[id] ? `<image href="${pics[id]}" x="${-g.w / 2}" y="${-g.h}" width="${g.w}" height="${g.h}" preserveAspectRatio="xMidYMax meet"/>` : d(o);
   const text = /<text/.test(s);
+  if (g.read) s = `<g transform="scale(.92)">${s}</g>`;
   if (o.lay) return `<g transform="translate(${(g.h * .47).toFixed(1)} ${(-g.w * .42).toFixed(1)}) rotate(-78)">${s}</g>`.replace('rotate(-78)', o.flip && !text ? 'rotate(-102) scale(-1 1)' : 'rotate(-78)').replace(/translate\([^)]*\)/, layAt(g));
   return o.flip && !text ? `<g transform="scale(-1 1)">${s}</g>` : s;
 }
@@ -193,6 +213,6 @@ function item(id, o) {
 function layAt(g) { const a = 12 * Math.PI / 180, L = g.h, w = g.w; return `translate(${(L * Math.cos(a) / 2).toFixed(1)} ${(-w * .4 * Math.cos(a) - .5).toFixed(1)})`; }
 function icon(id, o) { const g = root.PB.def(id), p = 6, w = g.w + p * 2, h = g.h + p * 2; return `<svg viewBox="${-w / 2} ${-h + p} ${w} ${h}" aria-hidden="true" focusable="false">${item(id, o || { liq: '#8fd0f5' })}</svg>`; }
 
-root.PB_ART = { item, icon, critter, nib, HATS, DECO, pics, face, clip, book, O, S, T, f, rc, pth, el, ci, tx, I, H, flame };
+root.PB_ART = { item, icon, closeUp, critter, nib, HATS, DECO, pics, face, clip, book, O, S, T, f, rc, pth, el, ci, tx, I, H, flame };
 if (typeof module !== 'undefined' && module.exports) module.exports = root.PB_ART;
 })(typeof window !== 'undefined' ? window : globalThis);

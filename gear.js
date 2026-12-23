@@ -431,6 +431,89 @@ hz('zPlug', 'A cord next to spilled water', 'b', 98, 46, 'a power cord lying in 
 /* items that look fine only if they are really fine: never shown during a "what's wrong" hunt */
 const HAZ_KEEP_OUT = ['dropbottle', 'dustpan', 'glassbox'];
 
+/* ---------- readings: several copies of one measuring tool, each filled to a different level ----------
+   Matches the lab hubs (chem3alabs readScale) and the class rule: read the bottom of the meniscus, one digit past the lines.
+   n is the reading in its last decimal place, so 10 = one small line and 100 = one numbered line for every tool here.
+   A copy on the board is 'cyl100~325' (= 32.5 mL). Clue key: read|case; expand() adds fresh numbers: read|case|n|others|start|change */
+const READS = {
+  cyl100: { base: 'gradcyl', name: '100-mL graduated cylinder', unit: 'mL', dec: 1, up: 1, lo: 120, hi: 960, full: 1000, w: 40, h: 90 },
+  cyl10: { base: 'gradcyl', name: '10-mL graduated cylinder', unit: 'mL', dec: 2, up: 1, lo: 130, hi: 960, full: 1000, w: 32, h: 72 },
+  bur: { base: 'buret', name: 'buret', unit: 'mL', dec: 2, up: 0, lo: 60, hi: 4780, full: 5000, w: 60, h: 90, contains: ['buret', 'ringstand', 'buretclamp'] },
+  thermo: { base: 'thermometer', name: 'thermometer', unit: '°C', dec: 1, up: 1, flat: 1, lo: 60, hi: 960, full: 1100, w: 46, h: 90, contains: ['beaker', 'thermometer'] }
+};
+const CASES = {
+  cyl100: ['cyl100', 'Read a 100-mL graduated cylinder (lines every 1 mL, record to 0.1 mL)'], cylmark: ['cyl100', 'Read a level that sits right on a line (record the zero)'],
+  drop: ['cyl100', 'Water displacement: work out the new level, then find it'], cyl10: ['cyl10', 'Read a 10-mL graduated cylinder (lines every 0.1 mL, record to 0.01 mL)'],
+  buret: ['bur', 'Read a buret (numbers get larger going down, record to 0.01 mL)'], buretmark: ['bur', 'Read a buret level right on a line (record the zero)'],
+  used: ['bur', 'Titration: starting reading + volume delivered, then find the buret'], thermo: ['thermo', 'Read a thermometer (lines every 1 °C, record to 0.1 °C)'],
+  heat: ['thermo', 'Calorimetry: work out the final temperature, then find it']
+};
+const val = (R, n) => (n / Math.pow(10, R.dec)).toFixed(R.dec), withU = (R, n) => val(R, n) + '\u00a0' + R.unit;
+const lineV = (R, n) => (n / Math.pow(10, R.dec)).toFixed(R.dec - 1), bigV = (R, n) => String(n / Math.pow(10, R.dec));
+const readOf = id => { const p = String(id).split('~'), R = READS[p[0]]; return R && p.length === 2 ? { inst: p[0], R, n: +p[1] } : null; };
+const baseOf = id => { const q = readOf(id); return q ? q.R.base : id; };
+const rdefs = {};
+function rdef(id) {
+  if (rdefs[id]) return rdefs[id]; const q = readOf(id); if (!q) return undefined; const R = q.R, fl = Math.floor(q.n / 100) * 100;
+  return rdefs[id] = { id, fam: G[R.base].fam, name: R.name[0].toUpperCase() + R.name.slice(1) + ': ' + withU(R, q.n), plain: R.name, at: 'bs', w: R.w, h: R.h, a: 'a', read: q, contains: R.contains, fact: G[R.base].fact, uses: [],
+    look: 'a ' + R.name + (R.flat ? ' standing in a beaker, with its red column' : R.up ? ', filled' : ' on a stand, with its liquid level') + (R.flat || !R.up ? '' : ' to somewhere') + ' between ' + bigV(R, fl) + ' and ' + bigV(R, fl + 100) + ' ' + R.unit };
+}
+/* where the level sits, in words (after an answer, and for screen readers) */
+function level(R, n) {
+  const k = n % 10, what = R.flat ? 'The top of the red column' : 'The bottom of the meniscus';
+  return k ? what + ' is ' + (k === 5 ? 'halfway' : 'about ' + k + ' tenths of the way') + ' from the ' + lineV(R, n - k) + ' line to the ' + lineV(R, n - k + 10) + ' line.' : what + ' is right on the ' + lineV(R, n) + ' line.';
+}
+const recorded = (R, n) => 'The lines are ' + lineV(R, 10) + ' ' + R.unit + ' apart, so ' + (n % 10 ? 'estimate one more digit: <b>' + withU(R, n) + '</b>.' : 'write one more digit, a zero: <b>' + withU(R, n) + '</b>. The zero shows how carefully you read it.');
+/* reading the scale from the wrong end */
+const mirror = n => { const f = Math.floor(n / 100) * 100; return 2 * f + 100 - n; };
+function readClue(cs, n, others, st, ch) {
+  const C = CASES[cs]; if (!C) return null; const inst = C[0], R = READS[inst], id = k => inst + '~' + k, add = Math.abs(ch), warm = ch > 0;
+  const text = cs === 'drop' ? 'The water was at ' + withU(R, st) + '. Then you sank a piece of metal with a volume of ' + withU(R, ch) + '. Find the cylinder now.'
+    : cs === 'used' ? 'A buret started at ' + withU(R, st) + ' and delivered ' + withU(R, ch) + '. Find that buret now.'
+    : cs === 'heat' ? 'The water started at ' + withU(R, st) + ' and ' + (warm ? 'warmed' : 'cooled') + ' by ' + withU(R, add) + '. Find the thermometer now.'
+    : 'Find the ' + R.name + ' that reads ' + withU(R, n) + '.';
+  const sum = st ? '<b>' + val(R, st) + (ch < 0 ? ' − ' : ' + ') + val(R, add) + ' = ' + withU(R, n) + '</b>. ' : '';
+  const tip = (cs === 'drop' ? 'Metal pushes the water up. New level = ' + val(R, st) + ' + ' + val(R, ch) + '. '
+    : cs === 'used' ? 'Volume delivered = final − initial, so final = ' + val(R, st) + ' + ' + val(R, ch) + '. ' : cs === 'heat' ? 'New temperature = ' + val(R, st) + (warm ? ' + ' : ' − ') + val(R, add) + '. '
+    : n % 10 ? 'Look between the ' + lineV(R, n - n % 10) + ' and ' + lineV(R, n - n % 10 + 10) + ' lines. ' : 'Look for a level right on the ' + lineV(R, n) + ' line. ')
+    + (R.flat ? 'Read the top of the red column.' : R.up ? 'Read the bottom of the curve.' : 'A buret’s numbers get larger going down. Read the bottom of the curve.');
+  return { key: 'read|' + cs, type: 'read', id: R.base, sid: 'read|' + cs, text, ok: [id(n)], avoid: [R.base], bring: others.map(id), n: 1, say: sum + level(R, n) + ' ' + recorded(R, n), tip, rd: { inst, R, n, st, ch, cs } };
+}
+/* give every reading slip fresh numbers. Slips about the same tool share its copies, so a room stays roomy. */
+function expand(keys, r) {
+  const groups = {}, pick = (a, b) => a + Math.floor(r() * (b - a + 1));
+  return keys.map(k => { const p = k.split('|'); if (p[0] !== 'read' || p.length > 2 || !CASES[p[1]]) return k;
+    const cs = p[1], inst = CASES[cs][0], R = READS[inst], g = groups[inst] || (groups[inst] = []), far = (v, L) => v >= R.lo && v <= R.hi && L.every(x => Math.abs(x - v) >= 5);
+    for (let t = 0; t < 400; t++) {
+      let n, st = 0, ch = 0;
+      if (cs === 'drop') { st = pick(250, 550); ch = pick(35, 220); n = st + ch; } else if (cs === 'used') { st = pick(20, 400); ch = pick(900, 3200); n = st + ch; }
+      else if (cs === 'heat') { st = pick(195, 260); ch = pick(35, 160); if (r() < .35) ch = -pick(35, 110); n = st + ch; } else { n = pick(R.lo + 10, R.hi - 10); if (/mark/.test(cs)) n = Math.round(n / 10) * 10; }
+      if (!/mark/.test(cs) && (n % 10 < 2 || n % 10 > 8)) continue;
+      if (!far(n, g)) continue;
+      /* wrong copies come from real mistakes: the edge of the curve, counting from the wrong end, one line off, skipping the math */
+      const trap = [cs === 'drop' ? st : cs === 'used' ? ch : cs === 'heat' ? st - ch : 0, R.flat ? 0 : R.up ? n - 5 : n + 5, mirror(n), n + 10, n - 10, n + 100], mine = [];
+      for (const v of trap) { if (mine.length >= (g.length ? 2 : 3)) break; if (v && far(v, g.concat(n, mine))) mine.push(v); }
+      if (mine.length < 2 || (st && cs !== 'heat' && !mine.includes(trap[0]))) continue;
+      const others = g.concat(mine).slice(-5); g.push(n, ...mine); return ['read', cs, n, others.join(','), st, ch].join('|');
+    }
+    return k; });
+}
+/* why a copy is not the one: names the mistake that leads to it */
+function readWhy(q, c) {
+  const R = q.R, n = q.n, t = c.rd, T = t.n;
+  if (q.inst !== t.inst) return '<b>That’s a ' + R.name + '.</b> You need the ' + t.R.name + '.';
+  const head = '<b>This one reads ' + withU(R, n) + '.</b> ';
+  if (t.cs === 'drop' && n === t.st) return head + 'That’s the level before the metal went in. Add the metal’s volume.';
+  if (t.cs === 'used' && n === t.ch) return head + 'That’s only the volume delivered. Add it to the starting reading.';
+  if (t.cs === 'heat' && n === t.st - t.ch) return head + 'Check the direction: the water got ' + (t.ch > 0 ? 'warmer' : 'colder') + '.';
+  if (!R.flat && n === (R.up ? T - 5 : T + 5)) return head + 'Did you read the top edge? Read the bottom of the curve.';
+  if (n === mirror(T)) return head + (R.up ? 'Count up from the lower number, not down from the higher one.' : 'Buret numbers get larger going down. Count down from the number above.');
+  if (Math.abs(n - T) === 10) return head + 'That’s one line off. Each small line is ' + lineV(R, 10) + ' ' + R.unit + '.';
+  return head + (t.st ? 'Work out the new reading first, then look for it.' : 'You need ' + withU(R, T) + '.');
+}
+/* short label of the mistake, for Review and the class report */
+function slipOf(id, c) { const q = readOf(id); if (!q || !c.rd || q.inst !== c.rd.inst) return id; const T = c.rd.n, n = q.n; return !q.R.flat && n === (q.R.up ? T - 5 : T + 5) ? 'read the top edge' : n === mirror(T) ? 'counted from the wrong end' : Math.abs(n - T) === 10 ? 'one line off' : c.rd.st && (n === c.rd.st || n === c.rd.ch) ? 'skipped the math' : 'wrong reading'; }
+
 /* ---------- clue bank ---------- */
 const inCourse = (id, course) => !G[id] || !G[id].c || G[id].c === course;
 const ids = course => Object.keys(G).filter(i => inCourse(i, course));
@@ -439,6 +522,7 @@ const TYPES = {
   shape: { icon: '👤', label: 'Shapes', can: 'spot lab equipment from its shape' },
   use: { icon: '🛠️', label: 'Uses', can: 'pick the right equipment for a job' },
   twin: { icon: '👯', label: 'Look-alikes', can: 'tell look-alike equipment apart' },
+  read: { icon: '📏', label: 'Readings', can: 'read a graduated cylinder, buret or thermometer' },
   kit: { icon: '🧰', label: 'Setups', can: 'gather all the pieces for a lab setup' },
   waste: { icon: '♻️', label: 'Waste', can: 'choose the right waste container' },
   haz: { icon: '⚠️', label: 'Safety', can: 'spot what is wrong at a lab bench' }
@@ -447,6 +531,7 @@ const low = s => /^(Büchner|Erlenmeyer|Bunsen|SDS|pH)/.test(s) ? s : s[0].toLow
 /* a clue: {key, type, id, text, ok:[ids], avoid:[ids], bring:[ids that must be there], n: how many to find} */
 function clue(key) {
   const p = key.split('|'), t = p[0], id = p[1], i = +p[2] || 0; let c = null;
+  if (t === 'read') { if (!CASES[id]) return null; if (p.length < 4) return clue(expand(['read|' + id], rng(key))[0]); return readClue(id, +p[2], p[3].split(',').map(Number), +p[4] || 0, +p[5] || 0); }
   if (t === 'name' && G[id]) c = { text: 'Find the ' + low(G[id].name) + '.', ok: [id], avoid: [] };
   if (t === 'shape' && G[id]) c = { text: 'Find the item with this shape.', ok: [id], avoid: SHAPE_AVOID[id] || [] };
   if (t === 'use' && G[id] && G[id].uses[i]) { const u = G[id].uses[i]; c = { text: u[0], ok: [id].concat(u[2] || []), avoid: u[1] }; }
@@ -472,6 +557,7 @@ function bank(type, course) {
   if (type === 'twin') PAIRS.forEach((p, k) => { out.push('twin|' + k + '|0', 'twin|' + k + '|1'); });
   if (type === 'kit') out = KITS.map(k => 'kit|' + k.id);
   if (type === 'waste') out = WASTE.map((w, k) => 'waste|' + k);
+  if (type === 'read') out = Object.keys(CASES).map(k => 'read|' + k);
   if (type === 'haz') out = Object.keys(HAZ).map(i => 'haz|' + i);
   return out.filter(ok);
 }
@@ -485,7 +571,9 @@ const shuf = (a, r) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) {
 function clash(cs, scene) {
   const need = new Set(), no = new Set();
   cs.forEach(c => { c.ok.forEach(i => need.add(i)); (c.bring || []).forEach(i => need.add(i)); c.avoid.forEach(i => no.add(i)); });
-  for (const i of need) { const g = G[i]; if (g && g.contains) g.contains.forEach(x => { if (cs.some(c => c.ok.includes(x))) no.add(i); }); }
+  /* a filled copy of a tool is still that tool: keep it out of slips where the tool itself would be a second answer */
+  for (const i of need) if (readOf(i) && cs.some(c => c.type !== 'read' && c.avoid.includes(baseOf(i)))) return true;
+  for (const i of need) { const g = def(i); if (g && g.contains) g.contains.forEach(x => { if (cs.some(c => c.ok.includes(x))) no.add(i); }); }
   for (const i of need) if (no.has(i)) return true;
   const hood = scene && scene.slots.some(s => s.k === 'h');
   if (need.has('fumehood') && !hood) return true;
@@ -496,8 +584,8 @@ function clash(cs, scene) {
 /* pick up to n clues from an ordered list of keys that fit together in this scene */
 function pickClues(keys, n, scene, test) {
   const out = [], seen = new Set();
-  for (const k of keys) { if (out.length >= n) break; const c = clue(k); if (!c || seen.has(c.id)) continue;
-    if (clash(out.concat(c), scene) || need(out.concat(c)) > 24 || (test && !test(c, out)) || !fits(out.concat(c), scene)) continue; out.push(c); seen.add(c.id); }
+  for (const k of keys) { if (out.length >= n) break; const c = clue(k); if (!c || seen.has(c.sid || c.id)) continue;
+    if (clash(out.concat(c), scene) || need(out.concat(c)) > 24 || (test && !test(c, out)) || !fits(out.concat(c), scene)) continue; out.push(c); seen.add(c.sid || c.id); }
   return out;
 }
 /* a "find what's wrong" slip: n hazards that can share this room (first: ones that must be in it, such as missed ones) */
@@ -511,7 +599,7 @@ function hazMix(keys, n, scene, first) {
 const need = cs => { const s = new Set(); cs.forEach(c => { c.ok.forEach(i => s.add(i)); (c.bring || []).forEach(i => s.add(i)); }); return s.size; };
 function fits(cs, scene) { if (!scene) return true; const s = new Set(); cs.forEach(c => { c.ok.forEach(i => s.add(i)); (c.bring || []).forEach(i => s.add(i)); }); for (let i = 0; i < 6; i++) if (place([...s], scene, rng('fit' + i))) return true; return false; }
 
-const def = id => G[id] || HAZ[id];
+const def = id => G[id] || HAZ[id] || rdef(id);
 function box(id, slot) { const g = def(id), lay = slot.k === 'L' && g.at.includes('L') && g.h > g.w; return lay ? { w: Math.round(g.h * .97), h: Math.round(g.w * .8 + g.h * .24), lay: true } : { w: g.w, h: g.h, lay: false }; }
 function fit(id, s) { const g = def(id); if (!g.at.includes(s.k)) return false; const b = box(id, s); return b.w <= s.w && b.h <= s.h; }
 /* give every item a slot: the pickiest items first */
@@ -566,6 +654,7 @@ function pairOf(a, b) { return PAIRS.find(p => (p[0] === a && p[1] === b) || (p[
 function wrong(tapped, c) {
   const g = def(tapped); if (!g) return '';
   if (g.haz) return g.name + '. ' + g.fix;
+  if (g.read) return c.rd ? readWhy(g.read, c) : '<b>That’s a ' + g.plain + '.</b> ' + g.fact;
   const head = '<b>That’s ' + (/^(Gloves|Splash|Forceps|Crucible tongs|Beaker tongs|pH paper|Filter paper)/.test(g.name) ? '' : /^(Aqueous|Halogenated|Non-|Solid)/.test(g.name) ? 'the ' : g.a + ' ') + low(g.name) + (/waste$/.test(g.name) ? ' container' : '') + '.</b> ';
   if (c.type === 'haz') return head + 'It’s fine where it is. ' + 'Look for something that could hurt someone.';
   const p = c.ok.length === 1 && pairOf(tapped, c.ok[0]);
@@ -573,6 +662,6 @@ function wrong(tapped, c) {
   return head + g.fact;
 }
 
-const API = { G, HAZ, FAMS, PAIRS, KITS, WASTE, WASTE_IDS, TYPES, NO_SHAPE, clue, bank, ids, inCourse, rng, shuf, clash, pickClues, hazMix, place, fit, box, board, hits, wrong, pairOf, def, low };
+const API = { G, HAZ, FAMS, PAIRS, KITS, WASTE, WASTE_IDS, TYPES, NO_SHAPE, READS, CASES, readOf, expand, level, val, lineV, bigV, slipOf, clue, bank, ids, inCourse, rng, shuf, clash, pickClues, hazMix, place, fit, box, board, hits, wrong, pairOf, def, low };
 root.PB = API; if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);
