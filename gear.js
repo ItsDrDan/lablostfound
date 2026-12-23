@@ -463,7 +463,7 @@ function level(R, n) {
   const k = n % 10, what = R.flat ? 'The top of the red column' : 'The bottom of the meniscus';
   return k ? what + ' is ' + (k === 5 ? 'halfway' : 'about ' + k + ' tenths of the way') + ' from the ' + lineV(R, n - k) + ' line to the ' + lineV(R, n - k + 10) + ' line.' : what + ' is right on the ' + lineV(R, n) + ' line.';
 }
-const recorded = (R, n) => 'The lines are ' + lineV(R, 10) + ' ' + R.unit + ' apart, so ' + (n % 10 ? 'estimate one more digit: <b>' + withU(R, n) + '</b>.' : 'write one more digit, a zero: <b>' + withU(R, n) + '</b>. The zero shows how carefully you read it.');
+const recorded = (R, n) => 'The lines are ' + lineV(R, 10) + '\u00a0' + R.unit + ' apart, so ' + (n % 10 ? 'estimate one more digit: <b>' + withU(R, n) + '</b>.' : 'write one more digit, a zero: <b>' + withU(R, n) + '</b>. The zero shows how carefully you read it.');
 /* reading the scale from the wrong end */
 const mirror = n => { const f = Math.floor(n / 100) * 100; return 2 * f + 100 - n; };
 function readClue(cs, n, others, st, ch) {
@@ -508,7 +508,7 @@ function readWhy(q, c) {
   if (t.cs === 'heat' && n === t.st - t.ch) return head + 'Check the direction: the water got ' + (t.ch > 0 ? 'warmer' : 'colder') + '.';
   if (!R.flat && n === (R.up ? T - 5 : T + 5)) return head + 'Did you read the top edge? Read the bottom of the curve.';
   if (n === mirror(T)) return head + (R.up ? 'Count up from the lower number, not down from the higher one.' : 'Buret numbers get larger going down. Count down from the number above.');
-  if (Math.abs(n - T) === 10) return head + 'That’s one line off. Each small line is ' + lineV(R, 10) + ' ' + R.unit + '.';
+  if (Math.abs(n - T) === 10) return head + 'That’s one line off. Each small line is ' + lineV(R, 10) + '\u00a0' + R.unit + '.';
   return head + (t.st ? 'Work out the new reading first, then look for it.' : 'You need ' + withU(R, T) + '.');
 }
 /* short label of the mistake, for Review and the class report */

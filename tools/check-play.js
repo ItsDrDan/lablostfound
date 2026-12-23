@@ -20,6 +20,8 @@ async function run(b,base,[name,w,h,m]){const c=await b.newContext({viewport:{wi
   ok(guard<60,name+' '+k+' never ended');ok(/complete/i.test(await p.textContent('#ovBox')),name+' '+k+' no results')}
  /* lesson, daily, check, rush, list view, course switch, reload */
  await go('&mode=school&lesson=2&course=3A');await p.click('#ovBox .dd-btn');for(let i=0;i<60&&!(await p.evaluate(()=>!$('ov').classList.contains('hidden')));i++)await p.evaluate(()=>{if(S.phase==='done')next();else showMe()});ok(/Lesson complete/.test(await p.textContent('#ovBox')),name+' lesson');
+ /* close-up opened while the room is half off the screen: its buttons must come into view */
+ await go('&mode=shift&skill=read&scene=after');ok(await p.evaluate(async()=>{const z=$('stagebox').getBoundingClientRect();scrollTo(0,scrollY+z.top-innerHeight*.6);await new Promise(r=>setTimeout(r,120));tapItem(S.b.items.find(q=>cur().ok.includes(q.id)));await new Promise(r=>setTimeout(r,500));const y=$('lpYes').getBoundingClientRect();return y.top>=0&&y.bottom<=innerHeight}),name+' close-up buttons off screen');
  /* lesson 1 ends with a third step: reading */
  await go('&mode=school&lesson=1&course=1A');await p.click('#ovBox .dd-btn');let rd=0;for(let i=0;i<90&&!(await p.evaluate(()=>!$('ov').classList.contains('hidden')));i++)rd+=await p.evaluate(()=>{const c=cur(),z=c.type==='read'?1:0;if(S.phase==='done')next();else showMe();return z});ok(rd>=4&&/Lesson complete/.test(await p.textContent('#ovBox')),name+' lesson 1 readings '+rd);
  await go('&mode=daily');const d1=await p.evaluate(()=>S.b.clues.map(c=>c.key+c.ok).join());await go('&mode=daily');ok(d1===await p.evaluate(()=>S.b.clues.map(c=>c.key+c.ok).join())&&d1.split(',').length>=8,name+' daily is not the same for everyone');
